@@ -1,0 +1,410 @@
+---
+title: "Forecasting Skewed and Zero-Inflated Time Series"
+subtitle: "From probabilistic models to reproducible computational workflows"
+author: "Your Name"
+institute: "Ph.D. in Statistics, OSU"
+date: "LLNL · Extreme Light, Matter, and Fusion Directorate"
+format:
+  revealjs:
+    theme: [default, ../assets/theme.scss]
+    title-slide-attributes:
+      data-background-color: "#26374A"
+---
+
+<!--
+SECTION COLORS (edit hex values to taste)
+  Opening      #26374A  navy   (title slide, set in YAML above)
+  Research     #2B5BA8  blue
+  Engineering  #B85A2E  burnt orange
+  Fit          #1E7F74  teal
+  Thank you    #E9B949  gold   (uses .divider-light for dark text)
+  Backup       #5F6B7A  gray
+Slide-level headings (#) are colored dividers; ## are content slides.
+-->
+
+# Opening {.divider background-color="#26374A"}
+
+::: notes
+Optional 5-second divider. If you want to go straight in, delete this slide;
+the title slide already carries the Opening color.
+:::
+
+## Who I am
+
+::: {.pitch}
+I build statistically sound, reproducible computational tools: from probabilistic
+forecasting models to the workflows that run them at scale.
+:::
+
+- **Ph.D. in Statistics**, OSU (Dec 2025): probabilistic forecasting vs. deep learning
+- **SWE/ML intern, Posit** (tidymodels team): open-source feature selection package
+- **Statistical consultant, OSU**: experimental design with domain scientists
+- **Graduate teaching assistant, OSU**: explaining statistics to non-statisticians
+
+::: notes
+~1:00. Say the pitch sentence out loud, then one line per bullet.
+Goal: they know in 60 seconds that you are both a modeler and a builder.
+:::
+
+## What the role needs, and what I bring
+
+| The role asks for | What I bring | In this talk |
+|:---|:---|:---|
+| Automate manual computational procedures | Scripted pipelines that generate, submit, and collect large job batches | Engineering |
+| Apply and evaluate ML, including time series and deep learning | Probabilistic model vs. LSTM comparison | Research |
+| Assess uncertainty, reproducibility, and limitations | Bayesian uncertainty, coverage checks, convergence diagnostics | Research |
+| Software practice: version control, testing, documentation | R/C++ package, testthat tests, GitHub, Quarto | Engineering |
+| Collaborate with scientists and engineers | Consulting, experimental design, open-source team work | Fit |
+
+::: notes
+~1:30. This is your map to the job posting. Do not read every row;
+pick the two you most want them to remember and say "I will show you both."
+:::
+
+# Research {.divider background-color="#2B5BA8"}
+
+## Forecasting where the tails matter
+
+:::: {.columns}
+
+::: {.column width="52%"}
+- Costly events are **rare and extreme**: wind lulls and gusts, heavy rainfall
+- Point forecasts hide risk; decisions need a **full predictive distribution**
+- Applications in **energy** and **insurance**
+- Standard Gaussian time-series assumptions break down on this kind of data
+:::
+
+::: {.column width="48%"}
+::: {.placeholder}
+FIGURE: example wind speed series and rainfall series
+(images/motivation.png)
+:::
+:::
+
+::::
+
+::: notes
+~1:30. Keep it physical. The audience are scientists and engineers:
+talk about the data, not the math. Mention rainfall data did not use insurance data.
+:::
+
+## Why this data is hard
+
+:::: {.columns}
+
+::: {.column width="50%"}
+- **Skewed**: wind speed has a long right tail
+- **Zero-inflated**: precipitation has many exact zeros
+- **Extremes** matter more than the average
+- **Temporal dependence**: the past informs the next value
+:::
+
+::: {.column width="50%"}
+**Real data used**
+
+- Wind speed: 3 datasets (three measurement heights)
+- Precipitation: 2 datasets (two locations)
+:::
+
+::::
+
+::: {.placeholder}
+FIGURE: histogram of wind speed next to histogram of precipitation (images/skew-zero.png)
+:::
+
+::: notes
+~1:00.
+:::
+
+## Method: copula-based mixture transition distribution
+
+- Model the **distribution of the next value** given the previous *k* values
+- **Mixture**: each lag contributes a component; the weights show which lags matter
+- **Copulas** separate the marginal shape (gamma, zero-inflated gamma) from the dependence
+- Output is a full **predictive distribution**, not a single number
+
+::: {.placeholder}
+FIGURE or KEY EQUATION from dissertation (images/method.png)
+:::
+
+::: notes
+~2:00. Intuition first: "A weighted blend of what each past value suggests."
+Put the full equation and copula details in the Backup section.
+:::
+
+## Bayesian inference and uncertainty
+
+:::: {.columns}
+
+::: {.column width="55%"}
+- Fit by **MCMC** (slice sampler), 4 chains per run
+- 165,000 iterations per chain, 8,000 retained samples
+- Posterior gives **uncertainty on parameters and forecasts**
+- Cost grows as O(*kn*): *k* = order, *n* = observations
+:::
+
+::: {.column width="45%"}
+::: {.callout-note appearance="simple"}
+**Honest limitation.** About 8 hours for 8,000 observations at 165,000
+iterations per chain. The slice sampler is the bottleneck; Metropolis-Hastings
+is a natural speed-up.
+:::
+:::
+
+::::
+
+::: notes
+~1:30. Naming the limitation yourself is a strength here:
+the job posting asks for "limitations of computational results."
+:::
+
+## The LSTM baseline and a fair comparison
+
+- LSTM implemented as a **PyTorch wrapper** with reusable modules
+- Same data, same splits, same error metrics for both models
+- Five error metrics compared across real and synthetic data
+
+::: {.placeholder}
+FIGURE: side-by-side diagram of the two pipelines (images/pipelines.png)
+:::
+
+::: notes
+~1:30. Say what you did to keep the comparison fair, and what each model
+gives you (full distribution vs. point forecast, interpretability vs. black box).
+:::
+
+## Experimental design
+
+| | Real data | Synthetic data |
+|:---|:---|:---|
+| Scenarios | 5 datasets | 10 scenarios per model (skewness, extremes) |
+| Runs | 4 chains each | 1 replicate each |
+| Coverage study | n/a | 2 of 10 scenarios with **40 replicates** × 4 chains |
+| Matched simulations | 5 × 40 replicates × 4 chains, one per real dataset | |
+
+::: notes
+~1:00. The point: you designed experiments to test the *method*, not just to show a win.
+:::
+
+## Results: forecast accuracy
+
+::: {.stat}
+**40-60%**
+<br>improvement over LSTM baselines across five error metrics
+:::
+
+::: {.placeholder}
+FIGURE or TABLE: error metrics, MTD vs. LSTM (images/accuracy.png)
+:::
+
+::: notes
+~1:30. Verify the exact numbers against the dissertation before presenting.
+:::
+
+## Results: calibration and convergence
+
+:::: {.columns}
+
+::: {.column width="33%"}
+::: {.stat}
+**All**
+<br>chains converged
+:::
+:::
+
+::: {.column width="33%"}
+::: {.stat}
+**92-95%**
+<br>empirical coverage of predictions (real and synthetic)
+:::
+:::
+
+::: {.column width="33%"}
+::: {.stat}
+**82.5-100%**
+<br>parameter coverage (synthetic, 40 replicates)
+:::
+:::
+
+::::
+
+- Uncertainty intervals are **trustworthy**, not just narrow
+- Parameter coverage varies by scenario; I can discuss which ones are hardest
+
+::: notes
+~1:00. Practice a one-sentence answer for "why is some parameter coverage low?"
+:::
+
+# Engineering {.divider background-color="#B85A2E"}
+
+## Software: a package and a wrapper
+
+- **`mtd`**: R/C++ package implementing the model, with documented functions
+- **LSTM wrapper**: PyTorch modules designed for reuse across experiments
+- Model code lives in the package; experiment scripts live in separate folders
+
+::: {.placeholder}
+FIGURE: repo or package structure screenshot (images/structure.png)
+:::
+
+::: notes
+~1:30. Show you think about structure, not just results.
+:::
+
+## HPC workflow: from one script to hundreds of jobs
+
+::::: {.flow}
+:::: {.step}
+**Generate**
+<br>R scripts write per-replicate `.R` and `.sh` files
+::::
+:::: {.step}
+**Submit**
+<br>Slurm job arrays: chains 1-4, 40-task arrays
+::::
+:::: {.step}
+**Collect**
+<br>Results gathered per replicate
+::::
+:::: {.step}
+**Summarize**
+<br>Coverage and accuracy tables
+::::
+:::::
+
+- Ported the project between two university clusters: source loaded from a project path, packages in a user library
+
+::: notes
+~1:30. This is the "automation" slide. Emphasize that nothing was clicked by hand.
+:::
+
+## Reproducibility, testing, documentation
+
+- **Version control**: everything on GitHub, including these slides (Quarto)
+- **Automated testing** and **CI/CD** being added ahead of open-source release
+- **Documentation** with the package; experiment settings stored with the code
+- Goal: someone else can rerun a result and get the same answer
+
+::: notes
+~1:00. Be honest that CI/CD is in progress. Do not oversell.
+:::
+
+## Industry: `filtro` on the tidymodels team (Posit)
+
+:::: {.columns}
+
+::: {.column width="55%"}
+- Open-source **filter-based feature selection** package, one component of tidymodels
+- Built on **S7** classes
+- `testthat` tests cover every scoring method (ANOVA, correlation, cross tab, random forest, information gain, ROC AUC) and the class hierarchy
+- **86% test coverage** (`covr`)
+:::
+
+::: {.column width="45%"}
+::: {.placeholder}
+FIGURE: filtro usage snippet or package logo (images/filtro.png)
+:::
+:::
+
+::::
+
+::: notes
+~1:30. This is your clearest "I write production-style code in a team" evidence.
+:::
+
+# Fit {.divider background-color="#1E7F74"}
+
+## Consulting: experimental design
+
+::: {.placeholder}
+FILL IN: one consulting project, as Question → Design → Analysis → Outcome.
+Pick the one with the clearest effect on a client's decision.
+:::
+
+- **Question**: what did the client need to know?
+- **Design**: how did you plan the experiment?
+- **Analysis**: what did you do, and what did you tell them?
+- **Outcome**: what changed because of it?
+
+::: notes
+~1:30. Experimental design is explicitly listed in the posting's desired skills.
+:::
+
+## How I would automate a manual procedure
+
+::::: {.flow}
+:::: {.step}
+**Observe**
+<br>Shadow the current procedure; record every step and decision
+::::
+:::: {.step}
+**Automate**
+<br>Script it; start with the highest-value step
+::::
+:::: {.step}
+**Validate**
+<br>Compare against the manual result; quantify differences
+::::
+:::: {.step}
+**Document**
+<br>Procedure, tests, and known limits
+::::
+:::: {.step}
+**Hand off**
+<br>Train users; keep it maintainable
+::::
+:::::
+
+- Same loop I used for my simulation workflow: manual runs became scripted, tested batches
+
+::: notes
+~2:00. Tailor this to something you learned about LMF. If you do not know
+a specific procedure, ask them in Q&A which manual task is most painful today.
+:::
+
+## Summary
+
+- **Modeling**: probabilistic forecasts with calibrated uncertainty
+- **Engineering**: packages, HPC workflows, testing, reproducibility
+- **Collaboration**: consulting, experimental design, open-source teamwork
+
+**What I would bring to LMF**: turning manual computational procedures into
+trustworthy, documented, automated workflows.
+
+::: notes
+~1:00. Then stop talking and invite questions.
+:::
+
+# Thank you {.divider .divider-light background-color="#E9B949"}
+
+Questions?
+
+<br>
+
+your.email@example.com · github.com/franceslinyc
+
+# Backup {.divider background-color="#5F6B7A"}
+
+## Backup: copula and model details
+
+::: {.placeholder}
+Key equation, copula family, marginals, parameter definitions (from dissertation)
+:::
+
+## Backup: MCMC diagnostics
+
+::: {.placeholder}
+Trace plots, R-hat, effective sample size, run times
+:::
+
+## Backup: LSTM architecture and tuning
+
+::: {.placeholder}
+Layers, hidden size, learning rate, early stopping, training/validation split
+:::
+
+## Backup: synthetic scenarios
+
+::: {.placeholder}
+Table of the 10 scenarios (skewness and extremes) and coverage by scenario
+:::

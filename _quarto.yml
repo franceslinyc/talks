@@ -1,0 +1,19 @@
+project:
+  type: default
+  output-dir: docs
+  render:
+    - index.qmd
+    - decks/*.qmd        # files starting with _ (templates) are never rendered
+
+execute:
+  freeze: auto
+
+# Shared options for every deck. Each deck sets its own theme and title.
+format:
+  revealjs:
+    width: 1280
+    height: 720
+    slide-number: true
+    transition: fade
+    embed-resources: true        # each deck is one self-contained .html file
+    link-external-newwindow: true

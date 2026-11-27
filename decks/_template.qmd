@@ -1,0 +1,72 @@
+---
+title: "Talk title"
+subtitle: "One-line subtitle"
+author: "Your Name"
+institute: "Ph.D. in Statistics, OSU"
+date: "Event or audience · Month Year"
+format:
+  revealjs:
+    theme: [default, ../assets/theme.scss]
+    title-slide-attributes:
+      data-background-color: "#26374A"
+---
+
+# Opening {.divider background-color="#26374A"}
+
+## Who I am
+
+::: {.pitch}
+One sentence on what you do and for whom.
+:::
+
+- Point one
+- Point two
+
+::: notes
+Time budget and the one message of this slide.
+:::
+
+# Main section {.divider background-color="#2B5BA8"}
+
+## Slide title
+
+:::: {.columns}
+
+::: {.column width="50%"}
+- Text
+:::
+
+::: {.column width="50%"}
+::: {.placeholder}
+FIGURE (../assets/images/NAME.png)
+:::
+:::
+
+::::
+
+# Second section {.divider background-color="#B85A2E"}
+
+## Slide title
+
+::::: {.flow}
+:::: {.step}
+**Step one**
+<br>Detail
+::::
+:::: {.step}
+**Step two**
+<br>Detail
+::::
+:::::
+
+# Thank you {.divider .divider-light background-color="#E9B949"}
+
+Questions?
+
+# Backup {.divider background-color="#5F6B7A"}
+
+## Backup: details
+
+::: {.placeholder}
+Extra material for questions
+:::

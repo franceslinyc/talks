@@ -1,0 +1,12 @@
+---
+title: "Talks"
+format: html
+---
+
+Slide decks by Your Name. Each deck is a standalone page.
+
+<!--
+Add a line per public deck, for example:
+- [Dissertation defense](decks/2026-05-dissertation.html)
+Decks you do not list here still get published, but are only reachable by their direct link.
+-->
