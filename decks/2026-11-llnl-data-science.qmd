@@ -1,9 +1,8 @@
 ---
-title: "Forecasting Skewed and Zero-Inflated Time Series"
+title: "Forecasting Rare and Extreme Events in Skewed, Zero-Inflated Time Series"
 subtitle: "From probabilistic models to reproducible computational workflows"
-author: "Your Name"
+author: "Frances Lin"
 institute: "Ph.D. in Statistics, OSU"
-date: "LLNL · Extreme Light, Matter, and Fusion Directorate"
 format:
   revealjs:
     theme: [default, ../assets/theme.scss]
@@ -32,14 +31,14 @@ the title slide already carries the Opening color.
 ## Who I am
 
 ::: {.pitch}
-I build statistically sound, reproducible computational tools: from probabilistic
+I build statistically sound, reproducible computational tools: from probabilistic and ML
 forecasting models to the workflows that run them at scale.
 :::
 
-- **Ph.D. in Statistics**, OSU (Dec 2025): probabilistic forecasting vs. deep learning
-- **SWE/ML intern, Posit** (tidymodels team): open-source feature selection package
-- **Statistical consultant, OSU**: experimental design with domain scientists
-- **Graduate teaching assistant, OSU**: explaining statistics to non-statisticians
+- **Ph.D. in Statistics, OSU**: Bayesian state-space vs. deep learning
+- **SWE/ML intern, Posit** (tidymodels team): open-source feature selection software package
+- **Statistical consultant, OSU**: experimental design, advanced regression, and uncertainty-aware analysis for domain scientists
+- **Graduate teaching assistant, OSU**: explaining statistics to scientists, engineers, and other non-statisticians
 
 ::: notes
 ~1:00. Say the pitch sentence out loud, then one line per bullet.
@@ -54,7 +53,7 @@ Goal: they know in 60 seconds that you are both a modeler and a builder.
 | Apply and evaluate ML, including time series and deep learning | Probabilistic model vs. LSTM comparison | Research |
 | Assess uncertainty, reproducibility, and limitations | Bayesian uncertainty, coverage checks, convergence diagnostics | Research |
 | Software practice: version control, testing, documentation | R/C++ package, testthat tests, GitHub, Quarto | Engineering |
-| Collaborate with scientists and engineers | Consulting, experimental design, open-source team work | Fit |
+| Collaborate with scientists and engineers | Consulting, experimental design, advanced regression, open-source team work | Fit |
 
 ::: notes
 ~1:30. This is your map to the job posting. Do not read every row;
@@ -68,10 +67,11 @@ pick the two you most want them to remember and say "I will show you both."
 :::: {.columns}
 
 ::: {.column width="52%"}
-- Costly events are **rare and extreme**: wind lulls and gusts, heavy rainfall
+- Costly events are **rare and extreme**: we use **wind speed** and **rainfall** as examples
 - Point forecasts hide risk; decisions need a **full predictive distribution**
-- Applications in **energy** and **insurance**
-- Standard Gaussian time-series assumptions break down on this kind of data
+- Applications in **energy** and **insurance**, 
+  - and in any field with skewed data, many zeros, or rare extremes
+- Standard Gaussian-error models assumptions break down on this kind of data
 :::
 
 ::: {.column width="48%"}
@@ -116,12 +116,13 @@ FIGURE: histogram of wind speed next to histogram of precipitation (images/skew-
 ~1:00.
 :::
 
-## Method: copula-based mixture transition distribution
+## The copula-based mixture transition distribution model
 
-- Model the **distribution of the next value** given the previous *k* values
-- **Mixture**: each lag contributes a component; the weights show which lags matter
+- Model the **distribution of the next value** given the previous $l$ values
+- **Mixture**: each past value makes a contribution, and learned weights show which ones matter most
 - **Copulas** separate the marginal shape (gamma, zero-inflated gamma) from the dependence
 - Output is a full **predictive distribution**, not a single number
+  - From it we can derive the mean, median, quantiles, and prediction intervals
 
 ::: {.placeholder}
 FIGURE or KEY EQUATION from dissertation (images/method.png)
@@ -140,7 +141,7 @@ Put the full equation and copula details in the Backup section.
 - Fit by **MCMC** (slice sampler), 4 chains per run
 - 165,000 iterations per chain, 8,000 retained samples
 - Posterior gives **uncertainty on parameters and forecasts**
-- Cost grows as O(*kn*): *k* = order, *n* = observations
+- Cost grows as O(*KN*): *K* = order, *N* = observations
 :::
 
 ::: {.column width="45%"}
@@ -177,10 +178,9 @@ gives you (full distribution vs. point forecast, interpretability vs. black box)
 
 | | Real data | Synthetic data |
 |:---|:---|:---|
-| Scenarios | 5 datasets | 10 scenarios per model (skewness, extremes) |
-| Runs | 4 chains each | 1 replicate each |
-| Coverage study | n/a | 2 of 10 scenarios with **40 replicates** × 4 chains |
-| Matched simulations | 5 × 40 replicates × 4 chains, one per real dataset | |
+| Setup | 5 datasets × 4 chains | 10 scenarios (skewness, extremes) per model × 4 chains |
+| Coverage study | n/a | 2 of 10 scenarios × 40 replicates × 4 chains |
+| Matched simulations | n/a | 5 (one per real dataset) × 40 replicates × 4 chains |
 
 ::: notes
 ~1:00. The point: you designed experiments to test the *method*, not just to show a win.
@@ -260,28 +260,64 @@ FIGURE: repo or package structure screenshot (images/structure.png)
 ::::
 :::: {.step}
 **Submit**
-<br>Slurm job arrays: chains 1-4, 40-task arrays
+<br>Slurm job arrays: each task is sent to its own node
 ::::
 :::: {.step}
-**Collect**
-<br>Results gathered per replicate
+**Run in parallel**
+<br>Chains and replicates run at the same time
 ::::
 :::: {.step}
-**Summarize**
+**Collect and summarize**
 <br>Coverage and accuracy tables
 ::::
 :::::
 
-- Ported the project between two university clusters: source loaded from a project path, packages in a user library
+- Chains and replicates run in parallel, cutting weeks of sequential compute to hours
+- Ported the workflow from one university HPC cluster to another, so it isn't tied to a single machine
 
 ::: notes
 ~1:30. This is the "automation" slide. Emphasize that nothing was clicked by hand.
 :::
 
+## What automation changed
+
+:::: {.columns}
+
+::: {.column width="45%"}
+::: {.stat}
+**~9 months**
+<br>estimated, run one at a time
+:::
+:::
+
+::: {.column width="10%"}
+<br>
+
+**→**
+:::
+
+::: {.column width="45%"}
+::: {.stat}
+**~8 hours**
+<br>automated, runs in parallel
+:::
+:::
+
+::::
+
+800 chain-runs (5 datasets × 40 replicates × 4 chains), set up by three short R scripts per dataset
+
+::: notes
+~1:00. The 9 months is an estimate: 800 runs × 8 hours, one after another.
+The 8 hours assumes all runs started together; TODO: check with sacct what actually ran at once
+and update (for example "under 2 days" if about 160 at a time).
+The gain is not only speed: setup, submission, and collection are now one script.
+:::
+
 ## Reproducibility, testing, documentation
 
-- **Version control**: everything on GitHub, including these slides (Quarto)
-- **Automated testing** and **CI/CD** being added ahead of open-source release
+- **Version control**: git throughout development; the package is now moving to GitHub 
+- **Automated tests** added; **CI/CD** is the planned next step
 - **Documentation** with the package; experiment settings stored with the code
 - Goal: someone else can rerun a result and get the same answer
 
@@ -381,7 +417,7 @@ Questions?
 
 <br>
 
-your.email@example.com · github.com/franceslinyc
+franceslinyc@gmail.com · github.com/franceslinyc
 
 # Backup {.divider background-color="#5F6B7A"}
 
