@@ -9,4 +9,80 @@ format:
     code-annotations: hover
 ---
 
+```{r}
+#| include: false
+library(tidyverse)
+library(knitr)
+output_dir <- "/Users/franceslin/GitHub/phd-dissertation-slides/data"
+
+# Plots were saved with ggplot2 3.x and can't be printed by ggplot2 4.x,
+# so rebuild them from the stored data and layers.
+rebuild_pi_plot <- function(file) {
+  p <- readRDS(file.path(output_dir, file))
+  txt <- Filter(\(l) inherits(l$geom, "GeomText"), p$layers)[[1]]
+  ggplot(p$data, aes(x = date)) +
+    geom_ribbon(aes(ymin = m1_q025, ymax = m1_q975), fill = "blue", alpha = 0.25) +
+    geom_line(aes(y = obs), alpha = 0.5) +
+    annotate("text", x = txt$data$x, y = txt$data$y, label = txt$aes_params$label,
+             hjust = 0, vjust = 1, size = 6) +
+    labs(x = p$labels$x, y = p$labels$y) +
+    theme_minimal()
+}
+
+cov_tbl <- readRDS(file.path(output_dir, "table_combind_real.rds"))
+```
+
+## $95\%$ Predictive Intervals, One-Step Ahead; Full Test Size $n = 1756$; MTD Only
+
+::: {.panel-tabset}
+
+### windspeeds at 50m above ground
+
+::::: columns
+::: {.column width="30%"}
+```{r}
+kable(cov_tbl, digits = 4)
+```
+
+:::
+::: {.column width="70%"}
+```{r}
+rebuild_pi_plot("p1_real.rds")
+```
+:::
+:::::
+
+### windspeeds at 10m above ground
+
+::::: columns
+::: {.column width="30%"}
+```{r}
+kable(cov_tbl[2, ], digits = 4)
+```
+
+:::
+::: {.column width="70%"}
+```{r}
+rebuild_pi_plot("p2_real.rds")
+```
+:::
+:::::
+
+### windspeeds at 2m above ground
+
+::::: columns
+::: {.column width="30%"}
+```{r}
+kable(cov_tbl[3, ], digits = 4)
+```
+
+:::
+::: {.column width="70%"}
+```{r}
+rebuild_pi_plot("p3_real.rds")
+```
+:::
+:::::
+
+:::
 
