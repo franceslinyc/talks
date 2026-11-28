@@ -1,0 +1,123 @@
+---
+format:
+  revealjs:
+    height: 900
+    width: 1600
+    logo: "images/osu.png"
+    slide-number: true
+    scrollable: true
+    code-annotations: hover
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+library(knitr)
+library(kableExtra)
+library(ggplot2)
+output_dir <- "/Users/franceslin/GitHub/phd-dissertation-slides/data"
+
+# Plots were saved with ggplot2 3.x and can't be printed by ggplot2 4.x,
+# so rebuild them from the stored data and layers.
+rebuild_plot <- function(file) {
+  p <- readRDS(file.path(output_dir, file))
+  lines <- Filter(\(l) inherits(l$geom, "GeomLine"), p$layers)
+  txt <- Filter(\(l) inherits(l$geom, "GeomText"), p$layers)[[1]]
+  g <- ggplot(p$data, aes(x = date))
+  for (l in lines) {
+    y <- rlang::quo_get_expr(l$mapping$y)
+    g <- g + geom_line(aes(y = .data[[as.character(y)]], colour = !!l$mapping$colour))
+  }
+  g + annotate("text", x = txt$data$x, y = txt$data$y, label = txt$aes_params$label,
+               hjust = 0, vjust = 1, size = 6) +
+    scale_colour_manual(values = c(LSTM = "red", MTD = "blue")) +
+    labs(x = p$labels$x, y = p$labels$y, colour = p$labels$colour) +
+    theme_minimal()
+}
+```
+
+## Result: 40-60% better forecasts, with trustworthy uncertainty [^datares] [^datares2] [^captiondiff] [^captiondiff2]
+
+:::: {.columns}
+
+::: {.column width="50%"}
+::: {.stat}
+**40-60%** improvement over LSTM across five error metrics
+:::
+:::
+
+::: {.column width="50%"}
+::: {.stat}
+**92-95%** empirical coverage of prediction intervals
+:::
+:::
+
+::::
+
+Prediction errors: one-step ahead; zoom-in view $n = 200$ of full test size $n = 1756$
+
+::: {.panel-tabset}
+
+### windspeeds at 50m above ground
+
+::::: columns
+::: {.column width="45%"}
+```{r}
+df <- readRDS(file.path(output_dir, "real_50.rds")) |>
+  mutate(across(where(is.numeric), ~round(., 4)))
+df$MTD <- cell_spec(df$MTD, bold = TRUE)
+kable(df, digits = 4)
+```
+:::
+::: {.column width="55%"}
+```{r}
+rebuild_plot("p1_real_diff.rds")
+```
+:::
+:::::
+
+### windspeeds at 10m above ground
+
+::::: columns
+::: {.column width="45%"}
+```{r}
+df <- readRDS(file.path(output_dir, "real_10.rds")) |>
+  mutate(across(where(is.numeric), ~round(., 4)))
+df$MTD <- cell_spec(df$MTD, bold = TRUE)
+kable(df, digits = 4)
+```
+:::
+::: {.column width="55%"}
+```{r}
+rebuild_plot("p2_real_diff.rds")
+```
+:::
+:::::
+
+### windspeeds at 2m above ground
+
+::::: columns
+::: {.column width="45%"}
+```{r}
+df <- readRDS(file.path(output_dir, "real_2.rds")) |>
+  mutate(across(where(is.numeric), ~round(., 4)))
+df$MTD <- cell_spec(df$MTD, bold = TRUE)
+kable(df, digits = 4)
+```
+:::
+::: {.column width="55%"}
+```{r}
+rebuild_plot("p3_real_diff.rds")
+```
+:::
+:::::
+
+:::
+
+[^datares]: MASE $= 1$ serves as the naive benchmark, where MASE $< 1$ indicates better performance.
+
+[^datares2]: LSTM is trained using L1 loss for MAE; L2 loss for all other metrics. MTD does not rely on training with an explicit loss function.
+
+[^captiondiff]: Solid (red) lines show differences between LSTM predicted means and observed values and solid (blue) lines show differences between MTD predicted means and observed values.
+
+[^captiondiff2]: See Supplement for additional plots.

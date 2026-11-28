@@ -10,6 +10,33 @@ format:
       data-background-color: "#26374A"
 ---
 
+```{r}
+#| include: false
+library(tidyverse)
+library(knitr)
+library(kableExtra)
+library(ggplot2)
+output_dir <- "/Users/franceslin/GitHub/phd-dissertation-slides/data"
+
+# Plots were saved with ggplot2 3.x and can't be printed by ggplot2 4.x,
+# so rebuild them from the stored data and layers.
+rebuild_plot <- function(file) {
+  p <- readRDS(file.path(output_dir, file))
+  lines <- Filter(\(l) inherits(l$geom, "GeomLine"), p$layers)
+  txt <- Filter(\(l) inherits(l$geom, "GeomText"), p$layers)[[1]]
+  g <- ggplot(p$data, aes(x = date))
+  for (l in lines) {
+    y <- rlang::quo_get_expr(l$mapping$y)
+    g <- g + geom_line(aes(y = .data[[as.character(y)]], colour = !!l$mapping$colour))
+  }
+  g + annotate("text", x = txt$data$x, y = txt$data$y, label = txt$aes_params$label,
+               hjust = 0, vjust = 1, size = 6) +
+    scale_colour_manual(values = c(LSTM = "red", MTD = "blue")) +
+    labs(x = p$labels$x, y = p$labels$y, colour = p$labels$colour) +
+    theme_minimal()
+}
+```
+
 <!--
 SECTION COLORS (edit hex values to taste)
   Opening      #26374A  navy   (title slide, set in YAML above)
@@ -199,7 +226,7 @@ Message: fair comparison, and I tested the method itself, not just a win. ~1:30.
 Details of the experimental design table are in Backup.
 :::
 
-## Result: 40-60% better forecasts, with trustworthy uncertainty
+## Result: 40-60% better forecasts, with trustworthy uncertainty {.scrollable}
 
 :::: {.columns}
 
@@ -219,8 +246,70 @@ Details of the experimental design table are in Backup.
 
 ::::
 
-::: {.placeholder}
-FIGURE or TABLE: error metrics, model vs. LSTM (images/accuracy.png)
+```{=html}
+<style>
+.table-col table { font-size: 0.6em; width: auto; margin: 0 auto; }
+.table-col table td, .table-col table th { padding: 1em 1.4em; }
+.table-col { display: flex; align-items: center; justify-content: center; }
+</style>
+```
+
+::: {.panel-tabset}
+
+### windspeeds at 50m above ground
+
+::::: columns
+::: {.column width="45%" .table-col}
+```{r}
+df <- readRDS(file.path(output_dir, "real_50.rds")) |>
+  mutate(across(where(is.numeric), ~round(., 4)))
+df$MTD <- cell_spec(df$MTD, bold = TRUE)
+kable(df, digits = 4)
+```
+:::
+::: {.column width="55%"}
+```{r}
+rebuild_plot("p1_real_diff.rds")
+```
+:::
+:::::
+
+### windspeeds at 10m above ground
+
+::::: columns
+::: {.column width="45%" .table-col}
+```{r}
+df <- readRDS(file.path(output_dir, "real_10.rds")) |>
+  mutate(across(where(is.numeric), ~round(., 4)))
+df$MTD <- cell_spec(df$MTD, bold = TRUE)
+kable(df, digits = 4)
+```
+:::
+::: {.column width="55%"}
+```{r}
+rebuild_plot("p2_real_diff.rds")
+```
+:::
+:::::
+
+### windspeeds at 2m above ground
+
+::::: columns
+::: {.column width="45%" .table-col}
+```{r}
+df <- readRDS(file.path(output_dir, "real_2.rds")) |>
+  mutate(across(where(is.numeric), ~round(., 4)))
+df$MTD <- cell_spec(df$MTD, bold = TRUE)
+kable(df, digits = 4)
+```
+:::
+::: {.column width="55%"}
+```{r}
+rebuild_plot("p3_real_diff.rds")
+```
+:::
+:::::
+
 :::
 
 ::: notes
@@ -230,6 +319,98 @@ Parameter coverage (82.5-100%, varies by scenario) is in Backup;
 prepare a one-sentence answer for "why is some coverage low?"
 :::
 
+## Result: 40-60% better forecasts, with trustworthy uncertainty {.scrollable}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+::: {.stat}
+**40-60%**
+<br>improvement over LSTM across five error metrics
+:::
+:::
+
+::: {.column width="50%"}
+::: {.stat}
+**92-95%**
+<br>empirical coverage of prediction intervals
+:::
+:::
+
+::::
+
+```{=html}
+<style>
+.table-col table { font-size: 0.6em; width: auto; margin: 0 auto; }
+.table-col table td, .table-col table th { padding: 1em 1.4em; }
+.table-col { display: flex; align-items: center; justify-content: center; }
+</style>
+```
+
+::: {.panel-tabset}
+
+### windspeeds at 50m above ground
+
+::::: columns
+::: {.column width="45%" .table-col}
+```{r}
+df <- readRDS(file.path(output_dir, "real_50.rds")) |>
+  mutate(across(where(is.numeric), ~round(., 4)))
+df$MTD <- cell_spec(df$MTD, bold = TRUE)
+kable(df, digits = 4)
+```
+:::
+::: {.column width="55%"}
+```{r}
+rebuild_plot("p1_real_diff.rds")
+```
+:::
+:::::
+
+### windspeeds at 10m above ground
+
+::::: columns
+::: {.column width="45%" .table-col}
+```{r}
+df <- readRDS(file.path(output_dir, "real_10.rds")) |>
+  mutate(across(where(is.numeric), ~round(., 4)))
+df$MTD <- cell_spec(df$MTD, bold = TRUE)
+kable(df, digits = 4)
+```
+:::
+::: {.column width="55%"}
+```{r}
+rebuild_plot("p2_real_diff.rds")
+```
+:::
+:::::
+
+### windspeeds at 2m above ground
+
+::::: columns
+::: {.column width="45%" .table-col}
+```{r}
+df <- readRDS(file.path(output_dir, "real_2.rds")) |>
+  mutate(across(where(is.numeric), ~round(., 4)))
+df$MTD <- cell_spec(df$MTD, bold = TRUE)
+kable(df, digits = 4)
+```
+:::
+::: {.column width="55%"}
+```{r}
+rebuild_plot("p3_real_diff.rds")
+```
+:::
+:::::
+
+:::
+
+::: notes
+Message: more accurate and the uncertainty can be trusted. ~1:30.
+Verify numbers against the dissertation. All chains converged.
+Parameter coverage (82.5-100%, varies by scenario) is in Backup;
+prepare a one-sentence answer for "why is some coverage low?"
+:::
 
 # Engineering {.divider background-color="#B85A2E"}
 

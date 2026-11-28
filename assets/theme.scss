@@ -104,7 +104,15 @@ $presentation-h2-font-size: 1.45em;
   border-top-color: #1E7F74;
 }
 
+/* Tabset tab labels */
+.reveal .panel-tabset-tabby > li > a {
+  font-size: 0.5em;
+  padding: 0.2em 0.6em;
+}
+
 /* Tables */
+
+
 .reveal table {
   font-size: 0.6em;
 }

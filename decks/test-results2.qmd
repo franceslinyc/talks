@@ -1,0 +1,12 @@
+---
+format:
+  revealjs:
+    height: 900
+    width: 1600
+    logo: "images/osu.png"
+    slide-number: true
+    scrollable: true
+    code-annotations: hover
+---
+
+
