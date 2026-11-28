@@ -141,7 +141,7 @@ Message: this is a repeatable pipeline, not a one-off. ~1:30.
 
 :::: {.columns}
 
-::: {.column width="40%"}
+::: {.column width="55%"}
 - Costly events are **rare and extreme**
 - Data behind them are **skewed** (long tails) and often **zero-heavy**
 - Decisions need the **full range of likely outcomes**, not a single point forecast
@@ -149,11 +149,11 @@ Message: this is a repeatable pipeline, not a one-off. ~1:30.
 - Relevant in **energy** and **insurance**, and in any field with skewed data, many zeros, or rare extremes
 :::
 
-::: {.column width="60%"}
-| | Gamma (wind-like) | Zero-inflated gamma (rainfall-like) |
-|---|---|---|
-| Series | skewed, rare spikes ![](../images/wind_ts_shape7_beta1_r1.png){width=100%} | long runs of zeros, bursts ![](../images/rain_ts_eps009_P073_r1.png){width=100%} |
-| Histogram | right-skewed, no zeros ![](../images/wind_hist_shape7_beta1_r1.png){width=100%} | spike at 0 plus long tail ![](../images/rain_hist_eps009_P073_r1.png){width=100%} |
+::: {.column width="45%"}
+| Gamma (windspeed-like) | Zero-inflated gamma (rainfall-like) |
+|---|---|
+| skewed, rare spikes ![](../images/wind_ts_shape7_beta1_r1.png){width=100%} | long runs of zeros, bursts ![](../images/rain_ts_eps009_P073_r1.png){width=100%} |
+| right-skewed, no zeros ![](../images/wind_hist_shape7_beta1_r1.png){width=100%} | spike at 0 plus long tail ![](../images/rain_hist_eps009_P073_r1.png){width=100%} |
 :::
 
 ::::
