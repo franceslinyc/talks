@@ -47,11 +47,13 @@ Goal: they know in 60 seconds that you are both a modeler and a builder.
 
 ## What the role needs, and what I bring
 
+::: {style="font-size: 1.2em;"}
 | The role asks for | I will show | Section |
 |:---|:---|:---|
 | Automate manual computational procedures | Hundreds of jobs generated, run, and collected by script | Automation |
 | Validate ML; assess uncertainty and limitations | Model vs. LSTM baseline, coverage checks | Research |
-| Document, test, maintain; collaborate with scientists | Tested packages, consulting | Practice and Fit |
+| Document, test, maintain; collaborate with scientists | Tested packages, consulting | Engineering and Fit |
+:::
 
 ::: notes
 Message: here is the map; I will come back to it at the end. ~1:00.
@@ -87,9 +89,15 @@ ramp up, using the same observe-automate-validate loop. Do not claim them.
 
 ::::
 
-800 chain-runs (5 datasets × 40 replicates × 4 chains), 
+- Whole simulation study consists of 800 chain-runs (5 datasets × 40 replicates × 4 chains), 
 
-- with each dataset configured and orchestrated through three short R/Python scripts.
+  - with each dataset set up and launched by three short R/Python scripts.
+
+. . .
+
+::: {.callout-note appearance="simple"}
+**Next: a faster sampler.** Switching from a MCMC (slice sampler) to MCMC (Metropolis-Hastings) could cut each run from ~8 hours to ~1 hour. Re-checking convergence would still mean re-running all 800 chain-runs: ~800 hours at a time. Automation is what makes that re-run practical.
+:::
 
 ::: notes
 Message: automation changed what was feasible. ~1:00.
@@ -98,12 +106,12 @@ The 8 hours assumes the runs can start concurrently (they can).
 Gain is not only speed: setup, submission, and collection are one script.
 :::
 
-## Three short scripts generate, submit, and collect hundreds of jobs
+## From a few scripts to hundreds of jobs
 
 ::::: {.flow}
 :::: {.step}
 **Generate**
-<br>R/Python scripts write per-replicate `.R` and `.sh` files
+<br>R/Python scripts write data, model-run files, and job scripts
 ::::
 :::: {.step}
 **Submit**
@@ -119,8 +127,8 @@ Gain is not only speed: setup, submission, and collection are one script.
 ::::
 :::::
 
-- One script generates the replicated data; another holds the configurations (e.g., hyperparameters), set once per dataset rather than in each of the hundreds of generated files
-- Ported from one university HPC cluster to another, so it is not tied to one machine
+- Three scripts per dataset: replicate data, model-run files, and job scripts, set once rather than in each of the hundreds of generated files
+- Ported from one OSU HPC cluster to another, so it is not tied to one machine
 
 ::: notes
 Message: this is a repeatable pipeline, not a one-off. ~1:30.
@@ -133,7 +141,7 @@ Message: this is a repeatable pipeline, not a one-off. ~1:30.
 
 :::: {.columns}
 
-::: {.column width="52%"}
+::: {.column width="40%"}
 - Costly events are **rare and extreme**
 - Data behind them are **skewed** (long tails) and often **zero-heavy**
 - Decisions need the **full range of likely outcomes**, not a single point forecast
@@ -141,11 +149,11 @@ Message: this is a repeatable pipeline, not a one-off. ~1:30.
 - Relevant in **energy** and **insurance**, and in any field with skewed data, many zeros, or rare extremes
 :::
 
-::: {.column width="50%"}
-::: {.placeholder}
-FIGURE: wind speed series next to rainfall series, with histograms
-(images/motivation.png, images/skew-zero.png)
-:::
+::: {.column width="60%"}
+| | Gamma (wind-like) | Zero-inflated gamma (rainfall-like) |
+|---|---|---|
+| Series | skewed, rare spikes ![](../images/wind_ts_shape7_beta1_r1.png){width=100%} | long runs of zeros, bursts ![](../images/rain_ts_eps009_P073_r1.png){width=100%} |
+| Histogram | right-skewed, no zeros ![](../images/wind_hist_shape7_beta1_r1.png){width=100%} | spike at 0 plus long tail ![](../images/rain_hist_eps009_P073_r1.png){width=100%} |
 :::
 
 ::::
