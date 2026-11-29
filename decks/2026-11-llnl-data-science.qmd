@@ -444,7 +444,7 @@ Be honest that CI/CD is in progress. Do not oversell.
 
 ::: {.column width="55%"}
 - `filtro`: open-source **filter-based feature selection** for `tidymodels`, R's scikit-learn-style modeling framework
-- **Automated tests** cover every scoring method (ANOVA, correlation, cross tab, random forest, information gain, ROC AUC) and the class hierarchy: **86% test coverage** 
+- **Automated tests** cover every scoring method (ANOVA, correlation, cross tab, random forest, information gain, ROC AUC) and the class hierarchy: **86% test coverage**, run by **GitHub Actions CI/CD**
 - **Object-oriented** design (S7), with a package website and CRAN reference manual
 :::
 
