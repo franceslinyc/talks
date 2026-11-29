@@ -1490,7 +1490,113 @@ display:block!important;
 </ul></li>
 </ul>
 <div class="placeholder">
-<p>FIGURE or KEY EQUATION from dissertation (images/method.png)</p>
+<p><span class="math display">\[
+f(x_t \mid \mathbf{x}^{t-1}) = \sum_{l=1}^L w_l f_l (x_t | x_{t-l})
+\]</span></p>
+<ul>
+<li><span class="math inline">\(f_l\)</span>: transition kernel captures the influence of the <span class="math inline">\(l\)</span>th lag value on the current value.</li>
+<li><span class="math inline">\(w_l\)</span>: weight determines the relative contribution of that influence.</li>
+</ul>
+<style>
+.dot-small svg { width: 100% !important; height: auto !important; max-width: 100%; }
+</style>
+<div class="dot-small" style="width: 100%; margin: auto; overflow: hidden;">
+<div class="cell" data-fig-height="1" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class><p></p>
+<div>
+<svg width="960" height="96" viewbox="0.00 0.00 512.00 170.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 166)">
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-166 508,-166 508,4 -4,4"></polygon>
+<!-- X1 -->
+<g id="node1" class="node">
+<title>X1</title>
+<ellipse fill="none" stroke="black" cx="36" cy="-36" rx="36" ry="36"></ellipse>
+<text text-anchor="start" x="16.56" y="-34" font-family="Times,serif" font-size="10.00"> </text>
+<text text-anchor="start" x="19.06" y="-34" font-family="Times,serif" font-weight="bold" font-size="10.00">X</text>
+<text text-anchor="start" x="26.28" y="-34" font-family="Times,serif" font-size="10.00">   </text>
+<text text-anchor="start" x="41.28" y="-34" font-family="Times,serif" font-weight="bold" baseline-shift="sub" font-size="10.00">t-5</text>
+<text text-anchor="start" x="52.94" y="-34" font-family="Times,serif" font-size="10.00"> </text>
+</g>
+<!-- X2 -->
+<g id="node2" class="node">
+<title>X2</title>
+<ellipse fill="none" stroke="black" cx="144" cy="-36" rx="36" ry="36"></ellipse>
+<text text-anchor="start" x="124.56" y="-34" font-family="Times,serif" font-size="10.00"> </text>
+<text text-anchor="start" x="127.06" y="-34" font-family="Times,serif" font-weight="bold" font-size="10.00">X</text>
+<text text-anchor="start" x="134.28" y="-34" font-family="Times,serif" font-size="10.00">   </text>
+<text text-anchor="start" x="149.28" y="-34" font-family="Times,serif" font-weight="bold" baseline-shift="sub" font-size="10.00">t-4</text>
+<text text-anchor="start" x="160.94" y="-34" font-family="Times,serif" font-size="10.00"> </text>
+</g>
+<!-- X1&#45;&#45;X2 -->
+<g id="edge1" class="edge">
+<title>X1--X2</title>
+<path fill="none" stroke="black" d="M72,-36C83.46,-36 96.19,-36 107.67,-36" />
+</g>
+<!-- X3 -->
+<g id="node3" class="node">
+<title>X3</title>
+<ellipse fill="none" stroke="black" cx="252" cy="-36" rx="36" ry="36"></ellipse>
+<text text-anchor="start" x="232.56" y="-34" font-family="Times,serif" font-size="10.00"> </text>
+<text text-anchor="start" x="235.06" y="-34" font-family="Times,serif" font-weight="bold" font-size="10.00">X</text>
+<text text-anchor="start" x="242.28" y="-34" font-family="Times,serif" font-size="10.00">   </text>
+<text text-anchor="start" x="257.28" y="-34" font-family="Times,serif" font-weight="bold" baseline-shift="sub" font-size="10.00">t-3</text>
+<text text-anchor="start" x="268.94" y="-34" font-family="Times,serif" font-size="10.00"> </text>
+</g>
+<!-- X2&#45;&#45;X3 -->
+<g id="edge2" class="edge">
+<title>X2--X3</title>
+<path fill="none" stroke="black" d="M180,-36C191.46,-36 204.19,-36 215.67,-36" />
+</g>
+<!-- X4 -->
+<g id="node4" class="node">
+<title>X4</title>
+<ellipse fill="none" stroke="black" cx="360" cy="-36" rx="36" ry="36"></ellipse>
+<text text-anchor="start" x="340.56" y="-34" font-family="Times,serif" font-size="10.00"> </text>
+<text text-anchor="start" x="343.06" y="-34" font-family="Times,serif" font-weight="bold" font-size="10.00">X</text>
+<text text-anchor="start" x="350.28" y="-34" font-family="Times,serif" font-size="10.00">   </text>
+<text text-anchor="start" x="365.28" y="-34" font-family="Times,serif" font-weight="bold" baseline-shift="sub" font-size="10.00">t-2</text>
+<text text-anchor="start" x="376.94" y="-34" font-family="Times,serif" font-size="10.00"> </text>
+</g>
+<!-- X3&#45;&#45;X4 -->
+<g id="edge3" class="edge">
+<title>X3--X4</title>
+<path fill="none" stroke="black" d="M288,-36C299.46,-36 312.19,-36 323.67,-36" />
+</g>
+<!-- X5 -->
+<g id="node5" class="node">
+<title>X5</title>
+<ellipse fill="none" stroke="black" cx="468" cy="-36" rx="36" ry="36"></ellipse>
+<text text-anchor="start" x="448.56" y="-34" font-family="Times,serif" font-size="10.00"> </text>
+<text text-anchor="start" x="451.06" y="-34" font-family="Times,serif" font-weight="bold" font-size="10.00">X</text>
+<text text-anchor="start" x="458.28" y="-34" font-family="Times,serif" font-size="10.00">   </text>
+<text text-anchor="start" x="473.28" y="-34" font-family="Times,serif" font-weight="bold" baseline-shift="sub" font-size="10.00">t-1</text>
+<text text-anchor="start" x="484.94" y="-34" font-family="Times,serif" font-size="10.00"> </text>
+</g>
+<!-- X4&#45;&#45;X5 -->
+<g id="edge4" class="edge">
+<title>X4--X5</title>
+<path fill="none" stroke="black" d="M396,-36C407.46,-36 420.19,-36 431.67,-36" />
+</g>
+<!-- X6 -->
+<g id="node6" class="node">
+<title>X6</title>
+<ellipse fill="none" stroke="black" cx="468" cy="-126" rx="36" ry="36"></ellipse>
+<text text-anchor="start" x="452.72" y="-124" font-family="Times,serif" font-size="10.00"> </text>
+<text text-anchor="start" x="455.22" y="-124" font-family="Times,serif" font-weight="bold" font-size="10.00">X</text>
+<text text-anchor="start" x="462.45" y="-124" font-family="Times,serif" font-size="10.00">   </text>
+<text text-anchor="start" x="477.45" y="-124" font-family="Times,serif" font-weight="bold" baseline-shift="sub" font-size="10.00">t</text>
+<text text-anchor="start" x="480.78" y="-124" font-family="Times,serif" font-size="10.00"> </text>
+</g>
+</g>
+</svg>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</div>
 </div>
 <aside class="notes">
 <p>Message: interpretable model with built-in uncertainty. ~1:30. Intuition (A mixture-based analogue of Gaussian processes )first. Copula, mixture transition distribution, slice sampler details live in Backup. Naming the limitation yourself matches the posting’s “limitations of results.”</p>
