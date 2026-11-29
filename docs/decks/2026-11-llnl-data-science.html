@@ -1360,12 +1360,12 @@ display:block!important;
 </div>
 </div></div>
 <ul>
-<li>Faced <strong>computational bottlenecks</strong> from hundreds of independent MCMC chain-runs, each requiring approximately 165,000 iterations (epochs)</li>
+<li>Faced <strong>computational bottlenecks</strong> from hundreds of independent HPC jobs, each requiring approximately 165,000 MCMC (Markov chain Monte Carlo) iterations</li>
 <li>Used <strong>HPC (high-performance computing)</strong> to distribute jobs across compute nodes rather than running sequentially</li>
 <li>Reduced <strong>total elapsed runtime</strong> to ~8 hours</li>
 </ul>
 <aside class="notes">
-<p>Message: automation changed what was feasible. ~1:00. The 9 months is an estimate: 800 runs × 8 hours, one after another. The 8 hours assumes the runs can start concurrently (they can). Gain is not only speed: setup, submission, and collection are one script.</p>
+<p>Message: automation changed what was feasible. ~1:00. The 9 months is an estimate: 800 runs × 8 hours, one after another. The 8 hours assumes the runs can start concurrently (they can). Gain is not only speed: setup, submission, and collection are one script. If asked, runtime could be further reduced with inference methods such as Metropolis–Hastings, or variational inference.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1396,7 +1396,7 @@ display:block!important;
 </div>
 <ul>
 <li>Built <strong>reproducible workflows</strong> using independent random seeds for simulation replicates and MCMC chains</li>
-<li><strong>Automated and scaled</strong> to 800 chain-runs (5 datasets × 40 replicates × 4 chains)</li>
+<li><strong>Automated and scaled</strong> to 800 HPC jobs (5 datasets × 40 replicates × 4 chains)</li>
 <li><strong>Ported workflows</strong> across two HPC clusters</li>
 </ul>
 <aside class="notes">
@@ -2062,13 +2062,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 <aside><ol class="aside-footnotes"><li id="fn1"><p>Scoring methods include: Regression, ANOVA F-test, correlation, random forest feature importance, information gain, ROC AUC</p></li></ol></aside></section></section>
-<section id="fit" class="title-slide slide level1 divider center" data-background-color="#1E7F74">
-<h1>Fit</h1>
-
-</section>
-
 <section>
-<section id="fit-1" class="title-slide slide level1 divider center" data-background-color="#1E7F74">
+<section id="fit" class="title-slide slide level1 divider center" data-background-color="#1E7F74">
 <h1>Fit</h1>
 
 </section>

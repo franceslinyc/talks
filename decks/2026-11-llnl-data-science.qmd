@@ -104,15 +104,16 @@ My PhD research focused on complex time-series forecasting problems that require
 
 ::::
 
-- Faced **computational bottlenecks** from hundreds of independent MCMC chain-runs, each requiring approximately 165,000 iterations (epochs)
+- Faced **computational bottlenecks** from hundreds of independent HPC jobs, each requiring approximately 165,000 MCMC (Markov chain Monte Carlo) iterations
 - Used **HPC (high-performance computing)** to distribute jobs across compute nodes rather than running sequentially
-- Reduced **total elapsed runtime** to ~8 hours
+- Reduced **total elapsed runtime** to ~8 hours 
 
 ::: notes
 Message: automation changed what was feasible. ~1:00.
 The 9 months is an estimate: 800 runs × 8 hours, one after another.
 The 8 hours assumes the runs can start concurrently (they can).
 Gain is not only speed: setup, submission, and collection are one script.
+If asked, runtime could be further reduced with inference methods such as Metropolis–Hastings, or variational inference.
 :::
 
 ## Reproducible, automated workflows for large-scale experiments
@@ -137,7 +138,7 @@ Gain is not only speed: setup, submission, and collection are one script.
 :::::
 
 - Built **reproducible workflows** using independent random seeds for simulation replicates and MCMC chains
-- **Automated and scaled** to 800 chain-runs (5 datasets × 40 replicates × 4 chains)
+- **Automated and scaled** to 800 HPC jobs (5 datasets × 40 replicates × 4 chains)
 - **Ported workflows** across two HPC clusters 
 
 ::: notes
