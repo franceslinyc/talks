@@ -564,12 +564,12 @@ task is most painful today.
 ## Summary
 
 - **Automated at scale**: ~9 months of runs in ~8 hours, via short scripts launching parallel HPC jobs
-- **Trustworthy models**: 40-60% better than an LSTM baseline, with calibrated uncertainty
-- **Maintainable software**: porting, tests, docs, and code review for open-source release, via AI agents with instruction files
+- **Reliable models**: 40-60% lower error than an LSTM baseline, with calibrated uncertainty
+- **Maintainable software**: reusable tools with modular code, tests, and docs for open-source release, supported by AI agents with instruction files
 - (DELETE) **Works with scientists**: consulting, experimental design, clear communication
 
 **What I would bring to LMF**: turning manual computational procedures into
-trustworthy, documented, automated workflows.
+reliable, documented, automated workflows.
 
 ::: notes
 Message: close on the three takeaways and the JD. ~1:00. Then stop and invite questions.
@@ -581,7 +581,7 @@ Questions?
 
 <br>
 
-franceslinyc@gmail.com · github.com/franceslinyc
+[franceslinyc@gmail.com](mailto:franceslinyc@gmail.com) · [github.com/franceslinyc](https://github.com/franceslinyc)
 
 # Backup {.divider background-color="#5F6B7A"}
 
