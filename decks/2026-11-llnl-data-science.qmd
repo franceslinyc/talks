@@ -443,7 +443,7 @@ Beyond developing and evaluating the models, I also built reusable software to m
 :::: {.columns}
 
 ::: {.column width="45%"}
-- `mtd`: R/C++ package for **mixture transition distribution**, with model code separate from experiment scripts
+- `mtd`: R/C++ **mixture transition distribution (MTD) for time-series forecasting**, with model code separate from experiment scripts
 - **Git** throughout, locally, compiled and run on HPC clusters
 - **AI agents** (guided by `AGENTS.md` instruction files) now added to **support engineering workflows** (sync local work to **GitHub**; add tests, docs, and code review)
 - **CI/CD** next for open-source release
@@ -480,11 +480,11 @@ Be honest that CI/CD is in progress. Do not oversell.
 :::: {.columns}
 
 ::: {.column width="45%"}
-- `filtro`: open-source **feature selection** for ML pipelines in `tidymodels`, R's scikit-learn-style modeling framework
+- `filtro`: open-source **feature selection for ML pipelines** in `tidymodels`, R's scikit-learn-style modeling framework
 - **Automated tests** cover every scoring method [^scoring] and the class hierarchy: **86% test coverage**, run by **GitHub Actions CI/CD**
 - **Object-oriented** design (S7), with a package website and CRAN reference manual
 
-[^scoring]: Scoring methods include: Regression, ANOVA F-test, correlation, random forest feature importance, information gain, ROC AUC
+[^scoring]: Scoring methods include: Regression/ANOVA F-test, correlation, random forest feature importance, information gain, ROC AUC, and more
 :::
 
 ::: {.column width="55%"}
