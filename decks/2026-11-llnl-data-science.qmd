@@ -121,7 +121,7 @@ If asked, runtime could be further reduced with inference methods such as Metrop
 ::::: {.flow}
 :::: {.step}
 **Generate**
-<br>R/Python scripts generate data, model configs, and Slurm jobs
+<br>R/Python scripts generate data, model config., and Slurm jobs
 ::::
 :::: {.step}
 **Submit**
@@ -452,7 +452,7 @@ Beyond developing and evaluating the models, I also built reusable software to m
 ::: {.column width="55%"}
 ```text
 mtd/
-├── DESCRIPTION
+├── DESCRIPTION    package metadata, dependencies, build config.
 ├── NAMESPACE
 ├── R/       model code: fitMTD.R, gibbs.R, pred.R, simu.R, ...
 ├── src/     C++ code: updates-preds.cpp, utils.cpp, ...
