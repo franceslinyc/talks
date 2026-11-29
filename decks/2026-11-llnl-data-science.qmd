@@ -508,8 +508,6 @@ This is your clearest "I write production-style code in a team" evidence.
 
 # Fit {.divider background-color="#1E7F74"}
 
-# Fit {.divider background-color="#1E7F74"}
-
 ## Working with scientists: consulting on experimental design
 
 ::: {.placeholder}
