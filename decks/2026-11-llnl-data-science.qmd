@@ -528,7 +528,7 @@ task is most painful today.
 
 - **Automated at scale**: ~9 months of runs in ~8 hours, via short scripts launching parallel HPC jobs
 - **Trustworthy models**: 40-60% better than an LSTM baseline, with calibrated uncertainty
-- **Maintainable software**: tests, docs, and code review, via AI agents with instruction files
+- **Maintainable software**: porting, tests, docs, and code review for open-source release, via AI agents with instruction files
 - (DELETE) **Works with scientists**: consulting, experimental design, clear communication
 
 **What I would bring to LMF**: turning manual computational procedures into
