@@ -489,6 +489,7 @@ Message: I translate scientists' questions into designs and analyses. ~1:30.
 Experimental design is listed in the posting's desired skills.
 :::
 
+
 ## How I would automate a manual procedure
 
 ::::: {.flow .flow-teal}
@@ -525,9 +526,10 @@ task is most painful today.
 
 ## Summary
 
-- **Automated at scale**: ~9 months of runs in ~8 hours, from three scripts
-- **Trustworthy models**: validated against a baseline, with calibrated uncertainty
-- **Works with scientists**: consulting, tested open-source code, clear communication
+- **Automated at scale**: ~9 months of runs in ~8 hours, via short scripts launching parallel HPC jobs
+- **Trustworthy models**: 40-60% better than an LSTM baseline, with calibrated uncertainty
+- **Maintainable software**: tests, docs, and code review, via AI agents with instruction files
+- (DELETE) **Works with scientists**: consulting, experimental design, clear communication
 
 **What I would bring to LMF**: turning manual computational procedures into
 trustworthy, documented, automated workflows.
