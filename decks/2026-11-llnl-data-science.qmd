@@ -148,18 +148,18 @@ Message: this is a repeatable pipeline, not a one-off. ~1:30.
 
 # Research {.divider background-color="#2B5BA8"}
 
-To explain what these computational workflows were supporting, let me introduce the forecasting problem and the models I developed.
+To explain what these computational workflows were supporting, let me introduce the forecasting problems and the models I developed.
 
 ## Forecasting where the tails matter
 
 :::: {.columns}
 
 ::: {.column width="45%"}
-- Costly events are **rare and extreme**
-- Data behind them are **skewed** (tailed) and often **zero-heavy**
-- Decisions need the **full range of likely outcomes**, not a single point forecast
-- Standard Gaussian-error assumptions break down
+- **Rare and extreme** events are costly
 - Relevant in **energy** and **insurance**, and in any field with skewed data, many zeros, or rare extremes
+- Data behind them are **skewed** (tailed) and often **zero-heavy**
+- Standard Gaussian-error assumptions break down
+- Decisions need the **full range of likely outcomes**, not a single point forecast
 :::
 
 ::: {.column width="55%"}
@@ -182,7 +182,7 @@ talk about the data, not the math. Mention rainfall data did not use insurance d
 - Predict the **distribution of the next value** given the previous $l$ values
 - Each past value contributes; learned weights show which ones matter 
 - Fit by Bayesian methods, so every forecast and parameter has **uncertainty**
-  - **Limitation:** $O(LN)$ per iteration, where $L \ll N$ ($L$ lags, $N$ observations); ~8 hours for 165,000 iterations; automation still matters for experiments
+  - **Limitation:** $O(LN)$ per iteration, where $L \ll N$ ($L$ lags, $N$ observations); 165,000 iterations took ~8 hours; automation still matters for experiments
 
 ::: {.placeholder}
 $$
@@ -206,7 +206,7 @@ graph {
   node [shape=circle, style=solid, fontsize=10, fixedsize=true, width=1.0, fontname="Times-Roman"];
 
   // Define nodes
-  X1 [label=< <b>X</b>&#160;&#160;&#160;<sub><b>t-5</b></sub> >];
+  X1 [label=< <b>X</b>&#160;&#160;&#160;<sub><b>t-l</b></sub> >];
   X2 [label=< <b>X</b>&#160;&#160;&#160;<sub><b>t-4</b></sub> >];
   X3 [label=< <b>X</b>&#160;&#160;&#160;<sub><b>t-3</b></sub> >];
   X4 [label=< <b>X</b>&#160;&#160;&#160;<sub><b>t-2</b></sub> >];
@@ -247,7 +247,7 @@ Message: fair comparison, and I tested the method itself, not just a win. ~1:30.
 Details of the experimental design table are in Backup.
 :::
 
-## Result: 40-60% better forecasts, with built-in uncertainty {.scrollable}
+## Result: <u>40-60% better forecasts</u>, with built-in uncertainty {.scrollable}
 
 :::: {.columns}
 
@@ -340,7 +340,7 @@ Parameter coverage (82.5-100%, varies by scenario) is in Backup;
 prepare a one-sentence answer for "why is some coverage low?"
 :::
 
-## Result: 40-60% better forecasts, with built-in uncertainty {.scrollable}
+## Result: 40-60% better forecasts, <u>with built-in uncertainty</u> {.scrollable}
 
 :::: {.columns}
 
