@@ -1486,7 +1486,7 @@ display:block!important;
 <li>Each past value contributes; learned weights show which ones matter</li>
 <li>Fit by Bayesian methods, so every forecast and parameter has <strong>uncertainty</strong>
 <ul>
-<li><strong>Limitation:</strong> <span class="math inline">\(O(LN)\)</span> per iteration (<span class="math inline">\(L\)</span> lags, <span class="math inline">\(N\)</span> observations); about 8 hours for 165,000 iterations; automation mattered for experiments</li>
+<li><strong>Limitation:</strong> <span class="math inline">\(O(LN)\)</span> per iteration, where <span class="math inline">\(L \ll N\)</span> (<span class="math inline">\(L\)</span> lags, <span class="math inline">\(N\)</span> observations); ~8 hours for 165,000 iterations; automation still matters for experiments</li>
 </ul></li>
 </ul>
 <div class="placeholder">
