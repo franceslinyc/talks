@@ -130,3 +130,10 @@ $presentation-h2-font-size: 1.45em;
 .reveal .caption a {
   color: #26374A;
 }
+
+/* Underline all links on slides */
+.reveal a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-color: #92959b;   /* underline color */
+}

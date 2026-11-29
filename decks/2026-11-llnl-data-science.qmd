@@ -76,14 +76,16 @@ ramp up, using the same observe-automate-validate loop. Do not claim them.
 
 # Automation {.divider background-color="#B85A2E"}
 
-## Automation cut ~9 months of compute to ~8 hours
+My PhD research focused on complex time-series forecasting problems that require computationally intensive Bayesian models.
+
+## HPC made computationally intensive experiments feasible
 
 :::: {.columns}
 
 ::: {.column width="45%"}
 ::: {.stat .stat-orange}
 **~9 months**
-<br>estimated, run one at a time
+<br>aggregated, run one at a time
 :::
 :::
 
@@ -102,15 +104,9 @@ ramp up, using the same observe-automate-validate loop. Do not claim them.
 
 ::::
 
-- Consists of 800 chain-runs (5 datasets × 40 replicates × 4 chains), 
-
-  - with each dataset set up and launched by three short R/Python scripts.
-
-. . .
-
-::: {.callout-note appearance="simple"}
-**Next: a faster sampler.** Switching from a MCMC (slice sampler) to MCMC (Metropolis-Hastings) could cut each run from ~8 hours to ~1 hour. Re-checking convergence would still mean re-running all 800 chain-runs: ~800 hours at a time. Automation is what makes that re-run practical.
-:::
+- Faced **computational bottlenecks** from hundreds of independent MCMC chain-runs, each requiring approximately 165,000 iterations (epochs)
+- Used **HPC (high-performance computing)** to distribute jobs across compute nodes rather than running sequentially
+- Reduced **total elapsed runtime** to ~8 hours
 
 ::: notes
 Message: automation changed what was feasible. ~1:00.
@@ -119,29 +115,30 @@ The 8 hours assumes the runs can start concurrently (they can).
 Gain is not only speed: setup, submission, and collection are one script.
 :::
 
-## From a few scripts to hundreds of jobs
+## Reproducible, automated workflows for large-scale experiments
 
 ::::: {.flow}
 :::: {.step}
 **Generate**
-<br>R/Python scripts write data, model-run files, and job scripts
+<br>R/Python scripts generate data, model configs, and Slurm jobs
 ::::
 :::: {.step}
 **Submit**
-<br>Slurm job arrays: each task on its own node
+<br>Submit Slurm job arrays to the HPC scheduler
 ::::
 :::: {.step}
-**Run in parallel**
-<br>Chains and replicates at the same time
+**Execute in parallel**
+<br>Run hundreds of simulation jobs concurrently 
 ::::
 :::: {.step}
-**Collect and summarize**
-<br>Coverage and accuracy tables
+**Collect and evaluate**
+<br>Assess accuracy and coverage
 ::::
 :::::
 
-- Three scripts per dataset: replicate data, model-run files, and job scripts, set once rather than in each of the hundreds of generated files
-- Ported from one OSU HPC cluster to another, so it is not tied to one machine
+- Built **reproducible workflows** using independent random seeds for simulation replicates and MCMC chains
+- **Automated and scaled** to 800 chain-runs (5 datasets × 40 replicates × 4 chains)
+- **Ported workflows** across two HPC clusters 
 
 ::: notes
 Message: this is a repeatable pipeline, not a one-off. ~1:30.
@@ -150,19 +147,21 @@ Message: this is a repeatable pipeline, not a one-off. ~1:30.
 
 # Research {.divider background-color="#2B5BA8"}
 
+To explain what these computational workflows were supporting, let me introduce the forecasting problem and the models I developed.
+
 ## Forecasting where the tails matter
 
 :::: {.columns}
 
-::: {.column width="55%"}
+::: {.column width="45%"}
 - Costly events are **rare and extreme**
-- Data behind them are **skewed** (long tails) and often **zero-heavy**
+- Data behind them are **skewed** (tailed) and often **zero-heavy**
 - Decisions need the **full range of likely outcomes**, not a single point forecast
 - Standard Gaussian-error assumptions break down
 - Relevant in **energy** and **insurance**, and in any field with skewed data, many zeros, or rare extremes
 :::
 
-::: {.column width="45%"}
+::: {.column width="55%"}
 | Gamma (windspeed-like) | Zero-inflated gamma (rainfall-like) |
 |---|---|
 | skewed, rare spikes ![](../images/wind_ts_shape7_beta1_r1.png){width=100%} | long runs of zeros, bursts ![](../images/rain_ts_eps009_P073_r1.png){width=100%} |
@@ -436,18 +435,20 @@ prepare a one-sentence answer for "why is some coverage low?"
 
 # Engineering {.divider background-color="#B85A2E"}
 
-## PhD: `mtd`, reproducible by design
+Beyond developing and evaluating the models, I also built reusable software to make the computational work easier to maintain and reproduce.
+
+## PhD software: `mtd`, reproducible by design
 
 :::: {.columns}
 
-::: {.column width="55%"}
-- `mtd`: R/C++ package, with model code separate from experiment scripts
-- **Git** throughout, locally
-- **AI agents** (guided by `AGENTS.md` instruction files) now sync local work to **GitHub**, while adding tests, documentation, and code review
-- **CI/CD** next, ahead of open-source release
+::: {.column width="45%"}
+- `mtd`: R/C++ package for **mixture transition distribution**, with model code separate from experiment scripts
+- **Git** throughout, locally, compiled and run on HPC clusters
+- **AI agents** (guided by `AGENTS.md` instruction files) now added to **support engineering workflows** (sync local work to **GitHub**; add tests, docs, and code review)
+- **CI/CD** next for open-source release
 :::
 
-::: {.column width="45%"}
+::: {.column width="55%"}
 ```text
 mtd/
 ├── DESCRIPTION
@@ -460,8 +461,8 @@ mtd/
 ```
 
 ```text
-data-example/          real-data runs (gamma, zigamma)
-coverage-analysis/     synthetic coverage study (gamma, zigamma)
+data-example/          real-data runs (gamma, zero-inflated gamma)
+coverage-analysis/     synthetic coverage study (gamma, zero-inflated gamma)
 ```
 :::
 
@@ -473,17 +474,19 @@ Be honest that CI/CD is in progress. Do not oversell.
 :::
 
 
-## Industry: `filtro` on the tidymodels team at Posit
+## Industry software: `filtro` at Posit's tidymodels team 
 
 :::: {.columns}
 
-::: {.column width="55%"}
-- `filtro`: open-source **filter-based feature selection** for `tidymodels`, R's scikit-learn-style modeling framework
-- **Automated tests** cover every scoring method (ANOVA, correlation, cross tab, random forest, information gain, ROC AUC) and the class hierarchy: **86% test coverage**, run by **GitHub Actions CI/CD**
+::: {.column width="45%"}
+- `filtro`: open-source **feature selection** for ML pipelines in `tidymodels`, R's scikit-learn-style modeling framework
+- **Automated tests** cover every scoring method [^scoring] and the class hierarchy: **86% test coverage**, run by **GitHub Actions CI/CD**
 - **Object-oriented** design (S7), with a package website and CRAN reference manual
+
+[^scoring]: Scoring methods include: Regression, ANOVA F-test, correlation, random forest feature importance, information gain, ROC AUC
 :::
 
-::: {.column width="45%"}
+::: {.column width="55%"}
 ::: {.r-stack}
 ![](../images/filtro1.png){.fragment .fade-out fragment-index=1}
 
