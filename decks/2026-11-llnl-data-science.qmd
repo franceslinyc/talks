@@ -179,7 +179,6 @@ talk about the data, not the math. Mention rainfall data did not use insurance d
 
 ## The model: copula-based mixture transition distribution (MTD)
 
-- Analogous to a Gaussian process, but built as a **mixture** process
 - Predict the **distribution of the next value** given the previous $l$ values
 - Each past value contributes; learned weights show which ones matter 
 - Fit by Bayesian methods, so every forecast and parameter has **uncertainty**
@@ -191,7 +190,7 @@ FIGURE or KEY EQUATION from dissertation (images/method.png)
 
 ::: notes
 Message: interpretable model with built-in uncertainty. ~1:30.
-Intuition first. Copula, mixture transition distribution, slice sampler
+Intuition (A mixture-based analogue of Gaussian processes )first. Copula, mixture transition distribution, slice sampler
 details live in Backup.
 Naming the limitation yourself matches the posting's "limitations of results."
 :::
