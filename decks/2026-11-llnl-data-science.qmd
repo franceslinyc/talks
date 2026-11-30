@@ -50,8 +50,8 @@ forecasting models to the workflows that run them at scale.
 
 - **Ph.D. in Statistics, OSU**: Bayesian state-space vs. deep learning
 - **SWE/ML intern, Posit**: open-source feature selection package
-- **Statistical consultant, OSU**: experimental design, advanced regression, and uncertainty-aware analysis for domain scientists
-- **Graduate teaching assistant, OSU**: explaining statistics to scientists, engineers, and other non-statisticians
+- (DELETE) **Statistical consultant, OSU**: experimental design, advanced regression, and uncertainty-aware analysis for domain scientists
+- (DELETE) **Graduate teaching assistant, OSU**: explaining statistics to scientists, engineers, and other non-statisticians
 
 ::: notes
 ~1:00. Say the pitch sentence out loud, then one line per bullet.
@@ -104,9 +104,9 @@ My PhD research focused on complex time-series forecasting problems that require
 
 ::::
 
-- Faced **computational bottlenecks** from hundreds of independent HPC jobs, each requiring approximately 165,000 MCMC (Markov chain Monte Carlo) iterations
+- Faced **computational bottlenecks** from hundreds of independent HPC jobs, each requiring approximately 85,000 MCMC (Markov chain Monte Carlo) iterations
 - Used **HPC (high-performance computing)** to distribute jobs across compute nodes rather than running sequentially
-- Reduced **total elapsed runtime** to ~8 hours 
+- Reduced **total elapsed runtime** from ~9 months to ~8 hours 
 
 ::: notes
 Message: automation changed what was feasible. ~1:00.
@@ -182,7 +182,7 @@ talk about the data, not the math. Mention rainfall data did not use insurance d
 - Predict the **distribution of the next value** given the previous $l$ values
 - Each past value contributes; learned weights show which ones matter 
 - Fit by Bayesian methods, so every forecast and parameter has **uncertainty**
-  - **Limitation:** $O(LN)$ per iteration, where $L \ll N$ ($L$ lags, $N$ observations); 165,000 iterations took ~8 hours; automation still matters for experiments
+  - **Limitation:** $O(LN)$ per iteration, where $L \ll N$ ($L$ lags, $N$ observations); 85,000 iterations took ~8 hours; automation still matters for experiments
 
 ::: {.placeholder}
 $$
@@ -438,18 +438,41 @@ prepare a one-sentence answer for "why is some coverage low?"
 
 Beyond developing and evaluating the models, I also built reusable software to make the computational work easier to maintain and reproduce.
 
-## PhD software: `mtd`, reproducible by design
+## PhD software: `mtd`, modular and reproducible
 
 :::: {.columns}
 
 ::: {.column width="45%"}
 - `mtd`: R/C++ **mixture transition distribution (MTD) for time-series forecasting**, with model code separate from experiment scripts
-- **Git** throughout, locally, compiled and run on HPC clusters
-- **AI agents** (guided by `AGENTS.md` instruction files) now added to **support engineering workflows** (sync local work to **GitHub**; add tests, docs, and code review)
-- **CI/CD** next for open-source release
+- **Version control** with **Git**; package compiled and run on HPC clusters
+- **AI agents** (guided by `AGENTS.md`) now **support engineering workflows** (planning, editing code/tests/docs, and opening PRs)
+- **CI/CD** planned for open-source release
 :::
 
 ::: {.column width="55%"}
+```text
+mtd/                      modular R/C++ package for modeling 
+├── model code
+├── package metadata + build config.
+├── documentation
+└── tests
+         ⬆                       ⬆
+┌────────────────────┐  ┌──────────────────────┐
+│ data-example/      │  │ simulation-study/    │
+└────────────────────┘  └──────────────────────┘
+  real-data example      matched synthetic data 
+                         (40 replicates per real data)
+         ⬇                       ⬇
+  analysis results         analysis results
+```
+:::
+
+::::
+
+::: notes
+Message: I write maintainable, testable code. ~1:00.
+Be honest that CI/CD is in progress. Do not oversell.
+
 ```text
 mtd/
 ├── DESCRIPTION    package metadata, dependencies, build config.
@@ -467,15 +490,8 @@ coverage-analysis/     synthetic coverage study (gamma, zero-inflated gamma)
 ```
 :::
 
-::::
 
-::: notes
-Message: I write maintainable, testable code. ~1:00.
-Be honest that CI/CD is in progress. Do not oversell.
-:::
-
-
-## Industry software: `filtro` at Posit's tidymodels team 
+## Industry software: `filtro`, modular and production-ready
 
 :::: {.columns}
 
@@ -489,14 +505,14 @@ Be honest that CI/CD is in progress. Do not oversell.
 
 ::: {.column width="55%"}
 ::: {.r-stack}
-![](../images/filtro1.png){.fragment .fade-out fragment-index=1}
+![](../images/filtro_commit.png){.fragment .fade-out fragment-index=1}
 
-![](../images/filtro2.png){.fragment .fade-in-then-out fragment-index=1}
+![](../images/filtro_site.png){.fragment .fade-in-then-out fragment-index=1}
 
-![](../images/filtro3.png){.fragment fragment-index=2}
+![](../images/filtro_manual.png){.fragment fragment-index=2}
 :::
 ::: {.caption}
-[Source code](https://github.com/tidymodels/filtro) · [Package website](https://filtro.tidymodels.org) · [Reference manual](https://cloud.r-project.org/web/packages/filtro/refman/filtro.html)
+[GitHub contribution](https://github.com/tidymodels/filtro) · [Package website](https://filtro.tidymodels.org) · [Reference manual](https://cloud.r-project.org/web/packages/filtro/refman/filtro.html)
 :::
 :::
 
@@ -593,7 +609,7 @@ Key equation, copula family, marginals (gamma, zero-inflated gamma), parameter d
 
 ## Backup: MCMC settings and diagnostics
 
-- Slice sampler, 4 chains per run, 165,000 iterations per chain, 8,000 retained samples
+- Slice sampler, 4 chains per run, 85,000 iterations per chain, 8,000 retained samples
 - Cost grows as O(*KN*): *K* = order, *N* = observations; Metropolis-Hastings is a natural speed-up
 
 ::: {.placeholder}
