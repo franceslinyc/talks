@@ -156,9 +156,9 @@ To explain what these computational workflows were supporting, let me introduce 
 
 ::: {.column width="45%"}
 - **Rare and extreme** events are costly
-- Relevant in **energy** and **insurance**, and in any field with skewed data, many zeros, or rare extremes
+- Relevant in **energy and other fields** [^field] with skewed data, many zeros, or rare extremes 
 - Data behind them are **skewed** (tailed) and often **zero-heavy**
-- Standard Gaussian-error assumptions break down
+- Gaussian-error models can fail on these patterns
 - Decisions need the **full range of likely outcomes**, not a single point forecast
 :::
 
@@ -168,6 +168,8 @@ To explain what these computational workflows were supporting, let me introduce 
 | skewed, rare spikes ![](../images/wind_ts_shape7_beta1_r1.png){width=100%} | long runs of zeros, bursts ![](../images/rain_ts_eps009_P073_r1.png){width=100%} |
 | right-skewed, no zeros ![](../images/wind_hist_shape7_beta1_r1.png){width=100%} | spike at 0 plus long tail ![](../images/rain_hist_eps009_P073_r1.png){width=100%} |
 :::
+
+[^field]: Same modeling challenges can arise in scientific measurements and sensor data. 
 
 ::::
 
