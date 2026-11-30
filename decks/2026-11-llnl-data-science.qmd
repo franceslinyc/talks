@@ -184,13 +184,11 @@ talk about the data, not the math. Mention rainfall data did not use insurance d
 - Predict the **distribution of the next value** from the previous $l$ values
 - Each past value contributes; learned weights show which ones matter 
 - Fit by Bayesian methods, so every forecast and parameter has **uncertainty**
-  - **Limitation:** $O(LN)$ per iteration, where $L \ll N$ ($L$ lags, $N$ observations); 85,000 iterations took ~8 hours; automation still matters for experiments
+  - **Limitation:** $O(LN)$ cost per iteration, where $L \ll N$ ($L$ lags, $N$ observations); Bayesian fit ran 85,000 iterations in ~8 hours; automation matters for experiments
 
 ::: {.placeholder}
 ![](../images/lag_diagram.png){.nostretch width="55%"}
 ::: 
-
-
 
 ::: notes
 Message: interpretable model with built-in uncertainty. ~1:30.
