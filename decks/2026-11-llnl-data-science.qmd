@@ -181,48 +181,14 @@ talk about the data, not the math. Mention rainfall data did not use insurance d
 
 ## The model: copula-based mixture transition distribution (MTD)
 
-- Predict the **distribution of the next value** given the previous $l$ values
+- Predict the **distribution of the next value** from the previous $l$ values
 - Each past value contributes; learned weights show which ones matter 
 - Fit by Bayesian methods, so every forecast and parameter has **uncertainty**
   - **Limitation:** $O(LN)$ per iteration, where $L \ll N$ ($L$ lags, $N$ observations); 85,000 iterations took ~8 hours; automation still matters for experiments
 
 ::: {.placeholder}
-$$
-f(x_t \mid \mathbf{x}^{t-1}) = \sum_{l=1}^L w_l f_l (x_t | x_{t-l})
-$$
-
-- $f_l$: transition kernel captures the influence of the $l$th lag value on the current value. 
-- $w_l$: weight determines the relative contribution of that influence. 
-
-```{=html}
-<style>
-.dot-small svg { width: 100% !important; height: auto !important; max-width: 100%; }
-</style>
-```
-
-::: {.dot-small style="width: 100%; margin: auto; overflow: hidden;"}
-```{dot}
-//| fig-height: 1
-graph {
-  rankdir=LR; // left-to-right layout
-  node [shape=circle, style=solid, fontsize=10, fixedsize=true, width=1.0, fontname="Times-Roman"];
-
-  // Define nodes
-  X1 [label=< <b>X</b>&#160;&#160;&#160;<sub><b>t-l</b></sub> >];
-  X2 [label=< <b>X</b>&#160;&#160;&#160;<sub><b>t-4</b></sub> >];
-  X3 [label=< <b>X</b>&#160;&#160;&#160;<sub><b>t-3</b></sub> >];
-  X4 [label=< <b>X</b>&#160;&#160;&#160;<sub><b>t-2</b></sub> >];
-  X5 [label=< <b>X</b>&#160;&#160;&#160;<sub><b>t-1</b></sub> >];
-  X6 [label=< <b>X</b>&#160;&#160;&#160;<sub><b>t</b></sub> >];
-
-  // Chain up to X5
-  X1 -- X2 -- X3 -- X4 -- X5;
-
-  { rank=same; X5; X6; }
-}
-```
-:::
-:::
+![](../images/lag_diagram.png){.nostretch width="55%"}
+::: 
 
 
 
@@ -607,6 +573,13 @@ Questions?
 
 ::: {.placeholder}
 Key equation, copula family, marginals (gamma, zero-inflated gamma), parameter definitions (from dissertation)
+
+$$
+f(x_t \mid \mathbf{x}^{t-1}) = \sum_{l=1}^L w_l f_l (x_t | x_{t-l})
+$$
+
+- $f_l$: transition kernel captures the influence of the $l$th lag value on the current value. 
+- $w_l$: weight determines the relative contribution of that influence. 
 :::
 
 ## Backup: MCMC settings and diagnostics
