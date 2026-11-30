@@ -438,7 +438,7 @@ prepare a one-sentence answer for "why is some coverage low?"
 
 Beyond developing and evaluating the models, I also built reusable software to make the computational work easier to maintain and reproduce.
 
-## PhD software: `mtd`, modular and reproducible
+## PhD: `mtd`, modular software for reproducible analysis
 
 :::: {.columns}
 
@@ -491,7 +491,7 @@ coverage-analysis/     synthetic coverage study (gamma, zero-inflated gamma)
 :::
 
 
-## Industry software: `filtro`, modular and production-ready
+## Industry at Posit: `filtro`, production-ready software for ML
 
 :::: {.columns}
 
