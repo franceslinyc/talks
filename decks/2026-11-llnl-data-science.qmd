@@ -140,7 +140,7 @@ If asked, runtime could be further reduced with inference methods such as Metrop
 - **Automated experiment setup and HPC job submission**, scaling to **800 HPC jobs** (5 datasets × 40 replicates per dataset × 4 chains per replicate)
 - **Ported the workflows** across two HPC clusters 
 
-[^config]: The configuration files specify the model settings for our software package (introduce later).
+[^config]: The configuration files specify the model settings for my software package, introduce later.
 
 ::: notes
 Message: this is a repeatable pipeline, not a one-off. ~1:30.
@@ -467,7 +467,7 @@ coverage-analysis/     synthetic coverage study (gamma, zero-inflated gamma)
 - **Automated tests** cover every scoring method [^scoring] and the class hierarchy: **86% test coverage**, run by **GitHub Actions CI/CD**
 - **Object-oriented** design (S7), with a package website and CRAN reference manual
 
-[^scoring]: Scoring methods include: Regression/ANOVA F-test, correlation, random forest feature importance, information gain, ROC AUC, and one more.
+[^scoring]: Scoring methods include Regression/ANOVA F-test, correlation, random forest feature importance, information gain, ROC AUC, and more.
 :::
 
 ::: {.column width="55%"}
