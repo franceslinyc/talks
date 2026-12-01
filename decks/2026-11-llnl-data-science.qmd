@@ -137,7 +137,7 @@ If asked, runtime could be further reduced with inference methods such as Metrop
 :::::
 
 - Supported **reproducible runs** with independent random seeds for simulation replicates and MCMC chains
-- **Automated experiment setup and HPC job submission**, scaling to **800 HPC jobs** (5 datasets × 40 replicates per dataset × 4 chains per replicate)
+- **Automated experiment setup and HPC job submission**, scaling to **800 HPC jobs** (5 datasets × 40 replicates per dataset × 4 runs per replicate)
 - **Ported the workflows** across two HPC clusters 
 
 [^config]: The configuration files specify the model settings for my software package, introduce later.
@@ -203,7 +203,7 @@ Naming the limitation yourself matches the posting's "limitations of results."
 
 - Compared **model-specific pipelines** using same data, same splits, same five error metrics
 - Evaluated on real and synthetic data with known truth
-- Assessed forecast accuracy, uncertainty, and limitations
+- Assessed forecast **accuracy, uncertainty, and limitations**
 
 [^transformer]: LSTM stands for Long Short-Term Memory; An experimental transformer was also tested but excluded from main comparison.
 
@@ -224,7 +224,7 @@ Details of the experimental design table are in Backup.
 ::: {.column width="50%"}
 ::: {.stat}
 **40-60%**
-<br>improvement over LSTM across five error metrics
+<br>improvement over LSTM across five error metrics [^metrics]
 :::
 :::
 
@@ -299,7 +299,10 @@ kable(df, digits = 4)
 load_plot("p3_real_diff.rds")
 ```
 :::
+
 :::::
+
+[^metrics]: RMSE = root mean squared error; MAE = mean absolute error; MAPE = mean absolute percentage error; MASE = mean absolute scaled error.
 
 :::
 
@@ -324,9 +327,12 @@ prepare a one-sentence answer for "why is some coverage low?"
 ::: {.column width="50%"}
 ::: {.stat}
 **95%**
-<br>empirical coverage of prediction intervals
+<br>empirical coverage of prediction intervals [^coverage]
 :::
 :::
+
+
+[^coverage]: Coverage is the proportion of test observations within their 95$\%$ predictive intervals.
 
 ::::
 

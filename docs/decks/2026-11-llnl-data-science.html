@@ -1394,7 +1394,7 @@ display:block!important;
 </div>
 <ul>
 <li>Supported <strong>reproducible runs</strong> with independent random seeds for simulation replicates and MCMC chains</li>
-<li><strong>Automated experiment setup and HPC job submission</strong>, scaling to <strong>800 HPC jobs</strong> (5 datasets × 40 replicates per dataset × 4 chains per replicate)</li>
+<li><strong>Automated experiment setup and HPC job submission</strong>, scaling to <strong>800 HPC jobs</strong> (5 datasets × 40 replicates per dataset × 4 runs per replicate)</li>
 <li><strong>Ported the workflows</strong> across two HPC clusters</li>
 </ul>
 <aside class="notes">
@@ -1497,7 +1497,7 @@ display:block!important;
 <ul>
 <li>Compared <strong>model-specific pipelines</strong> using same data, same splits, same five error metrics</li>
 <li>Evaluated on real and synthetic data with known truth</li>
-<li>Assessed forecast accuracy, uncertainty, and limitations</li>
+<li>Assessed forecast <strong>accuracy, uncertainty, and limitations</strong></li>
 </ul>
 <div class="placeholder">
 <div class="quarto-figure quarto-figure-left">
@@ -1525,7 +1525,7 @@ display:block!important;
 <div class="columns">
 <div class="column" style="width:50%;">
 <div class="stat">
-<p><strong>40-60%</strong> <br>improvement over LSTM across five error metrics</p>
+<p><strong>40-60%</strong> <br>improvement over LSTM across five error metrics <sup>1</sup></p>
 </div>
 </div><div class="column" style="width:50%;">
 <div class="stat">
@@ -1720,7 +1720,7 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
-</section>
+<aside><ol class="aside-footnotes"><li id="fn4"><p>RMSE = root mean squared error; MAE = mean absolute error; MAPE = mean absolute percentage error; MASE = mean absolute scaled error.</p></li></ol></aside></section>
 <section id="result-40-60-better-forecasts-with-built-in-uncertainty-1" class="slide level2 scrollable">
 <h2>Result: 40-60% better forecasts, <u>with built-in uncertainty</u></h2>
 <div class="columns">
@@ -1730,7 +1730,7 @@ display:block!important;
 </div>
 </div><div class="column" style="width:50%;">
 <div class="stat">
-<p><strong>95%</strong> <br>empirical coverage of prediction intervals</p>
+<p><strong>95%</strong> <br>empirical coverage of prediction intervals <sup>1</sup></p>
 </div>
 </div></div>
 <style>
@@ -1879,7 +1879,7 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
-</section></section>
+<aside><ol class="aside-footnotes"><li id="fn5"><p>Coverage is the proportion of test observations within their 95<span class="math inline">\(\%\)</span> predictive intervals.</p></li></ol></aside></section></section>
 <section>
 <section id="engineering" class="title-slide slide level1 divider center" data-background-color="#B85A2E">
 <h1>Engineering</h1>
@@ -1966,7 +1966,7 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
-<aside><ol class="aside-footnotes"><li id="fn4"><p>Scoring methods include Regression/ANOVA F-test, correlation, random forest feature importance, information gain, ROC AUC, and more.</p></li></ol></aside></section></section>
+<aside><ol class="aside-footnotes"><li id="fn6"><p>Scoring methods include Regression/ANOVA F-test, correlation, random forest feature importance, information gain, ROC AUC, and more.</p></li></ol></aside></section></section>
 <section>
 <section id="fit" class="title-slide slide level1 divider center" data-background-color="#1E7F74">
 <h1>Fit</h1>
