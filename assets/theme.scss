@@ -99,6 +99,32 @@ $presentation-h2-font-size: 1.45em;
   line-height: 1.3;
 }
 
+/* Arrows between steps */
+.reveal .flow {
+  gap: 1.6em;
+}
+
+.reveal .flow .step {
+  position: relative;
+}
+
+.reveal .flow .step:not(:last-child)::after {
+  content: "\2192";
+  position: absolute;
+  right: -1.3em;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1em;
+  text-align: center;
+  font-size: 1.6em;
+  font-weight: bold;
+  color: #B85A2E;
+}
+
+.reveal .flow.flow-teal .step:not(:last-child)::after {
+  color: #1E7F74;
+}
+
 /* Fit (teal) variant */
 .reveal .flow.flow-teal .step {
   border-top-color: #1E7F74;

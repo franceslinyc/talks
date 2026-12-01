@@ -122,25 +122,27 @@ If asked, runtime could be further reduced with inference methods such as Metrop
 ::::: {.flow}
 :::: {.step}
 **Generate**
-<br>R/Python scripts generate data, model config., and Slurm jobs
+<br>Scripts generate data, model config.[^config], and Slurm jobs
 ::::
 :::: {.step}
 **Submit**
-<br>Submit Slurm job arrays to the HPC scheduler
+<br>Send job arrays to the HPC scheduler
 ::::
 :::: {.step}
 **Execute in parallel**
-<br>Run hundreds of simulation jobs concurrently 
+<br>Run hundreds of simulation jobs on cluster nodes
 ::::
 :::: {.step}
 **Collect and evaluate**
-<br>Assess accuracy and coverage
+<br>Return results for analysis
 ::::
 :::::
 
 - Supported **reproducible runs** with independent random seeds for simulation replicates and MCMC chains
-- **Automated and scaled** the runs to 800 HPC jobs (5 datasets × 40 replicates per dataset × 4 chains per replicate) 
+- **Automated** experiment setup and HPC job submission and **scaled** to 800 HPC jobs (5 datasets × 40 replicates per dataset × 4 chains per replicate)
 - **Ported the workflows** across two HPC clusters 
+
+[^config]: The configuration files specify the model settings for our software package (introduce later).
 
 ::: notes
 Message: this is a repeatable pipeline, not a one-off. ~1:30.
