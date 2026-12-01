@@ -58,12 +58,12 @@ Goal: they know in 60 seconds that you are both a modeler and a builder.
 
 ## What the role needs, and what I bring
 
-::: {style="font-size: 1.2em;"}
+::: {style="font-size: 1.4em;"}
 | The role asks for | I will show | Section |
 |:---|:---|:---|
-| Automate manual computational procedures | Hundreds of jobs generated, run, and collected by script | Automation |
-| Validate ML; assess uncertainty and limitations | Model vs. LSTM baseline, coverage checks | Research |
-| Document, test, maintain; collaborate with scientists | Tested packages, consulting | Engineering and Fit |
+| Automate manual computational procedures | Automated HPC experiments | PhD: Automation |
+| Validate ML; assess uncertainty and limitations | Model development, validation & evaluation | PhD: Research |
+| Document, test, maintain, and collaborate | Modeling package + production-ready ML software | Engineering: PhD + industry |
 :::
 
 ::: notes
