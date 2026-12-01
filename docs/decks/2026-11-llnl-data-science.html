@@ -1360,8 +1360,8 @@ display:block!important;
 </div>
 </div></div>
 <ul>
-<li>Faced <strong>computational bottlenecks</strong> from hundreds of independent HPC jobs, each requiring approximately 85,000 MCMC (Markov chain Monte Carlo) iterations</li>
-<li>Used <strong>HPC (high-performance computing)</strong> to distribute jobs across compute nodes rather than running sequentially</li>
+<li>Each model run required 85,000 MCMC (Markov chain Monte Carlo) iterations, creating a <strong>computational bottleneck</strong> at scale</li>
+<li>Distributed hundreds of independent <strong>HPC (high-performance computing)</strong> jobs in parallel across compute nodes</li>
 <li>Reduced <strong>total elapsed runtime</strong> from ~9 months to ~8 hours</li>
 </ul>
 <aside class="notes">
@@ -1395,9 +1395,9 @@ display:block!important;
 </div>
 </div>
 <ul>
-<li>Built <strong>reproducible workflows</strong> using independent random seeds for simulation replicates and MCMC chains</li>
-<li><strong>Automated and scaled</strong> to 800 HPC jobs (5 datasets × 40 replicates × 4 chains)</li>
-<li><strong>Ported workflows</strong> across two HPC clusters</li>
+<li>Supported <strong>reproducible runs</strong> with independent random seeds for simulation replicates and MCMC chains</li>
+<li><strong>Automated and scaled</strong> the runs to 800 HPC jobs (5 datasets × 40 replicates per dataset × 4 chains per replicate)</li>
+<li><strong>Ported the workflows</strong> across two HPC clusters</li>
 </ul>
 <aside class="notes">
 <p>Message: this is a repeatable pipeline, not a one-off. ~1:30.</p>
