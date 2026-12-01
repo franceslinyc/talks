@@ -7,17 +7,17 @@ notes <- list(
     "R/C++: mtd\n package",
     "Load, preprocess,\nsplit",
     "# lags, model spec \n(gamma, zigamma), \nweights (CDP)",
-    "Bayesian MCMC\n(HPC, 4 chains)",
-    "MCMC convergence \ndiagnostics (trace, \nACF, R-hat)",
-    "95% predictive\nintervals\n(+ point predictions)"
+    "Bayesian MCMC\non HPC",
+    "MCMC convergence \ndiagnostics",
+    "95% predictive\nintervals\n(+ point forecasts)"
   ),
   LSTM = c(
     "Python: PyTorch\n wrapper",
     "Load, preprocess,\nsplit",
-    "# lags, architecture \n(LSTM, RNN, \nGRU, transformer),\nAdam + MSE loss",
-    "BPTT + Gradient \n descent (epochs)",
+    "# lags, archit (LSTM, \nRNN, GRU, \ntransformer),\noptimizer + loss",
+    "Backpropagation \nthrough time \n+ Adam",
     "Train/validation\nloss curves",
-    "One-step\npoint predictions"
+    "Point forecasts"
   )
 )
 df <- do.call(
