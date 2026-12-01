@@ -139,7 +139,7 @@ If asked, runtime could be further reduced with inference methods such as Metrop
 :::::
 
 - Supported **reproducible runs** with independent random seeds for simulation replicates and MCMC chains
-- **Automated** experiment setup and HPC job submission and **scaled** to 800 HPC jobs (5 datasets × 40 replicates per dataset × 4 chains per replicate)
+- **Automated experiment setup and HPC job submission**, scaling to **800 HPC jobs** (5 datasets × 40 replicates per dataset × 4 chains per replicate)
 - **Ported the workflows** across two HPC clusters 
 
 [^config]: The configuration files specify the model settings for our software package (introduce later).
