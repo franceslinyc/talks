@@ -199,12 +199,14 @@ Naming the limitation yourself matches the posting's "limitations of results."
 :::
 
 
-## Validated it against a deep-learning baseline
+## Validated it against a deep-learning baseline (**LSTM** [^transformer] )
 
-- Baseline: **LSTM** (PyTorch wrapper with reusable modules)
-- Same data, same splits, same error metrics for both models
-- Five error metrics compared across real and synthetic data where the truth is known
-  - **Note:** <Add experimental transformer here or add footnote at LSTM above>
+- Compared **model-specific pipelines** using same data, same splits, same five error metrics
+- Evaluated on real and synthetic data with known truth
+- Assessed forecast accuracy, uncertainty, and limitations
+
+[^transformer]: LSTM stands for Long Short-Term Memory; An experimental transformer was also tested but excluded from main comparison.
+
 
 ::: {.placeholder}
 ![](../images/ml_pipelines.png){.nostretch width="85%" fig-align="left"}
