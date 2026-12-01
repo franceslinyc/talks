@@ -50,8 +50,6 @@ forecasting models to the workflows that run them at scale.
 
 - **Ph.D. in Statistics, OSU**: Bayesian state-space vs. deep learning
 - **SWE/ML intern, Posit**: open-source feature selection package
-- (DELETE) **Statistical consultant, OSU**: experimental design, advanced regression, and uncertainty-aware analysis for domain scientists
-- (DELETE) **Graduate teaching assistant, OSU**: explaining statistics to scientists, engineers, and other non-statisticians
 
 ::: notes
 ~1:00. Say the pitch sentence out loud, then one line per bullet.
@@ -469,7 +467,7 @@ coverage-analysis/     synthetic coverage study (gamma, zero-inflated gamma)
 - **Automated tests** cover every scoring method [^scoring] and the class hierarchy: **86% test coverage**, run by **GitHub Actions CI/CD**
 - **Object-oriented** design (S7), with a package website and CRAN reference manual
 
-[^scoring]: Scoring methods include: Regression/ANOVA F-test, correlation, random forest feature importance, information gain, ROC AUC, and more
+[^scoring]: Scoring methods include: Regression/ANOVA F-test, correlation, random forest feature importance, information gain, ROC AUC, and one more.
 :::
 
 ::: {.column width="55%"}
