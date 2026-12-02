@@ -504,7 +504,7 @@ This is your clearest "I write production-style code in a team" evidence.
 ## Working with scientists: consulting on experimental design
 
 ::: {.placeholder}
-FILL IN (later): one consulting project, as Question → Design → Analysis → Outcome.
+Fill in one consulting project, as Question → Design → Analysis → Outcome.
 Pick the one with the clearest effect on a client's decision.
 :::
 
@@ -555,10 +555,9 @@ task is most painful today.
 
 ## Summary
 
-- **Automated at scale**: ~9 months of runs in ~8 hours, via short scripts launching parallel HPC jobs
+- **Automated at scale**: ~9 months of runs in ~8 hours, launching parallel HPC jobs automatically
 - **Reliable models**: 40-60% lower error than an LSTM baseline, with calibrated uncertainty
 - **Maintainable software**: reusable tools with modular code, tests, and docs for open-source release, supported by AI agents with instruction files
-- (DELETE) **Works with scientists**: consulting, experimental design, clear communication
 
 **What I would bring to LMF**: turning manual computational procedures into
 reliable, documented, automated workflows.
