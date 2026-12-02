@@ -205,6 +205,8 @@ Naming the limitation yourself matches the posting's "limitations of results."
 - Evaluated on real and synthetic data with known truth
 - Assessed forecast **accuracy, uncertainty, and limitations**
 
+
+
 [^transformer]: LSTM stands for Long Short-Term Memory; An experimental transformer was also tested but excluded from main comparison.
 
 
@@ -224,14 +226,14 @@ Details of the experimental design table are in Backup.
 ::: {.column width="50%"}
 ::: {.stat}
 **40-60%**
-<br>improvement over LSTM across five error metrics [^metrics]
+<br>improvement over LSTM across five error metrics [^real] [^metrics]
 :::
 :::
 
 ::: {.column width="50%"}
 ::: {.stat}
 **95%**
-<br>empirical coverage of prediction intervals
+<br>empirical coverage of prediction intervals 
 :::
 :::
 
@@ -302,7 +304,9 @@ load_plot("p3_real_diff.rds")
 
 :::::
 
-[^metrics]: RMSE = root mean squared error; MAE = mean absolute error; MAPE = mean absolute percentage error; MASE = mean absolute scaled error.
+[^real]: NASA MERRA-2 hourly wind speed from Limon, CO: 8,760 (= 24 x 365) observations; 151 GB NetCDF → 143 KB RDS.
+
+[^metrics]: RMSE = root mean square error; MAE = mean absolute error; MAPE = percentage error; SMAPE = symmetric MAPE; MASE = scaled error.
 
 :::
 
@@ -332,7 +336,7 @@ prepare a one-sentence answer for "why is some coverage low?"
 :::
 
 
-[^coverage]: Coverage is the proportion of test observations within their 95$\%$ predictive intervals.
+[^coverage]: Coverage = the proportion of test observations within their 95$\%$ predictive intervals.
 
 ::::
 
