@@ -553,26 +553,22 @@ task is most painful today.
 :::
 
 
-## Summary
+# Summary {.divider .divider-light background-color="#E9B949"}
 
-- **Automated at scale**: ~9 months of runs in ~8 hours, launching parallel HPC jobs automatically
-- **Reliable models**: 40-60% lower error than an LSTM baseline, with calibrated uncertainty
+- **Automated at scale**: ~9 months of runs in ~8 hours, launching HPC jobs in parallel 
+- **Reliable models**: 40-60% lower error than a deep-learning baseline, with calibrated uncertainty
 - **Maintainable software**: reusable tools with modular code, tests, and docs for open-source release, supported by AI agents with instruction files
 
-**What I would bring to LMF**: turning manual computational procedures into
-reliable, documented, automated workflows.
+**What I would bring to LMF**: turning manual computational procedures into automated, reliable, maintainable workflows.
+
+<div style="text-align: right; margin-top: 1em;">
+<span style="font-size: 1.6em; font-weight: bold;">Thank you · Questions?</span><br>
+[[franceslinyc@gmail.com](mailto:franceslinyc@gmail.com) · [github.com/franceslinyc](https://github.com/franceslinyc)]{style="font-size: 0.78em;"}
+</div>
 
 ::: notes
 Message: close on the three takeaways and the JD. ~1:00. Then stop and invite questions.
 :::
-
-# Thank you {.divider .divider-light background-color="#E9B949"}
-
-Questions?
-
-<br>
-
-[franceslinyc@gmail.com](mailto:franceslinyc@gmail.com) · [github.com/franceslinyc](https://github.com/franceslinyc)
 
 # Backup {.divider background-color="#5F6B7A"}
 
