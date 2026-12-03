@@ -233,7 +233,7 @@ load_plot("p3_real_diff.rds")
 
 :::::
 
-[^real]: NASA MERRA-2 hourly wind speed from Limon, CO: 8,760 (= 24 x 365) observations; 151 GB NetCDF → 143 KB RDS.
+[^real]: NASA MERRA-2 hourly wind speed for Limon Wind Farm, CO for 2024: 151 GB NetCDF → 143 KB RDS; 8,760 (= 24 x 365) samples.
 
 [^metrics]: RMSE = root mean square error; MAE = mean absolute error; MAPE = percentage error; SMAPE = symmetric MAPE; MASE = scaled error.
 
