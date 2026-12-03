@@ -108,7 +108,7 @@ talk about the data, not the math. Mention rainfall data did not use insurance d
 :::
 
 
-## The model: copula-based mixture transition distribution (MTD)
+## The model: copula-based mixture transition distribution (MTD) [^mtd]
 
 - Predict the **distribution of the next value** from the previous $l$ values
 - Each past value contributes; learned weights show which ones matter 
@@ -126,6 +126,7 @@ details live in Backup.
 Naming the limitation yourself matches the posting's "limitations of results."
 :::
 
+[^mtd]: This work extends Zheng et al.’s (2022) MTD (Poisson, negative binomial) with copula-based variants (gamma, zero-inflated gamma).
 
 ## Validated it against a deep-learning baseline (**LSTM** [^transformer] )
 

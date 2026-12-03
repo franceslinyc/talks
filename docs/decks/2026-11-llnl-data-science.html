@@ -1402,8 +1402,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 <aside><ol class="aside-footnotes"><li id="fn1"><p>Same modeling challenges can arise in scientific measurements and sensor data.</p></li></ol></aside></section>
-<section id="the-model-copula-based-mixture-transition-distribution-mtd" class="slide level2">
-<h2>The model: copula-based mixture transition distribution (MTD)</h2>
+<section id="the-model-copula-based-mixture-transition-distribution-mtd-mtd" class="slide level2">
+<h2>The model: copula-based mixture transition distribution (MTD) <sup>1</sup></h2>
 <ul>
 <li>Predict the <strong>distribution of the next value</strong> from the previous <span class="math inline">\(l\)</span> values</li>
 <li>Each past value contributes; learned weights show which ones matter</li>
@@ -1428,7 +1428,7 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
-</section>
+<aside><ol class="aside-footnotes"><li id="fn2"><p>This work extends Zheng et al.’s (2022) MTD (Poisson, negative binomial) with copula-based variants (gamma, zero-inflated gamma).</p></li></ol></aside></section>
 <section id="validated-it-against-a-deep-learning-baseline-lstm-transformer" class="slide level2">
 <h2>Validated it against a deep-learning baseline (<strong>LSTM</strong> <sup>1</sup> )</h2>
 <ul>
@@ -1456,7 +1456,7 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
-<aside><ol class="aside-footnotes"><li id="fn2"><p>LSTM stands for Long Short-Term Memory; An experimental transformer was also tested but excluded from main comparison.</p></li></ol></aside></section>
+<aside><ol class="aside-footnotes"><li id="fn3"><p>LSTM stands for Long Short-Term Memory; An experimental transformer was also tested but excluded from main comparison.</p></li></ol></aside></section>
 <section id="result-40-60-better-forecasts-with-built-in-uncertainty" class="slide level2 scrollable">
 <h2>Result: <u>40-60% better forecasts</u>, with built-in uncertainty</h2>
 <div class="columns">
@@ -1657,7 +1657,7 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
-<aside><ol class="aside-footnotes"><li id="fn3"><p>NASA MERRA-2 hourly wind speed from Limon, CO: 8,760 (= 24 x 365) observations; 151 GB NetCDF → 143 KB RDS.</p></li><li id="fn4"><p>RMSE = root mean square error; MAE = mean absolute error; MAPE = percentage error; SMAPE = symmetric MAPE; MASE = scaled error.</p></li></ol></aside></section>
+<aside><ol class="aside-footnotes"><li id="fn4"><p>NASA MERRA-2 hourly wind speed from Limon, CO: 8,760 (= 24 x 365) observations; 151 GB NetCDF → 143 KB RDS.</p></li><li id="fn5"><p>RMSE = root mean square error; MAE = mean absolute error; MAPE = percentage error; SMAPE = symmetric MAPE; MASE = scaled error.</p></li></ol></aside></section>
 <section id="result-40-60-better-forecasts-with-built-in-uncertainty-1" class="slide level2 scrollable">
 <h2>Result: 40-60% better forecasts, <u>with built-in uncertainty</u></h2>
 <div class="columns">
@@ -1816,7 +1816,7 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
-<aside><ol class="aside-footnotes"><li id="fn5"><p>Coverage = the proportion of test observations within their 95<span class="math inline">\(\%\)</span> predictive intervals.</p></li></ol></aside></section>
+<aside><ol class="aside-footnotes"><li id="fn6"><p>Coverage = the proportion of test observations within their 95<span class="math inline">\(\%\)</span> predictive intervals.</p></li></ol></aside></section>
 <section id="potential-extensions" class="slide level2">
 <h2>Potential Extensions</h2>
 <ul>
@@ -1908,7 +1908,7 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
-<aside><ol class="aside-footnotes"><li id="fn6"><p>The configuration files specify the model settings for my software package, introduce later.</p></li></ol></aside></section></section>
+<aside><ol class="aside-footnotes"><li id="fn7"><p>The configuration files specify the model settings for my software package, introduce later.</p></li></ol></aside></section></section>
 <section>
 <section id="engineering" class="title-slide slide level1 divider center" data-background-color="#1E7F74">
 <h1>Engineering</h1>
@@ -1995,7 +1995,7 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
-<aside><ol class="aside-footnotes"><li id="fn7"><p>Scoring methods include Regression/ANOVA F-test, correlation, random forest feature importance, information gain, ROC AUC, and more.</p></li></ol></aside></section></section>
+<aside><ol class="aside-footnotes"><li id="fn8"><p>Scoring methods include Regression/ANOVA F-test, correlation, random forest feature importance, information gain, ROC AUC, and more.</p></li></ol></aside></section></section>
 <section>
 <section id="collaboration" class="title-slide slide level1 divider center" data-background-color="#D88A3D">
 <h1>Collaboration</h1>
@@ -2221,7 +2221,7 @@ f(x_t \mid \mathbf{x}^{t-1}) = \sum_{l=1}^L w_l f_l (x_t | x_{t-l})
 </div>
 </div>
 
-<aside><ol class="aside-footnotes"><li id="fn8"><p>Coverage = the proportion of test observations within their 95<span class="math inline">\(\%\)</span> predictive intervals.</p></li></ol></aside></section></section>
+<aside><ol class="aside-footnotes"><li id="fn9"><p>Coverage = the proportion of test observations within their 95<span class="math inline">\(\%\)</span> predictive intervals.</p></li></ol></aside></section></section>
 
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
