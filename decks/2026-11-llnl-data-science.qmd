@@ -341,6 +341,13 @@ Parameter coverage (82.5-100%, varies by scenario) is in Backup;
 prepare a one-sentence answer for "why is some coverage low?"
 :::
 
+## Potential Extensions
+
+- **MTD:** Extend the model to incorporate additional features, flexible dependence, and faster inference (e.g., variational inference).
+- **Deep learning:** Rigorously evaluate preliminary Transformer experiments and other architectures.
+- **Hybrid models:** Combine MTD's probabilistic structure and uncertainty quantification with the predictive flexibility of deep learning.
+- **Spatial extensions:** Extend time-series methods to 2D spatial data, exploring spatial MTD models and vision-based deep learning (e.g., Vision Transformer, Diffusion).
+
 ## Broader Impact on the Community
 
 - Wind speed forecasting supports renewable energy generation and grid planning.
