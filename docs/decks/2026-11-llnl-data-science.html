@@ -1306,19 +1306,24 @@ display:block!important;
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Automate manual computational procedures</td>
-<td style="text-align: left;">Automated HPC experiments</td>
-<td style="text-align: left;">PhD: Automation</td>
-</tr>
-<tr class="even">
 <td style="text-align: left;">Validate ML; assess uncertainty and limitations</td>
 <td style="text-align: left;">Model development, validation &amp; evaluation</td>
 <td style="text-align: left;">PhD: Research</td>
 </tr>
+<tr class="even">
+<td style="text-align: left;">Automate computational procedures</td>
+<td style="text-align: left;">Automated HPC experiments</td>
+<td style="text-align: left;">PhD: Automation</td>
+</tr>
 <tr class="odd">
-<td style="text-align: left;">Document, test, maintain, and collaborate</td>
+<td style="text-align: left;">Build and maintain reliable tools</td>
 <td style="text-align: left;">Modeling package + production-ready ML software</td>
 <td style="text-align: left;">Engineering: PhD + industry</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Collaborate across disciplines</td>
+<td style="text-align: left;">Advisor-supervised research, industry experience, and consulting</td>
+<td style="text-align: left;">Collaboration</td>
 </tr>
 </tbody>
 </table>
@@ -1338,83 +1343,9 @@ display:block!important;
 }</style></aside>
 </section></section>
 <section>
-<section id="automation" class="title-slide slide level1 divider center" data-background-color="#B85A2E">
-<h1>Automation</h1>
-<p>My PhD research focused on complex time-series forecasting problems that require computationally intensive Bayesian models.</p>
-</section>
-<section id="hpc-made-computationally-intensive-experiments-feasible" class="slide level2">
-<h2>HPC made computationally intensive experiments feasible</h2>
-<div class="columns">
-<div class="column" style="width:45%;">
-<div class="stat stat-orange">
-<p><strong>~9 months</strong> <br>aggregated, run one at a time</p>
-</div>
-</div><div class="column" style="width:10%;">
-<p><br></p>
-<p><strong>→</strong></p>
-</div><div class="column" style="width:45%;">
-<div class="stat stat-orange">
-<p><strong>~8 hours</strong> <br>automated, runs in parallel</p>
-</div>
-</div></div>
-<ul>
-<li>Each model run required 85,000 MCMC (Markov chain Monte Carlo) iterations, creating a <strong>computational bottleneck</strong> at scale</li>
-<li>Distributed hundreds of independent <strong>HPC (high-performance computing)</strong> jobs in parallel across compute nodes</li>
-<li>Reduced <strong>total elapsed runtime</strong> from ~9 months to ~8 hours</li>
-</ul>
-<aside class="notes">
-<p>Message: automation changed what was feasible. ~1:00. The 9 months is an estimate: 800 runs × 8 hours, one after another. The 8 hours assumes the runs can start concurrently (they can). Gain is not only speed: setup, submission, and collection are one script. If asked, runtime could be further reduced with inference methods such as Metropolis–Hastings, or variational inference.</p>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
-</section>
-<section id="reproducible-automated-workflows-for-large-scale-experiments" class="slide level2">
-<h2>Reproducible, automated workflows for large-scale experiments</h2>
-<div class="flow">
-<div class="step">
-<p><strong>Generate</strong> <br>Scripts generate data, model config.<sup>1</sup>, and Slurm jobs</p>
-</div>
-<div class="step">
-<p><strong>Submit</strong> <br>Send job arrays to the HPC scheduler</p>
-</div>
-<div class="step">
-<p><strong>Execute in parallel</strong> <br>Run hundreds of simulation jobs on cluster nodes</p>
-</div>
-<div class="step">
-<p><strong>Collect and evaluate</strong> <br>Return results for analysis</p>
-</div>
-</div>
-<ul>
-<li>Supported <strong>reproducible runs</strong> with independent random seeds for simulation replicates and MCMC chains</li>
-<li><strong>Automated experiment setup and HPC job submission</strong>, scaling to <strong>800 HPC jobs</strong> (5 datasets × 40 replicates per dataset × 4 runs per replicate)</li>
-<li><strong>Ported the workflows</strong> across two HPC clusters</li>
-</ul>
-<aside class="notes">
-<p>Message: this is a repeatable pipeline, not a one-off. ~1:30.</p>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
-<aside><ol class="aside-footnotes"><li id="fn1"><p>The configuration files specify the model settings for my software package, introduce later.</p></li></ol></aside></section></section>
-<section>
 <section id="research" class="title-slide slide level1 divider center" data-background-color="#2B5BA8">
 <h1>Research</h1>
-<p>To explain what these computational workflows were supporting, let me introduce the forecasting problems and the models I developed.</p>
+<p>My PhD research focused on forecasting rare and extreme time series events. Let me introduce the forecasting problems and the models I developed.</p>
 </section>
 <section id="forecasting-where-the-tails-matter" class="slide level2">
 <h2>Forecasting where the tails matter</h2>
@@ -1464,7 +1395,7 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
-<aside><ol class="aside-footnotes"><li id="fn2"><p>Same modeling challenges can arise in scientific measurements and sensor data.</p></li></ol></aside></section>
+<aside><ol class="aside-footnotes"><li id="fn1"><p>Same modeling challenges can arise in scientific measurements and sensor data.</p></li></ol></aside></section>
 <section id="the-model-copula-based-mixture-transition-distribution-mtd" class="slide level2">
 <h2>The model: copula-based mixture transition distribution (MTD)</h2>
 <ul>
@@ -1519,7 +1450,7 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
-<aside><ol class="aside-footnotes"><li id="fn3"><p>LSTM stands for Long Short-Term Memory; An experimental transformer was also tested but excluded from main comparison.</p></li></ol></aside></section>
+<aside><ol class="aside-footnotes"><li id="fn2"><p>LSTM stands for Long Short-Term Memory; An experimental transformer was also tested but excluded from main comparison.</p></li></ol></aside></section>
 <section id="result-40-60-better-forecasts-with-built-in-uncertainty" class="slide level2 scrollable">
 <h2>Result: <u>40-60% better forecasts</u>, with built-in uncertainty</h2>
 <div class="columns">
@@ -1720,7 +1651,7 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
-<aside><ol class="aside-footnotes"><li id="fn4"><p>NASA MERRA-2 hourly wind speed from Limon, CO: 8,760 (= 24 x 365) observations; 151 GB NetCDF → 143 KB RDS.</p></li><li id="fn5"><p>RMSE = root mean square error; MAE = mean absolute error; MAPE = percentage error; SMAPE = symmetric MAPE; MASE = scaled error.</p></li></ol></aside></section>
+<aside><ol class="aside-footnotes"><li id="fn3"><p>NASA MERRA-2 hourly wind speed from Limon, CO: 8,760 (= 24 x 365) observations; 151 GB NetCDF → 143 KB RDS.</p></li><li id="fn4"><p>RMSE = root mean square error; MAE = mean absolute error; MAPE = percentage error; SMAPE = symmetric MAPE; MASE = scaled error.</p></li></ol></aside></section>
 <section id="result-40-60-better-forecasts-with-built-in-uncertainty-1" class="slide level2 scrollable">
 <h2>Result: 40-60% better forecasts, <u>with built-in uncertainty</u></h2>
 <div class="columns">
@@ -1879,9 +1810,83 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
-<aside><ol class="aside-footnotes"><li id="fn6"><p>Coverage = the proportion of test observations within their 95<span class="math inline">\(\%\)</span> predictive intervals.</p></li></ol></aside></section></section>
+<aside><ol class="aside-footnotes"><li id="fn5"><p>Coverage = the proportion of test observations within their 95<span class="math inline">\(\%\)</span> predictive intervals.</p></li></ol></aside></section></section>
 <section>
-<section id="engineering" class="title-slide slide level1 divider center" data-background-color="#B85A2E">
+<section id="automation" class="title-slide slide level1 divider center" data-background-color="#B85A2E">
+<h1>Automation</h1>
+<p>Fitting and evaluating the MTD models required large-scale computation, so I automated and parallelized the experiments.</p>
+</section>
+<section id="hpc-made-computationally-intensive-experiments-feasible" class="slide level2">
+<h2>HPC made computationally intensive experiments feasible</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<div class="stat stat-orange">
+<p><strong>~9 months</strong> <br>aggregated, run one at a time</p>
+</div>
+</div><div class="column" style="width:10%;">
+<p><br></p>
+<p><strong>→</strong></p>
+</div><div class="column" style="width:45%;">
+<div class="stat stat-orange">
+<p><strong>~8 hours</strong> <br>automated, runs in parallel</p>
+</div>
+</div></div>
+<ul>
+<li>Each model run required 85,000 MCMC (Markov chain Monte Carlo) iterations, creating a <strong>computational bottleneck</strong> at scale</li>
+<li>Distributed hundreds of independent <strong>HPC (high-performance computing)</strong> jobs in parallel across compute nodes</li>
+<li>Reduced <strong>total elapsed runtime</strong> from ~9 months to ~8 hours</li>
+</ul>
+<aside class="notes">
+<p>Message: automation changed what was feasible. ~1:00. The 9 months is an estimate: 800 runs × 8 hours, one after another. The 8 hours assumes the runs can start concurrently (they can). Gain is not only speed: setup, submission, and collection are one script. If asked, runtime could be further reduced with inference methods such as Metropolis–Hastings, or variational inference.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+<section id="reproducible-automated-workflows-for-large-scale-experiments" class="slide level2">
+<h2>Reproducible, automated workflows for large-scale experiments</h2>
+<div class="flow">
+<div class="step">
+<p><strong>Generate</strong> <br>Scripts generate data, model config.<sup>1</sup>, and Slurm jobs</p>
+</div>
+<div class="step">
+<p><strong>Submit</strong> <br>Send job arrays to the HPC scheduler</p>
+</div>
+<div class="step">
+<p><strong>Execute in parallel</strong> <br>Run hundreds of simulation jobs on cluster nodes</p>
+</div>
+<div class="step">
+<p><strong>Collect and evaluate</strong> <br>Return results for analysis</p>
+</div>
+</div>
+<ul>
+<li>Supported <strong>reproducible runs</strong> with independent random seeds for simulation replicates and MCMC chains</li>
+<li><strong>Automated experiment setup and HPC job submission</strong>, scaling to <strong>800 HPC jobs</strong> (5 datasets × 40 replicates per dataset × 4 runs per replicate)</li>
+<li><strong>Ported the workflows</strong> across two HPC clusters</li>
+</ul>
+<aside class="notes">
+<p>Message: this is a repeatable pipeline, not a one-off. ~1:30.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+<aside><ol class="aside-footnotes"><li id="fn6"><p>The configuration files specify the model settings for my software package, introduce later.</p></li></ol></aside></section></section>
+<section>
+<section id="engineering" class="title-slide slide level1 divider center" data-background-color="#1E7F74">
 <h1>Engineering</h1>
 <p>Beyond developing and evaluating the models, I also built reusable software to make the computational work easier to maintain and reproduce.</p>
 </section>
@@ -1968,12 +1973,15 @@ display:block!important;
 }</style></aside>
 <aside><ol class="aside-footnotes"><li id="fn7"><p>Scoring methods include Regression/ANOVA F-test, correlation, random forest feature importance, information gain, ROC AUC, and more.</p></li></ol></aside></section></section>
 <section>
-<section id="fit" class="title-slide slide level1 divider center" data-background-color="#1E7F74">
-<h1>Fit</h1>
-
+<section id="collaboration" class="title-slide slide level1 divider center" data-background-color="#D88A3D">
+<h1>Collaboration</h1>
+<p>Beyond my PhD research, I’ve worked with software teams and consulted with scientists across fields.</p>
 </section>
-<section id="working-with-scientists-consulting-on-experimental-design" class="slide level2">
-<h2>Working with scientists: consulting on experimental design</h2>
+<section id="todo" class="slide level2">
+<h2>[TODO]</h2>
+</section>
+<section id="move-to-backup-working-with-scientists-consulting-on-experimental-design" class="slide level2">
+<h2>[Move to Backup?] Working with scientists: consulting on experimental design</h2>
 <div class="placeholder">
 <p>Fill in one consulting project, as Question → Design → Analysis → Outcome. Pick the one with the clearest effect on a client’s decision.</p>
 </div>
@@ -2033,6 +2041,11 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section></section>
+<section id="fit-and-next-steps" class="title-slide slide level1 divider center" data-background-color="#3B82B8">
+<h1>Fit and next steps</h1>
+
+</section>
+
 <section id="summary" class="title-slide slide level1 divider divider-light center" data-background-color="#E9B949">
 <h1>Summary</h1>
 <ul>

@@ -61,9 +61,10 @@ Goal: they know in 60 seconds that you are both a modeler and a builder.
 ::: {style="font-size: 1.4em;"}
 | The role asks for | I will show | Section |
 |:---|:---|:---|
-| Automate manual computational procedures | Automated HPC experiments | PhD: Automation |
 | Validate ML; assess uncertainty and limitations | Model development, validation & evaluation | PhD: Research |
-| Document, test, maintain, and collaborate | Modeling package + production-ready ML software | Engineering: PhD + industry |
+| Automate computational procedures | Automated HPC experiments | PhD: Automation |
+| Build and maintain reliable tools | Modeling package + production-ready ML software | Engineering: PhD + industry |
+| Collaborate across disciplines | Advisor-supervised research, industry experience, and consulting | Collaboration |
 :::
 
 ::: notes
@@ -72,84 +73,11 @@ Honest gap, say if asked: databases and instrument interfaces are where I would
 ramp up, using the same observe-automate-validate loop. Do not claim them.
 :::
 
-# Automation {.divider background-color="#B85A2E"}
-
-My PhD research focused on complex time-series forecasting problems that require computationally intensive Bayesian models.
-
-## HPC made computationally intensive experiments feasible
-
-:::: {.columns}
-
-::: {.column width="45%"}
-::: {.stat .stat-orange}
-**~9 months**
-<br>aggregated, run one at a time
-:::
-:::
-
-::: {.column width="10%"}
-<br>
-
-**→**
-:::
-
-::: {.column width="45%"}
-::: {.stat .stat-orange}
-**~8 hours**
-<br>automated, runs in parallel
-:::
-:::
-
-::::
-
-- Each model run required 85,000 MCMC (Markov chain Monte Carlo) iterations, creating a **computational bottleneck** at scale
-- Distributed hundreds of independent **HPC (high-performance computing)** jobs in parallel across compute nodes 
-- Reduced **total elapsed runtime** from ~9 months to ~8 hours 
-
-
-::: notes
-Message: automation changed what was feasible. ~1:00.
-The 9 months is an estimate: 800 runs × 8 hours, one after another.
-The 8 hours assumes the runs can start concurrently (they can).
-Gain is not only speed: setup, submission, and collection are one script.
-If asked, runtime could be further reduced with inference methods such as Metropolis–Hastings, or variational inference.
-:::
-
-## Reproducible, automated workflows for large-scale experiments
-
-::::: {.flow}
-:::: {.step}
-**Generate**
-<br>Scripts generate data, model config.[^config], and Slurm jobs
-::::
-:::: {.step}
-**Submit**
-<br>Send job arrays to the HPC scheduler
-::::
-:::: {.step}
-**Execute in parallel**
-<br>Run hundreds of simulation jobs on cluster nodes
-::::
-:::: {.step}
-**Collect and evaluate**
-<br>Return results for analysis
-::::
-:::::
-
-- Supported **reproducible runs** with independent random seeds for simulation replicates and MCMC chains
-- **Automated experiment setup and HPC job submission**, scaling to **800 HPC jobs** (5 datasets × 40 replicates per dataset × 4 runs per replicate)
-- **Ported the workflows** across two HPC clusters 
-
-[^config]: The configuration files specify the model settings for my software package, introduce later.
-
-::: notes
-Message: this is a repeatable pipeline, not a one-off. ~1:30.
-:::
-
 
 # Research {.divider background-color="#2B5BA8"}
 
-To explain what these computational workflows were supporting, let me introduce the forecasting problems and the models I developed.
+My PhD research focused on forecasting rare and extreme time series events. Let me introduce the forecasting problems and the models I developed.
+
 
 ## Forecasting where the tails matter
 
@@ -413,8 +341,81 @@ Parameter coverage (82.5-100%, varies by scenario) is in Backup;
 prepare a one-sentence answer for "why is some coverage low?"
 :::
 
+# Automation {.divider background-color="#B85A2E"}
 
-# Engineering {.divider background-color="#B85A2E"}
+Fitting and evaluating the Bayesian models required large-scale computation, so I automated and parallelized the experiments.
+
+## HPC made computationally intensive experiments feasible
+
+:::: {.columns}
+
+::: {.column width="45%"}
+::: {.stat .stat-orange}
+**~9 months**
+<br>aggregated, run one at a time
+:::
+:::
+
+::: {.column width="10%"}
+<br>
+
+**→**
+:::
+
+::: {.column width="45%"}
+::: {.stat .stat-orange}
+**~8 hours**
+<br>automated, runs in parallel
+:::
+:::
+
+::::
+
+- Each model run required 85,000 MCMC (Markov chain Monte Carlo) iterations, creating a **computational bottleneck** at scale
+- Distributed hundreds of independent **HPC (high-performance computing)** jobs in parallel across compute nodes 
+- Reduced **total elapsed runtime** from ~9 months to ~8 hours 
+
+
+::: notes
+Message: automation changed what was feasible. ~1:00.
+The 9 months is an estimate: 800 runs × 8 hours, one after another.
+The 8 hours assumes the runs can start concurrently (they can).
+Gain is not only speed: setup, submission, and collection are one script.
+If asked, runtime could be further reduced with inference methods such as Metropolis–Hastings, or variational inference.
+:::
+
+## Reproducible, automated workflows for large-scale experiments
+
+::::: {.flow}
+:::: {.step}
+**Generate**
+<br>Scripts generate data, model config.[^config], and Slurm jobs
+::::
+:::: {.step}
+**Submit**
+<br>Send job arrays to the HPC scheduler
+::::
+:::: {.step}
+**Execute in parallel**
+<br>Run hundreds of simulation jobs on cluster nodes
+::::
+:::: {.step}
+**Collect and evaluate**
+<br>Return results for analysis
+::::
+:::::
+
+- Supported **reproducible runs** with independent random seeds for simulation replicates and MCMC chains
+- **Automated experiment setup and HPC job submission**, scaling to **800 HPC jobs** (5 datasets × 40 replicates per dataset × 4 runs per replicate)
+- **Ported the workflows** across two HPC clusters 
+
+[^config]: The configuration files specify the model settings for my software package, introduce later.
+
+::: notes
+Message: this is a repeatable pipeline, not a one-off. ~1:30.
+:::
+
+# Engineering {.divider background-color="#1E7F74"}
 
 Beyond developing and evaluating the models, I also built reusable software to make the computational work easier to maintain and reproduce.
 
@@ -503,9 +504,13 @@ coverage-analysis/     synthetic coverage study (gamma, zero-inflated gamma)
 This is your clearest "I write production-style code in a team" evidence.
 :::
 
-# Fit {.divider background-color="#1E7F74"}
+# Collaboration {.divider background-color="#D88A3D"}
 
-## Working with scientists: consulting on experimental design
+Beyond my PhD research, I’ve worked with software teams and consulted with scientists across fields.
+
+## [TODO: Add brief PhD + industry and bring consulting slide from previous interview here.]
+
+## [Move to Backup?] Working with scientists: consulting on experimental design
 
 ::: {.placeholder}
 Fill in one consulting project, as Question → Design → Analysis → Outcome.
@@ -556,6 +561,8 @@ Tailor to something you learned about LMF. If unsure, ask in Q&A which manual
 task is most painful today.
 :::
 
+
+# Fit and next steps {.divider background-color="#3B82B8"}
 
 # Summary {.divider .divider-light background-color="#E9B949"}
 
