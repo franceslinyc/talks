@@ -585,7 +585,7 @@ task is most painful today.
 
 - **Automated at scale**: ~9 months of runs in ~8 hours, launching HPC jobs in parallel 
 - **Reliable models**: 40-60% lower error than a deep-learning baseline, with calibrated uncertainty
-- **Maintainable software**: reusable tools with modular code, tests, and docs for open-source release, supported by AI agents with instruction files
+- **Maintainable software**: reusable tools with modular code, tests, and docs for open-source release, supported by AI agents with instruction files (for PhD) + production ML (for industry)
 
 **What I would bring to LMF**: turning manual computational procedures into automated, reliable, maintainable workflows.
 
