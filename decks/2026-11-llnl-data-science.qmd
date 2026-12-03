@@ -130,7 +130,7 @@ Naming the limitation yourself matches the posting's "limitations of results."
 
 ## Validated it against a deep-learning baseline (**LSTM** [^transformer] )
 
-- Compared **model-specific pipelines** using same data, same splits, same five error metrics
+- Compared **model-specific pipelines** using same data, same train/test splits, same error metrics
 - Evaluated on real and synthetic data with known truth
 - Assessed forecast **accuracy, uncertainty, and limitations**
 
