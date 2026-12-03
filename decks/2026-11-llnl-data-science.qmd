@@ -341,6 +341,15 @@ Parameter coverage (82.5-100%, varies by scenario) is in Backup;
 prepare a one-sentence answer for "why is some coverage low?"
 :::
 
+## Broader Impact on the Community
+
+- Wind speed forecasting supports renewable energy generation and grid planning.
+- The same methods can extend to scientific measurements and sensor data.
+- Uncertainty quantification helps anticipate variability and inform operational decisions.
+
+**Ultimately:** More reliable energy systems and better-informed scientific operations.
+
+
 # Automation {.divider background-color="#B85A2E"}
 
 Fitting and evaluating the Bayesian models required large-scale computation, so I automated and parallelized the experiments.
