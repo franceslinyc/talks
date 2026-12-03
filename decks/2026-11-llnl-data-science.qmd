@@ -617,3 +617,57 @@ Parameter coverage 82.5-100% (synthetic, 40 replicates); table of the 10 scenari
 ::: {.placeholder}
 Layers, hidden size, learning rate, early stopping, training/validation split
 :::
+
+## Backup: MTD Extension to Zero-Inflated Gamma {.scrollable}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+::: {.stat}
+**93-94%**
+<br>empirical coverage of prediction intervals [^coverage]
+:::
+:::
+
+::: {.column width="50%"}
+
+:::
+
+
+[^coverage]: Coverage = the proportion of test observations within their 95$\%$ predictive intervals.
+
+::::
+
+
+
+::: {.panel-tabset}
+
+### precipitation at Quibdó, Colombia; p(zero) = 0.34
+
+::::: columns
+::: {.column width="55%" .table-col}
+```{r}
+load_plot("p1_real_rain.rds")
+```
+:::
+
+::: {.column width="45%"}
+
+:::
+:::::
+
+### precipitation at Medan, North Sumatra; p(zero) = 0.69
+
+::::: columns
+::: {.column width="55%" .table-col}
+```{r}
+load_plot("p3_real_rain.rds")
+```
+:::
+
+::: {.column width="45%"}
+
+:::
+:::::
+
+:::
