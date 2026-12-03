@@ -622,14 +622,14 @@ Layers, hidden size, learning rate, early stopping, training/validation split
 
 :::: {.columns}
 
-::: {.column width="50%"}
+::: {.column width="65%"}
 ::: {.stat}
 **93-94%**
 <br>empirical coverage of prediction intervals [^coverage]
 :::
 :::
 
-::: {.column width="50%"}
+::: {.column width="30%"}
 
 :::
 
