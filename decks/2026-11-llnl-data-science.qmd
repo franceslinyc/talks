@@ -260,13 +260,13 @@ prepare a one-sentence answer for "why is some coverage low?"
 ::: {.column width="50%"}
 ::: {.stat}
 **95%**
-<br>empirical coverage of prediction intervals [^coverage]
+<br>empirical coverage of prediction intervals [^coverage] [^anomaly]
 :::
 :::
 
 
 [^coverage]: Coverage = the proportion of test observations within their 95$\%$ predictive intervals.
-
+[^anomaly]: Predictive intervals can flag potential anomalies while accounting for uncertainty.
 ::::
 
 ```{=html}
