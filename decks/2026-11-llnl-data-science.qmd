@@ -629,6 +629,8 @@ Trace plots, R-hat, effective sample size, run times
 | Coverage study | n/a | 2 of 10 scenarios × 40 replicates × 4 chains |
 | Matched simulations | n/a | 5 (one per real dataset) × 40 replicates × 4 chains |
 
+## Backup: data acquisition & EDA
+
 ## Backup: parameter coverage by scenario
 
 ::: {.placeholder}
