@@ -214,7 +214,7 @@ init_data <- c(
   0.084,
   0.023
 )
-ndata <- 5400
+ndata <- 2000
 seed_vec <- c(7)
 
 epsilon_values <- c(0.09)
