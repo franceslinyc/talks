@@ -233,7 +233,7 @@ load_plot("p3_real_diff.rds")
 
 :::::
 
-[^real]: NASA MERRA-2 hourly wind speed for Limon Wind Farm, CO for 2024: 151 GB NetCDF → 143 KB RDS; 8,760 (= 24 x 365) samples.
+[^real]: Hourly wind speed at Limon Wind Energy Center, CO for 2024, fetched from NASA MERRA-2 using specified time range and bounding box: 151 GB NetCDF → 143 KB RDS (8,784 samples).
 
 [^metrics]: RMSE = root mean square error; MAE = mean absolute error; MAPE = percentage error; SMAPE = symmetric MAPE; MASE = scaled error.
 
@@ -527,6 +527,10 @@ Beyond my PhD research, I’ve worked with software teams and consulted with sci
 
 ## [TODO: Add brief PhD + industry and bring consulting slide from previous interview here.]
 
+- **PhD**: 
+- **Industry**:  
+- **Consulting**: 
+
 ## [Move to Backup?] Working with scientists: consulting on experimental design
 
 ::: {.placeholder}
@@ -581,10 +585,10 @@ task is most painful today.
 
 # Fit and next steps {.divider background-color="#3B82B8"}
 
-# Summary {.divider .divider-light background-color="#E9B949"}
+# Fit {.divider .divider-light background-color="#E9B949"}
 
-- **Automated at scale**: ~9 months of runs in ~8 hours, launching HPC jobs in parallel 
 - **Reliable models**: 40-60% lower error than a deep-learning baseline, with calibrated uncertainty
+- **Automated at scale**: ~9 months of runs in ~8 hours, launching HPC jobs in parallel 
 - **Maintainable software**: reusable tools with modular code, tests, and docs for open-source release, supported by AI agents with instruction files (for PhD) + production ML (for industry)
 
 **What I would bring to LMF**: turning manual computational procedures into automated, reliable, maintainable workflows.
