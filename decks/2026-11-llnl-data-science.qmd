@@ -360,7 +360,7 @@ prepare a one-sentence answer for "why is some coverage low?"
 
 # Automation {.divider background-color="#B85A2E"}
 
-Fitting and evaluating Bayesian models required large-scale computation, so I automated and parallelized the experiments on high-performance computing (HPC).
+Fitting and evaluating Bayesian models required large-scale computation, so I automated and parallelized the experiments on high-performance computing (HPC) clusters.
 
 ## HPC made computationally intensive experiments feasible
 
@@ -442,8 +442,8 @@ Beyond developing and evaluating the models, I also built reusable software to m
 ::: {.column width="45%"}
 - `mtd`: R/C++ **mixture transition distribution (MTD) for time-series forecasting**, with model code separate from experiment scripts
 - **Version control** with **Git**; package compiled and run on HPC clusters
-- **AI agents** (guided by `AGENTS.md`) now **support engineering workflows** (planning, editing code/tests/docs, and opening PRs)
-- **CI/CD** planned for open-source release
+- **AI agents** (guided by `AGENTS.md`) now **support engineering workflows** (planning, editing code/tests/docs, and opening PRs); **CI/CD** planned for open-source release
+- **Future?** Agentic workflows for multi-step tasks and result validation
 :::
 
 ::: {.column width="55%"}
