@@ -109,7 +109,7 @@ talk about the data, not the math. Mention rainfall data did not use insurance d
 :::
 
 
-## The model: copula-based mixture transition distribution (MTD) [^mtd]
+## The model: copula-based mixture transition distribution (MTD) 
 
 - Predict the **distribution of the next value** from the previous $l$ values
 - Each past value contributes; learned weights show which ones matter
@@ -127,7 +127,6 @@ details live in Backup.
 Naming the limitation yourself matches the posting's "limitations of results."
 :::
 
-[^mtd]: This work extends Zheng et al.’s (2022) MTD (Poisson, negative binomial) with copula-based variants (gamma, zero-inflated gamma).
 
 ## Validated it against a deep-learning baseline (**LSTM** [^transformer] )
 
@@ -343,17 +342,17 @@ Parameter coverage (82.5-100%, varies by scenario) is in Backup;
 prepare a one-sentence answer for "why is some coverage low?"
 :::
 
-## Potential Extensions
+## Extensions of the work
 
-- **MTD:** Extend the model to incorporate additional features, flexible dependence, and faster inference (e.g., variational inference).
-- **Deep learning:** Rigorously evaluate preliminary Transformer experiments and other architectures.
+> - **MTD:** Extend to incorporate additional features, flexible dependence + distribution options, and faster inference (e.g., variational inference).
+- **Deep learning:** Rigorously evaluate preliminary Transformer experiments and other network architectures.
 - **Hybrid models:** Combine MTD's probabilistic structure and uncertainty quantification with the predictive flexibility of deep learning.
-- **Spatial extensions:** Extend time-series methods to 2D spatial data, exploring spatial MTD models and vision-based deep learning (e.g., Vision Transformer, Diffusion).
+- **Spatial extensions:** Extend 1D time-series/sequence methods to 2D spatial data, exploring spatial MTD models and vision-based deep learning (e.g., Vision Transformer, Diffusion).
 
 ## Broader Impact on the Community
 
 - Wind speed forecasting supports renewable energy generation and grid planning.
-- The same methods can extend to scientific measurements and sensor data.
+- The same methods can extend to model scientific measurements and sensor data.
 - Uncertainty quantification helps anticipate variability and inform operational decisions.
 
 **Ultimately:** More reliable energy systems and better-informed scientific operations.

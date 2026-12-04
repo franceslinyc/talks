@@ -8,7 +8,7 @@ g = Graph(
     node_attr={
         "shape": "circle",
         "style": "solid",
-        "fontsize": "15",
+        "fontsize": "16",
         "fixedsize": "true",
         "width": "1.0",
         "fontname": "Times-Roman",
