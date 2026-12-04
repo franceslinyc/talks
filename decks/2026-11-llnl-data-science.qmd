@@ -351,9 +351,9 @@ prepare a one-sentence answer for "why is some coverage low?"
 
 ## Broader Impact on the Community
 
-- Wind speed forecasting supports renewable energy generation and grid planning.
-- The same methods can extend to model scientific measurements and sensor data.
-- Uncertainty quantification helps anticipate variability and inform operational decisions.
+- Wind speed forecasting $\to$ **supports** renewable energy generation and grid planning.
+- The same methods can $\to$ **extend** to model scientific measurements and sensor data.
+- Uncertainty quantification $\to$ **helps** anticipate variability and inform operational decisions.
 
 **Ultimately:** More reliable energy systems and better-informed scientific operations.
 
