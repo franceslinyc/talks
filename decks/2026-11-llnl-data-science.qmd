@@ -117,7 +117,7 @@ talk about the data, not the math. Mention rainfall data did not use insurance d
   - **Limitation:** $O(LN)$ cost per iteration, where $L \ll N$ ($L$ lags, $N$ observations); Bayesian fitting requires **tens of thousands of iterations**, so automation matters for experiments
 
 ::: {.placeholder}
-![](../images/lag_diagram.png){.nostretch width="55%"}
+![](../images/lag_diagram.png){.nostretch width="45%"}
 ::: 
 
 ::: notes

@@ -27,13 +27,18 @@ labels = {
 for node_id, label in labels.items():
     g.node(node_id, label=f"<{label}>")
 
+# Invisible chain: keeps the lag nodes in their current positions,
+# but draws no line between them.
 for left, right in zip(("X1", "X2", "X3", "X4"), ("X2", "X3", "X4", "X5")):
-    g.edge(left, right)
+    g.edge(left, right, style="invis")
 
-# Keep X5 and X6 on the same rank, without connecting them.
+# Dashed edges from every lag to X_t.
+for lag in ("X1", "X2", "X3", "X4", "X5"):
+    g.edge(lag, "X6", style="dashed", constraint="false")
+
+# Keep X5 and X6 on the same rank (same position as before).
 g.body.append("{ rank=same; X5; X6; }")
 
-#g.render("lag_diagram", cleanup=True)
 g.format = "png"
 g.graph_attr.update(dpi="300", size="12,3!")
 g.render("/Users/franceslin/GitHub/talks/images/lag_diagram", cleanup=True)
