@@ -530,56 +530,6 @@ Beyond my PhD research, I’ve worked with software teams and consulted with sci
 - **Industry**:  
 - **Consulting**: 
 
-## [Move to Backup?] Working with scientists: consulting on experimental design
-
-::: {.placeholder}
-Fill in one consulting project, as Question → Design → Analysis → Outcome.
-Pick the one with the clearest effect on a client's decision.
-:::
-
-- **Question**: what did the client need to know?
-- **Design**: how did you plan the experiment?
-- **Analysis**: what did you do, and what did you tell them?
-- **Outcome**: what changed because of it?
-
-::: notes
-Message: I translate scientists' questions into designs and analyses. ~1:30.
-Experimental design is listed in the posting's desired skills.
-:::
-
-
-## How I would automate a manual procedure
-
-::::: {.flow .flow-teal}
-:::: {.step}
-**Observe**
-<br>Shadow the current procedure; record every step and decision
-::::
-:::: {.step}
-**Automate**
-<br>Script it; start with the highest-value step
-::::
-:::: {.step}
-**Validate**
-<br>Compare against the manual result; quantify differences
-::::
-:::: {.step}
-**Document**
-<br>Procedure, tests, and known limits
-::::
-:::: {.step}
-**Hand off**
-<br>Train users; keep it maintainable
-::::
-:::::
-
-- Same loop I used for my simulation workflow: manual runs became scripted, tested batches
-
-::: notes
-Message: I have a repeatable method for the job itself. ~1:30.
-Tailor to something you learned about LMF. If unsure, ask in Q&A which manual
-task is most painful today.
-:::
 
 
 # Fit and next steps {.divider background-color="#3B82B8"}
@@ -699,4 +649,55 @@ load_plot("p3_real_rain.rds")
 :::
 :::::
 
+:::
+
+## Backup: working with scientists: consulting on experimental design
+
+::: {.placeholder}
+Fill in one consulting project, as Question → Design → Analysis → Outcome.
+Pick the one with the clearest effect on a client's decision.
+:::
+
+- **Question**: what did the client need to know?
+- **Design**: how did you plan the experiment?
+- **Analysis**: what did you do, and what did you tell them?
+- **Outcome**: what changed because of it?
+
+::: notes
+Message: I translate scientists' questions into designs and analyses. ~1:30.
+Experimental design is listed in the posting's desired skills.
+:::
+
+
+## Backup: how I would automate a manual procedure
+
+::::: {.flow .flow-teal}
+:::: {.step}
+**Observe**
+<br>Shadow the current procedure; record every step and decision
+::::
+:::: {.step}
+**Automate**
+<br>Script it; start with the highest-value step
+::::
+:::: {.step}
+**Validate**
+<br>Compare against the manual result; quantify differences
+::::
+:::: {.step}
+**Document**
+<br>Procedure, tests, and known limits
+::::
+:::: {.step}
+**Hand off**
+<br>Train users; keep it maintainable
+::::
+:::::
+
+- Same loop I used for my simulation workflow: manual runs became scripted, tested batches
+
+::: notes
+Message: I have a repeatable method for the job itself. ~1:30.
+Tailor to something you learned about LMF. If unsure, ask in Q&A which manual
+task is most painful today.
 :::
