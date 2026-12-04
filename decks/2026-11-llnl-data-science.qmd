@@ -524,11 +524,12 @@ This is your clearest "I write production-style code in a team" evidence.
 
 Beyond my PhD research, I’ve worked with software teams and consulted with scientists across fields.
 
-## [TODO: Add brief PhD + industry and bring consulting slide from previous interview here.]
+## Collaboration across research, industry, and science
 
-- **PhD**: 
-- **Industry**:  
-- **Consulting**: 
+- **Ongoing PhD collaboration at OSU**: Work with my co-advisors to publish the research and release the `mtd` software
+- **Internship at Posit**: Collaborated with open-source developers and maintainers on code review, documentation, and tutorials
+- **Consulting at OSU**: Partnered with graduate student researchers across 8 research projects, turning research questions into analysis plans and results
+  - **e.g.,** Helped prevent an underpowered experiment; a postdoc researcher adopted the design and reused my analysis code 
 
 
 
