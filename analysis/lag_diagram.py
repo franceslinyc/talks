@@ -27,12 +27,16 @@ labels = {
 for node_id, label in labels.items():
     g.node(node_id, label=f"<{label}>")
 
-# Invisible chain: keeps the lag nodes in their current positions,
-# but draws no line between them.
-for left, right in zip(("X1", "X2", "X3", "X4"), ("X2", "X3", "X4", "X5")):
+# Dots live on the X1 -> X2 edge as a label: the line is transparent,
+# the label is not, and no extra node/rank is created.
+g.edge("X1", "X2", label="<<SUB>......</SUB>>", fontsize="28", fontname="Times-Roman",
+       color="transparent", fontcolor="black")
+
+# Remaining invisible chain edges (same as before).
+for left, right in zip(("X2", "X3", "X4"), ("X3", "X4", "X5")):
     g.edge(left, right, style="invis")
 
-# Dashed edges from every lag to X_t.
+# Dashed edges from every lag to X_t (none from the dots).
 for lag in ("X1", "X2", "X3", "X4", "X5"):
     g.edge(lag, "X6", style="dashed", constraint="false")
 
