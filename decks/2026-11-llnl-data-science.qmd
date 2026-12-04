@@ -448,7 +448,7 @@ Beyond developing and evaluating the models, I also built reusable software to m
 
 ::: {.column width="55%"}
 ```text
-mtd/                      modular R/C++ package for modeling 
+mtd/                      R/C++ package for modeling 
 ├── model code
 ├── package metadata + build config.
 ├── documentation
@@ -509,7 +509,7 @@ coverage-analysis/     synthetic coverage study (gamma, zero-inflated gamma)
 ![](../images/filtro_manual.png){.fragment fragment-index=2}
 :::
 ::: {.caption}
-[GitHub contribution](https://github.com/tidymodels/filtro) · [Package website](https://filtro.tidymodels.org) · [Reference manual](https://cloud.r-project.org/web/packages/filtro/refman/filtro.html)
+[Lead contributor](https://github.com/tidymodels/filtro) · [Package website](https://filtro.tidymodels.org) · [Reference manual](https://cloud.r-project.org/web/packages/filtro/refman/filtro.html)
 :::
 :::
 
