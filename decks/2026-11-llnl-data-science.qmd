@@ -391,7 +391,7 @@ Fitting and evaluating Bayesian models required large-scale computation, so I au
 - Automating and parallelizing the runs cut **total elapsed runtime** from ~9 months to ~8 hours
 - Made 800 **computationally intensive** model runs/HPC jobs feasible [^800] 
 
-[^800]: ~9 months is the estimated sequential runtime: ~8 hours per run × 800 runs. 800 runs/jobs came from the experiment design: 5 datasets × 40 replicates × 4 runs per replicate. Each run/job took ~8 hours because it required 85,000 MCMC (Markov chain Monte Carlo) iterations.
+[^800]: ~9 months is the sequential runtime: ~8 hours per run × 800 runs. 800 runs/jobs came from the experiment design: 5 datasets × 40 replicates × 4 runs per replicate. Each run/job took ~8 hours because it required 85,000 MCMC (Markov chain Monte Carlo) iterations.
 
 ::: notes
 Message: automation changed what was feasible. ~1:00.
@@ -406,7 +406,7 @@ If asked, runtime could be further reduced with inference methods such as Metrop
 ::::: {.flow}
 :::: {.step}
 **Generate**
-<br>Scripts generate data, model config.[^config], and Slurm jobs
+<br>Scripts generate data, model config.[^config], and job scripts
 ::::
 :::: {.step}
 **Submit**

@@ -1876,12 +1876,12 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
-<aside><ol class="aside-footnotes"><li id="fn6"><p>~9 months is the estimated sequential runtime: ~8 hours per run × 800 runs. 800 runs/jobs came from the experiment design: 5 datasets × 40 replicates × 4 runs per replicate. Each run/job took ~8 hours because it required 85,000 MCMC (Markov chain Monte Carlo) iterations.</p></li></ol></aside></section>
+<aside><ol class="aside-footnotes"><li id="fn6"><p>~9 months is the sequential runtime: ~8 hours per run × 800 runs. 800 runs/jobs came from the experiment design: 5 datasets × 40 replicates × 4 runs per replicate. Each run/job took ~8 hours because it required 85,000 MCMC (Markov chain Monte Carlo) iterations.</p></li></ol></aside></section>
 <section id="automating-large-scale-reproducible-experiments" class="slide level2">
 <h2>Automating large-scale reproducible experiments</h2>
 <div class="flow">
 <div class="step">
-<p><strong>Generate</strong> <br>Scripts generate data, model config.<sup>1</sup>, and Slurm jobs</p>
+<p><strong>Generate</strong> <br>Scripts generate data, model config.<sup>1</sup>, and job scripts</p>
 </div>
 <div class="step">
 <p><strong>Submit</strong> <br>Send job arrays to the HPC scheduler</p>
