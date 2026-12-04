@@ -83,15 +83,16 @@ My PhD research focused on forecasting rare and extreme time series events. Let 
 
 :::: {.columns}
 
-::: {.column width="45%"}
+::: {.column width="43%"}
 - **Rare and extreme** events are costly
-- Relevant in **energy and other fields** [^field] 
+- Relevant in **energy and other fields** 
+(e.g., scientific measurements and sensor data) 
 - Data behind them have **temporal dependence** and are **skewed** (tailed) and often **zero-heavy**
 - Gaussian-error models can fail on these patterns
 - Decisions need the **full range of likely outcomes**, not a single point forecast
 :::
 
-::: {.column width="55%"}
+::: {.column width="57%"}
 | Gamma (windspeed-like) | Zero-inflated gamma (rainfall-like) |
 |---|---|
 | skewed, rare spikes ![](../images/wind_ts_shape7_beta1_r1.png){width=100%} | long runs of zeros, bursts ![](../images/rain_ts_eps009_P073_r1.png){width=100%} |

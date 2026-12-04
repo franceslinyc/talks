@@ -1356,15 +1356,15 @@ display:block!important;
 <section id="forecasting-where-the-tails-matter" class="slide level2">
 <h2>Forecasting where the tails matter</h2>
 <div class="columns">
-<div class="column" style="width:45%;">
+<div class="column" style="width:43%;">
 <ul>
 <li><strong>Rare and extreme</strong> events are costly</li>
-<li>Relevant in <strong>energy and other fields</strong> <sup>1</sup></li>
+<li>Relevant in <strong>energy and other fields</strong> (e.g., scientific measurements and sensor data)</li>
 <li>Data behind them have <strong>temporal dependence</strong> and are <strong>skewed</strong> (tailed) and often <strong>zero-heavy</strong></li>
 <li>Gaussian-error models can fail on these patterns</li>
 <li>Decisions need the <strong>full range of likely outcomes</strong>, not a single point forecast</li>
 </ul>
-</div><div class="column" style="width:55%;">
+</div><div class="column" style="width:57%;">
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -1401,7 +1401,7 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
-<aside><ol class="aside-footnotes"><li id="fn1"><p>Same modeling challenges can arise in scientific measurements and sensor data.</p></li></ol></aside></section>
+</section>
 <section id="the-model-copula-based-mixture-transition-distribution-mtd-mtd" class="slide level2">
 <h2>The model: copula-based mixture transition distribution (MTD) <sup>1</sup></h2>
 <ul>
@@ -1428,7 +1428,7 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
-<aside><ol class="aside-footnotes"><li id="fn2"><p>This work extends Zheng et al.’s (2022) MTD (Poisson, negative binomial) with copula-based variants (gamma, zero-inflated gamma).</p></li></ol></aside></section>
+<aside><ol class="aside-footnotes"><li id="fn1"><p>This work extends Zheng et al.’s (2022) MTD (Poisson, negative binomial) with copula-based variants (gamma, zero-inflated gamma).</p></li></ol></aside></section>
 <section id="validated-it-against-a-deep-learning-baseline-lstm-transformer" class="slide level2">
 <h2>Validated it against a deep-learning baseline (<strong>LSTM</strong> <sup>1</sup> )</h2>
 <ul>
@@ -1456,7 +1456,7 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
-<aside><ol class="aside-footnotes"><li id="fn3"><p>LSTM stands for Long Short-Term Memory; An experimental transformer was also tested but excluded from main comparison.</p></li></ol></aside></section>
+<aside><ol class="aside-footnotes"><li id="fn2"><p>LSTM stands for Long Short-Term Memory; An experimental transformer was also tested but excluded from main comparison.</p></li></ol></aside></section>
 <section id="result-40-60-better-forecasts-with-built-in-uncertainty" class="slide level2 scrollable">
 <h2>Result: <u>40-60% better forecasts</u>, with built-in uncertainty</h2>
 <div class="columns">
@@ -1657,7 +1657,7 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
-<aside><ol class="aside-footnotes"><li id="fn4"><p>Hourly wind speed at Limon Wind Energy Center, CO for 2024, fetched from NASA MERRA-2 using specified time range and bounding box: 151 GB NetCDF → 143 KB RDS (8,784 samples).</p></li><li id="fn5"><p>RMSE = root mean square error; MAE = mean absolute error; MAPE = percentage error; SMAPE = symmetric MAPE; MASE = scaled error.</p></li></ol></aside></section>
+<aside><ol class="aside-footnotes"><li id="fn3"><p>Hourly wind speed at Limon Wind Energy Center, CO for 2024, fetched from NASA MERRA-2 using specified time range and bounding box: 151 GB NetCDF → 143 KB RDS (8,784 samples).</p></li><li id="fn4"><p>RMSE = root mean square error; MAE = mean absolute error; MAPE = percentage error; SMAPE = symmetric MAPE; MASE = scaled error.</p></li></ol></aside></section>
 <section id="result-40-60-better-forecasts-with-built-in-uncertainty-1" class="slide level2 scrollable">
 <h2>Result: 40-60% better forecasts, <u>with built-in uncertainty</u></h2>
 <div class="columns">
@@ -1816,7 +1816,7 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
-<aside><ol class="aside-footnotes"><li id="fn6"><p>Coverage = the proportion of test observations within their 95<span class="math inline">\(\%\)</span> predictive intervals.</p></li><li id="fn7"><p>Predictive intervals can flag potential anomalies while accounting for uncertainty.</p></li></ol></aside></section>
+<aside><ol class="aside-footnotes"><li id="fn5"><p>Coverage = the proportion of test observations within their 95<span class="math inline">\(\%\)</span> predictive intervals.</p></li><li id="fn6"><p>Predictive intervals can flag potential anomalies while accounting for uncertainty.</p></li></ol></aside></section>
 <section id="potential-extensions" class="slide level2">
 <h2>Potential Extensions</h2>
 <ul>
@@ -1908,7 +1908,7 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
-<aside><ol class="aside-footnotes"><li id="fn8"><p>The configuration files specify the model settings for my software package, introduce later.</p></li></ol></aside></section></section>
+<aside><ol class="aside-footnotes"><li id="fn7"><p>The configuration files specify the model settings for my software package, introduce later.</p></li></ol></aside></section></section>
 <section>
 <section id="engineering" class="title-slide slide level1 divider center" data-background-color="#1E7F74">
 <h1>Engineering</h1>
@@ -1995,7 +1995,7 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
-<aside><ol class="aside-footnotes"><li id="fn9"><p>Scoring methods include Regression/ANOVA F-test, correlation, random forest feature importance, information gain, ROC AUC, and more.</p></li></ol></aside></section></section>
+<aside><ol class="aside-footnotes"><li id="fn8"><p>Scoring methods include Regression/ANOVA F-test, correlation, random forest feature importance, information gain, ROC AUC, and more.</p></li></ol></aside></section></section>
 <section>
 <section id="collaboration" class="title-slide slide level1 divider center" data-background-color="#D88A3D">
 <h1>Collaboration</h1>
@@ -2227,7 +2227,7 @@ f(x_t \mid \mathbf{x}^{t-1}) = \sum_{l=1}^L w_l f_l (x_t | x_{t-l})
 </div>
 </div>
 
-<aside><ol class="aside-footnotes"><li id="fn10"><p>Coverage = the proportion of test observations within their 95<span class="math inline">\(\%\)</span> predictive intervals.</p></li></ol></aside></section></section>
+<aside><ol class="aside-footnotes"><li id="fn9"><p>Coverage = the proportion of test observations within their 95<span class="math inline">\(\%\)</span> predictive intervals.</p></li></ol></aside></section></section>
 
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
