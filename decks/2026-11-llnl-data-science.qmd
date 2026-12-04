@@ -111,7 +111,7 @@ talk about the data, not the math. Mention rainfall data did not use insurance d
 ## The model: copula-based mixture transition distribution (MTD) [^mtd]
 
 - Predict the **distribution of the next value** from the previous $l$ values
-- Each past value contributes; learned weights show which ones matter 
+- Each past value contributes; learned weights show which ones matter
 - Fit by Bayesian methods, so every forecast and parameter has **uncertainty**
   - **Limitation:** $O(LN)$ cost per iteration, where $L \ll N$ ($L$ lags, $N$ observations); Bayesian fitting requires **tens of thousands of iterations**, so automation matters for experiments
 
