@@ -342,9 +342,12 @@ prepare a one-sentence answer for "why is some coverage low?"
 :::
 
 ## Extensions of the work
-
-> - **MTD:** Extend to incorporate additional features, flexible dependence + distribution options, and faster inference (e.g., variational inference).
-- **Deep learning:** Rigorously evaluate preliminary Transformer experiments and other network architectures.
+::: {.placeholder style="font-size: 1.0em;"}
+- **MTD:** Extend to incorporate additional features, flexible dependence + distribution options, and faster algorithm (e.g., variational inference).
+:::
+::: {.placeholder style="font-size: 1.0em;"}
+- **Deep learning:** Rigorously evaluate preliminary Transformer experiments and other architectures.
+:::
 - **Hybrid models:** Combine MTD's probabilistic structure and uncertainty quantification with the predictive flexibility of deep learning.
 - **Spatial extensions:** Extend 1D time-series/sequence methods to 2D spatial data, exploring spatial MTD models and vision-based deep learning (e.g., Vision Transformer, Diffusion).
 
