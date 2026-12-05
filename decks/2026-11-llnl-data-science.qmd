@@ -87,7 +87,7 @@ My PhD research focused on forecasting rare and extreme time series events. Let 
 - **Rare and extreme** events are costly
 - Relevant in **energy and other fields** 
 (e.g., scientific measurements and sensor data) 
-- Data behind them have **temporal dependence** and are **skewed** (tailed) and often **zero-heavy**
+- Data behind them have **temporal dependence** and are **skewed** and often **zero-heavy**
 - Gaussian-error models can fail on these patterns
 - Decisions need the **full range of likely outcomes**, not a single point forecast
 :::
