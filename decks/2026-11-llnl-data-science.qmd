@@ -496,50 +496,21 @@ coverage-analysis/     synthetic coverage study (gamma, zero-inflated gamma)
 :::
 
 
-## Industry at Posit: `filtro`, production-ready software for ML
-
-:::: {.columns}
-
-::: {.column width="45%"}
-- `filtro`: open-source **feature selection for ML pipelines** in `tidymodels`, R's scikit-learn-style modeling framework
-- **Automated tests** cover every scoring method [^scoring] and the class hierarchy: **86% test coverage**, run by **GitHub Actions CI/CD**
-- **Object-oriented** design (S7), with a package website and CRAN reference manual
-
-[^scoring]: Scoring methods include Regression/ANOVA F-test, correlation, random forest feature importance, information gain, ROC AUC, and more.
-:::
-
-::: {.column width="55%"}
-::: {.r-stack}
-![](../images/filtro_commit.png){.fragment .fade-out fragment-index=1}
-
-![](../images/filtro_site.png){.fragment .fade-in-then-out fragment-index=1}
-
-![](../images/filtro_manual.png){.fragment fragment-index=2}
-:::
-::: {.caption}
-[Lead contributor](https://github.com/tidymodels/filtro) · [Package website](https://filtro.tidymodels.org) · [Reference manual](https://cloud.r-project.org/web/packages/filtro/refman/filtro.html)
-:::
-:::
-
-::::
-
-::: notes
-~1:30. Say aloud: "tidymodels is R's scikit-learn." filtro is to tidymodels what sklearn.feature_selection is to scikit-learn.
-This is your clearest "I write production-style code in a team" evidence.
-:::
-
 # Collaboration {.divider background-color="#D88A3D"}
 
-Beyond my PhD research, I’ve worked with software teams and consulted with scientists across fields.
+Beyond my PhD research, I’ve worked with industry software teams and consulted with univeristy-level scientists across various domains. 
 
 ## Collaboration across research, industry, and science
 
 - **Ongoing PhD collaboration at OSU**: Work with my co-advisors to publish the research and release the `mtd` software
-- **Internship at Posit**: Collaborated with open-source developers and maintainers on code review, documentation, and tutorials
 
 ::: {.placeholder style="font-size: 1.0em;"}
-- **Consulting at OSU**: Partnered with graduate student researchers across 8 research projects, turning research questions into analysis plans and results
-  - **e.g.,** Helped prevent an underpowered experiment; a postdoc researcher adopted the design and reused my analysis code 
+- **Internship at Posit**: Collaborated with open-source developers and maintainers on code review, documentation, and tutorials for production ML software (➡️ backup slide)
+:::
+
+::: {.placeholder style="font-size: 1.0em;"}
+- **Consulting at OSU**: Partnered with graduate student researchers across 8 research projects, turning research questions into analysis plans and results 
+  - **e.g.,** Helped prevent an underpowered experiment; a postdoc researcher adopted the design and reused my analysis code (➡️ backup slide)
 :::
 
 
@@ -664,6 +635,39 @@ load_plot("p3_real_rain.rds")
 :::::
 
 :::
+
+## Backup: Industry at Posit: `filtro`, production-ready software for ML
+
+:::: {.columns}
+
+::: {.column width="45%"}
+- `filtro`: open-source **feature selection for ML pipelines** in `tidymodels`, R's scikit-learn-style modeling framework
+- **Automated tests** cover every scoring method [^scoring] and the class hierarchy: **86% test coverage**, run by **GitHub Actions CI/CD**
+- **Object-oriented** design (S7), with a package website and CRAN reference manual
+
+[^scoring]: Scoring methods include Regression/ANOVA F-test, correlation, random forest feature importance, information gain, ROC AUC, and more.
+:::
+
+::: {.column width="55%"}
+::: {.r-stack}
+![](../images/filtro_commit.png){.fragment .fade-out fragment-index=1}
+
+![](../images/filtro_site.png){.fragment .fade-in-then-out fragment-index=1}
+
+![](../images/filtro_manual.png){.fragment fragment-index=2}
+:::
+::: {.caption}
+[Lead contributor](https://github.com/tidymodels/filtro) · [Package website](https://filtro.tidymodels.org) · [Reference manual](https://cloud.r-project.org/web/packages/filtro/refman/filtro.html)
+:::
+:::
+
+::::
+
+::: notes
+~1:30. Say aloud: "tidymodels is R's scikit-learn." filtro is to tidymodels what sklearn.feature_selection is to scikit-learn.
+This is your clearest "I write production-style code in a team" evidence.
+:::
+
 
 ## Backup: working with scientists: consulting on experimental design
 
