@@ -44,8 +44,7 @@ the title slide already carries the Opening color.
 ## Who I am
 
 ::: {.pitch}
-I build statistically sound, reproducible computational tools: from probabilistic and ML
-forecasting models to the workflows that run them at scale.
+I build computational tools: from probabilistic and ML models to the workflows that run them at scale.
 :::
 
 - **Ph.D. in Statistics, OSU**: Bayesian state-space vs. deep learning
