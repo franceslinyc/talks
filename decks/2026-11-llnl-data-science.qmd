@@ -342,6 +342,7 @@ prepare a one-sentence answer for "why is some coverage low?"
 :::
 
 ## Extensions of the work
+
 ::: {.placeholder style="font-size: 1.0em;"}
 - **MTD:** Extend to incorporate additional features, flexible dependence + distribution options, and faster algorithm (e.g., variational inference).
 :::
@@ -353,12 +354,15 @@ prepare a one-sentence answer for "why is some coverage low?"
 
 ## Broader Impact on the Community
 
-- Wind speed forecasting $\to$ **supports** renewable energy generation and grid planning.
-- The same methods can $\to$ **extend** to model scientific measurements and sensor data.
-- Uncertainty quantification $\to$ **helps** anticipate variability and inform operational decisions.
+- Wind speed forecasting $\to$ support renewable **energy generation** and **grid planning**
+- The same methods can $\to$ extend to model **scientific measurements** and **sensor data**
+- Uncertainty quantification $\to$ informs **operational decisions** under variability
 
+::: {.takeaway}
 **Ultimately:** More reliable energy systems and better-informed scientific operations.
+:::
 
+![](../images/impact_10x2.jpg){.absolute bottom=20 left=0 width="88%"}
 
 # Automation {.divider background-color="#B85A2E"}
 
@@ -548,7 +552,9 @@ Beyond my PhD research, I’ve worked with software teams and consulted with sci
 - **Maintainable software**: reusable tools with modular code, tests, and docs for open-source release, supported by AI agents with instruction files (for PhD) + production ML (for industry)
 - **Collaboration**: Collaborate with scientists and engineers, communicating results and limitations to support research and operational decisions
 
+::: {.takeaway}
 **What I would bring to LMF**: turning manual computational procedures into automated, reliable, maintainable workflows.
+:::
 
 <div style="text-align: right; margin-top: 1em;">
 <span style="font-size: 1.6em; font-weight: bold;">Thank you · Questions?</span><br>
