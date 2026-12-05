@@ -232,7 +232,7 @@ load_plot("p3_real_diff.rds")
 
 :::::
 
-[^real]: Hourly wind speed at Limon Wind Energy Center, CO for 2024, fetched from NASA MERRA-2 using specified time range and bounding box: 151 GB NetCDF → 143 KB RDS (8,784 samples).
+[^real]: Hourly wind speed at Limon Wind Energy Center, CO for 2024, fetched from NASA MERRA-2 using specified time range and bounding box: 151 GB NetCDF → 143 KB RDS (8,784 = 24 x 365 samples).
 
 [^metrics]: RMSE = root mean square error; MAE = mean absolute error; MAPE = percentage error; SMAPE = symmetric MAPE; MASE = scaled error.
 
