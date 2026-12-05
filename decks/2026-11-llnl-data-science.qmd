@@ -440,11 +440,13 @@ Beyond developing and evaluating the models, I also built reusable software to m
 :::: {.columns}
 
 ::: {.column width="45%"}
-- `mtd`: R/C++ package implementing the **MTD forecasting models**, with model code separated from experiment scripts
+- `mtd`: R/C++ package implementing the **MTD models** [^mtd], with model code separated from experiment scripts
 - **Version control** with **Git**; package compiled and run on HPC clusters
 - **AI agents** (guided by `AGENTS.md`) now **support engineering workflows** (planning, editing code/tests/docs, and opening PRs); **CI/CD** planned for open-source release
 - **Future?** Agentic workflows for multi-step tool orchestration and result validation
 :::
+
+[^mtd]: MTD stands for Mixture Transition Distribution, introduced earlier. 
 
 ::: {.column width="55%"}
 ```text
@@ -538,8 +540,9 @@ Beyond my PhD research, I’ve worked with software teams and consulted with sci
 # Fit {.divider .divider-light background-color="#E9B949"}
 
 - **Reliable models**: 40-60% lower error than a deep-learning baseline, with calibrated uncertainty
-- **Automated at scale**: ~9 months of runs in ~8 hours, launching HPC jobs in parallel 
+- **Automated at scale**: ~9 months of runs in ~8 hours, launching HPC experiments in parallel 
 - **Maintainable software**: reusable tools with modular code, tests, and docs for open-source release, supported by AI agents with instruction files (for PhD) + production ML (for industry)
+- **Collaboration**: Collaborate with scientists and engineers, communicating results and limitations to support research and operational decisions
 
 **What I would bring to LMF**: turning manual computational procedures into automated, reliable, maintainable workflows.
 
