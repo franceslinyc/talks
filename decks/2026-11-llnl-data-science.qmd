@@ -360,7 +360,7 @@ prepare a one-sentence answer for "why is some coverage low?"
 
 # Automation {.divider background-color="#B85A2E"}
 
-Fitting and evaluating the Bayesian MTD models required large-scale computation, so I automated and parallelized the experiments on high-performance computing (HPC) clusters.
+Fitting and evaluating Bayesian MTD models with `mtd` required large-scale computation, so I automated and parallelized the experiments on high-performance computing (HPC) clusters.
 
 ## HPC made computationally intensive experiments feasible
 
@@ -410,11 +410,11 @@ If asked, runtime could be further reduced with inference methods such as Metrop
 ::::
 :::: {.step}
 **Submit**
-<br>Send job arrays to the HPC scheduler
+<br>Send job arrays to the Slurm scheduler 
 ::::
 :::: {.step}
 **Execute in parallel**
-<br>Run hundreds of simulation jobs on cluster nodes
+<br>Run hundreds of jobs across cluster nodes
 ::::
 :::: {.step}
 **Collect and evaluate**
@@ -422,10 +422,10 @@ If asked, runtime could be further reduced with inference methods such as Metrop
 ::::
 :::::
 
-- **Automated experiment setup and HPC job submission** for reproducible results
-- **Ported the workflows** across two HPC clusters 
+- **Automated experiment setup and parallel HPC runs** for reproducible results
+- **Ported the Slurm-based workflows** across two HPC clusters 
 
-[^config]: The configuration files specify the model settings for our software package, introduce later.
+[^config]: Configuration files specify model settings (MCMC, hyperparameters) for our software package `mtd`, introduced soon.
 
 ::: notes
 Message: this is a repeatable pipeline, not a one-off. ~1:30.

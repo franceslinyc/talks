@@ -1842,7 +1842,7 @@ display:block!important;
 <section>
 <section id="automation" class="title-slide slide level1 divider center" data-background-color="#B85A2E">
 <h1>Automation</h1>
-<p>Fitting and evaluating the Bayesian MTD models required large-scale computation, so I automated and parallelized the experiments on high-performance computing (HPC) clusters.</p>
+<p>Fitting and evaluating Bayesian MTD models with <code>mtd</code> required large-scale computation, so I automated and parallelized the experiments on high-performance computing (HPC) clusters.</p>
 </section>
 <section id="hpc-made-computationally-intensive-experiments-feasible" class="slide level2">
 <h2>HPC made computationally intensive experiments feasible</h2>
@@ -1884,18 +1884,18 @@ display:block!important;
 <p><strong>Generate</strong> <br>Scripts generate data, model config.<sup>1</sup>, and job scripts</p>
 </div>
 <div class="step">
-<p><strong>Submit</strong> <br>Send job arrays to the HPC scheduler</p>
+<p><strong>Submit</strong> <br>Send job arrays to the Slurm scheduler</p>
 </div>
 <div class="step">
-<p><strong>Execute in parallel</strong> <br>Run hundreds of simulation jobs on cluster nodes</p>
+<p><strong>Execute in parallel</strong> <br>Run hundreds of jobs across cluster nodes</p>
 </div>
 <div class="step">
 <p><strong>Collect and evaluate</strong> <br>Return results for analysis</p>
 </div>
 </div>
 <ul>
-<li><strong>Automated experiment setup and HPC job submission</strong> for reproducible results</li>
-<li><strong>Ported the workflows</strong> across two HPC clusters</li>
+<li><strong>Automated experiment setup and parallel HPC runs</strong> for reproducible results</li>
+<li><strong>Ported the Slurm-based workflows</strong> across two HPC clusters</li>
 </ul>
 <aside class="notes">
 <p>Message: this is a repeatable pipeline, not a one-off. ~1:30.</p>
@@ -1910,7 +1910,7 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
-<aside><ol class="aside-footnotes"><li id="fn7"><p>The configuration files specify the model settings for our software package, introduce later.</p></li></ol></aside></section></section>
+<aside><ol class="aside-footnotes"><li id="fn7"><p>Configuration files specify model settings (MCMC, hyperparameters) for our software package <code>mtd</code>, introduced soon.</p></li></ol></aside></section></section>
 <section>
 <section id="engineering" class="title-slide slide level1 divider center" data-background-color="#1E7F74">
 <h1>Engineering</h1>
