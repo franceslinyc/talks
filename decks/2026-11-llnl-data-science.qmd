@@ -446,7 +446,7 @@ Beyond developing and evaluating the models, I also built reusable software to m
 :::: {.columns}
 
 ::: {.column width="45%"}
-- `mtd`: R/C++ package implementing the **MTD models** [^mtd], with model code separated from experiment scripts
+- `mtd`: R/C++ package implementing **MTD models** [^mtd], with model code separated from experiment scripts
 - **Version control** with **Git**; package compiled and run on HPC clusters
 - **AI agents** (guided by `AGENTS.md`) now **support engineering workflows** (planning, editing code/tests/docs, and opening PRs); **CI/CD** planned for open-source release
 - **Future?** Agentic workflows for multi-step tool orchestration and result validation
@@ -498,11 +498,11 @@ coverage-analysis/     synthetic coverage study (gamma, zero-inflated gamma)
 
 # Collaboration {.divider background-color="#D88A3D"}
 
-Beyond my PhD research, I’ve worked with industry software teams and consulted with univeristy-level scientists across various domains. 
+Beyond my PhD research, I’ve worked with industry software teams and consulted with univeristy-level scientists across various fields. 
 
 ## Collaboration across research, industry, and science
 
-- **Ongoing PhD collaboration at OSU**: Work with my co-advisors to publish the research and release the `mtd` software
+- **Ongoing PhD collaboration at OSU**: Continue working with my co-advisors to publish the research and release the `mtd` software
 
 ::: {.placeholder style="font-size: 1.0em;"}
 - **Internship at Posit**: Collaborated with open-source developers and maintainers on code review, documentation, and tutorials for production ML software (➡️ backup slide)
