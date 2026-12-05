@@ -520,7 +520,7 @@ Beyond my PhD research, I’ve worked with industry software teams and consulted
 
 - **Reliable models**: 40-60% lower error than a deep-learning baseline, with calibrated uncertainty
 - **Automated at scale**: ~9 months of runs in ~8 hours, launching HPC experiments in parallel 
-- **Maintainable software**: reusable tools with modular code, tests, and docs for open-source release, supported by AI agents with instruction files (for PhD) + production ML (for industry)
+- **Maintainable software**: reusable tools with modular code, tests, and docs for open-source release, supported by AI agents (for PhD) + production ML (for industry)
 - **Collaboration**: Collaborate with scientists and engineers, communicating results and limitations to support research and operational decisions
 
 ::: {.takeaway}
