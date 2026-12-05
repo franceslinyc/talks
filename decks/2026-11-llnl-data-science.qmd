@@ -87,7 +87,7 @@ My PhD research focused on forecasting rare and extreme time series events. Let 
 - **Rare and extreme** events are costly
 - Relevant in **energy and other fields** 
 (e.g., scientific measurements and sensor data) 
-- Data behind them have **temporal dependence** and are **skewed** and often **zero-heavy**
+- Data behind them have **temporal dependence** and are **skewed** (tailed) and often **zero-heavy**
 - Gaussian-error models can fail on these patterns
 - Decisions need the **full range of likely outcomes**, not a single point forecast
 :::
@@ -109,7 +109,7 @@ talk about the data, not the math. Mention rainfall data did not use insurance d
 :::
 
 
-## The model: copula-based mixture transition distribution (MTD) 
+## The model: copula-based mixture transition distribution (MTD) [^mtddetails]
 
 - Predict the **distribution of the next value** from the previous $l$ values
 - Each past value contributes; learned weights show which ones matter
@@ -127,6 +127,7 @@ details live in Backup.
 Naming the limitation yourself matches the posting's "limitations of results."
 :::
 
+[^mtddetails]: Model details and algorithms are fairly involved, included in the backup slides.
 
 ## Validated it against a deep-learning baseline (**LSTM** [^transformer] )
 
@@ -538,18 +539,55 @@ Message: close on the three takeaways and the JD. ~1:00. Then stop and invite qu
 
 # Backup {.divider background-color="#5F6B7A"}
 
-## Backup: copula and model details
+## Backup: model details
 
-::: {.placeholder}
-Key equation, copula family, marginals (gamma, zero-inflated gamma), parameter definitions (from dissertation)
-
-$$
-f(x_t \mid \mathbf{x}^{t-1}) = \sum_{l=1}^L w_l f_l (x_t | x_{t-l})
-$$
-
-- $f_l$: transition kernel captures the influence of the $l$th lag value on the current value. 
-- $w_l$: weight determines the relative contribution of that influence. 
+::: {.callout-tip}
+## Current framework
+For $t > L$, the MTD model specifies the conditional distribution of $X_t$ given $\textbf{X}^{t-1} = \textbf{x}^{t-1}$ as 
+```{=latex}
+\begin{equation}
+f(x_t | \textbf{x}^{t-1}) = \sum_{l=1}^L w_l f_l (x_t | x_{t-l}). \tag{2}
+\label{eq:cond_distribution}
+\end{equation}
+```
+[$f_l (x_t | x_{t-l})$ is the conditional pdf of $X_t$ with respect to the $l$th transition kernel given that ${X}_{t-l} = {x}_{t-l}$. $w_l$ are weight parameters, where $w_l \geq 0$ such that $\sum_{l=1}^L w_l = 1$.]{style="font-size: 80%"}
 :::
+
+- $f_l$: transition kernel **captures the influence of past value on current value** . [^kernel] 
+
+  - $c_l$: copula density captures and controls strength of the **<u>dependence</u>** through a dependence parameter. 
+  
+  - $f_X$: marginal density describes the **<u>marginal behavior</u>** via distribution parameters.
+  
+- $w_l$: weight parameter determines the **relative contribution of that influence**. [^weight]
+
+[^kernel]: Transition kernel generalizes transition probabilities to a more general state space.
+
+[^weight]: Mixture weights: [https://franceslinyc.github.io/phd-dissertation-slides/#/mixture-weights-w1-w2](https://franceslinyc.github.io/phd-dissertation-slides/#/mixture-weights-w1-w2). 
+
+
+--- 
+
+![Asterisk (*) denotes steps that differ from Zheng's (2022) algorithm. [^alg1]](../images/alg-1.png){.nostretch fig-align="left" width="68%"}
+
+[^alg1]: Implementation details: [https://franceslinyc.github.io/phd-dissertation-slides/#/algorithm-1-implementaion-details](https://franceslinyc.github.io/phd-dissertation-slides/#/algorithm-1-implementaion-details).
+
+
+--- 
+
+![Asterisk (**) denotes denotes steps that differ from Algorithm 1. [^alg2]](../images/alg-2.png){.nostretch fig-align="left" width="68%"}
+
+[^alg2]: Implementation details: [https://franceslinyc.github.io/phd-dissertation-slides/#/algorithm-2-implementaion-details](https://franceslinyc.github.io/phd-dissertation-slides/#/algorithm-2-implementaion-details).
+
+## Backup: data acquisition & EDA
+
+## Backup: experimental design
+
+| | Real data | Synthetic data |
+|:---|:---|:---|
+| Setup | 5 datasets × 4 chains | 10 scenarios (skewness, extremes) per model × 4 chains |
+| Coverage study | n/a | 2 of 10 scenarios × 40 replicates × 4 chains |
+| Matched simulations | n/a | 5 (one per real dataset) × 40 replicates × 4 chains |
 
 ## Backup: MCMC settings and diagnostics
 
@@ -560,17 +598,7 @@ $$
 Trace plots, R-hat, effective sample size, run times
 :::
 
-## Backup: experimental design
-
-| | Real data | Synthetic data |
-|:---|:---|:---|
-| Setup | 5 datasets × 4 chains | 10 scenarios (skewness, extremes) per model × 4 chains |
-| Coverage study | n/a | 2 of 10 scenarios × 40 replicates × 4 chains |
-| Matched simulations | n/a | 5 (one per real dataset) × 40 replicates × 4 chains |
-
-## Backup: data acquisition & EDA
-
-## Backup: parameter coverage by scenario
+## Backup: parameter coverage 
 
 ::: {.placeholder}
 Parameter coverage 82.5-100% (synthetic, 40 replicates); table of the 10 scenarios and which are hardest
@@ -669,7 +697,7 @@ This is your clearest "I write production-style code in a team" evidence.
 :::
 
 
-## Backup: working with scientists: consulting on experimental design
+## Backup: consulting on experimental design
 
 ::: {.placeholder}
 Fill in one consulting project, as Question → Design → Analysis → Outcome.
