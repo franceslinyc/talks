@@ -135,12 +135,11 @@ Naming the limitation yourself matches the posting's "limitations of results."
 - Assessed forecast **accuracy, uncertainty, and limitations**
 
 
-
 [^transformer]: LSTM stands for Long Short-Term Memory; An experimental transformer was also tested but excluded from main comparison.
 
 
 ::: {.placeholder}
-![](../images/ml_pipelines.png){.nostretch width="85%" fig-align="left"}
+![](../images/ml_pipelines.png){.nostretch width="90%" fig-align="left"}
 ::: 
 
 ::: notes
