@@ -583,16 +583,15 @@ f(x_t | \textbf{x}^{t-1}) = \sum_{l=1}^L w_l f_l (x_t | x_{t-l}). \tag{2}
 
 ## Backup: experimental design
 
+::: {style="font-size: 1.4em;"}
 | | Real data | Synthetic data |
 |:---|:---|:---|
 | Setup | 5 datasets × 4 chains | 10 scenarios (skewness, extremes) per model × 4 chains |
-| Coverage study | n/a | 2 of 10 scenarios × 40 replicates × 4 chains |
-| Matched simulations | n/a | 5 (one per real dataset) × 40 replicates × 4 chains |
+| Coverage study | n/a | 2 (of 10 scenarios) per model × <br> 40 replicates × 4 chains |
+| Matched simulations | n/a | 5 (one simulation per real dataset) × 40 replicates × 4 chains |
+::: 
 
-## Backup: MCMC settings and diagnostics
-
-- Slice sampler, 4 chains per run, 85,000 iterations per chain, 8,000 retained samples
-- Cost grows as O(*KN*): *K* = order, *N* = observations; Metropolis-Hastings is a natural speed-up
+## Backup: MCMC diagnostics
 
 ::: {.placeholder}
 Trace plots, R-hat, effective sample size, run times

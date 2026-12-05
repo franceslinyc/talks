@@ -2087,6 +2087,7 @@ f(x_t | \textbf{x}^{t-1}) = \sum_{l=1}^L w_l f_l (x_t | x_{t-l}). \tag{2}
 </section>
 <section id="backup-experimental-design" class="slide level2">
 <h2>Backup: experimental design</h2>
+<div style="font-size: 1.4em;">
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -2109,22 +2110,19 @@ f(x_t | \textbf{x}^{t-1}) = \sum_{l=1}^L w_l f_l (x_t | x_{t-l}). \tag{2}
 <tr class="even">
 <td style="text-align: left;">Coverage study</td>
 <td style="text-align: left;">n/a</td>
-<td style="text-align: left;">2 of 10 scenarios × 40 replicates × 4 chains</td>
+<td style="text-align: left;">2 (of 10 scenarios) per model × <br> 40 replicates × 4 chains</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Matched simulations</td>
 <td style="text-align: left;">n/a</td>
-<td style="text-align: left;">5 (one per real dataset) × 40 replicates × 4 chains</td>
+<td style="text-align: left;">5 (one simulation per real dataset) × 40 replicates × 4 chains</td>
 </tr>
 </tbody>
 </table>
+</div>
 </section>
-<section id="backup-mcmc-settings-and-diagnostics" class="slide level2">
-<h2>Backup: MCMC settings and diagnostics</h2>
-<ul>
-<li>Slice sampler, 4 chains per run, 85,000 iterations per chain, 8,000 retained samples</li>
-<li>Cost grows as O(<em>KN</em>): <em>K</em> = order, <em>N</em> = observations; Metropolis-Hastings is a natural speed-up</li>
-</ul>
+<section id="backup-mcmc-diagnostics" class="slide level2">
+<h2>Backup: MCMC diagnostics</h2>
 <div class="placeholder">
 <p>Trace plots, R-hat, effective sample size, run times</p>
 </div>
