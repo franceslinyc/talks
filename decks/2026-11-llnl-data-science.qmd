@@ -110,7 +110,7 @@ talk about the data, not the math. Mention rainfall data did not use insurance d
 
 ## The model: copula-based mixture transition distribution (MTD) [^mtddetails]
 
-- Predict the **distribution of the next value** from the previous $l$ values
+- Predict the **distribution of the next value** from the previous $l$ values 
 - Each past value contributes; learned weights show which ones matter
 - Fit by Bayesian methods, so every forecast and parameter has **uncertainty**
   - **Limitation:** $O(LN)$ cost per iteration, where $L \ll N$ ($L$ lags, $N$ observations); Bayesian fitting requires **tens of thousands of iterations**, so automation matters for experiments
@@ -126,7 +126,7 @@ details live in Backup.
 Naming the limitation yourself matches the posting's "limitations of results."
 :::
 
-[^mtddetails]: Model details and algorithms are fairly involved, included in the backup slides.
+[^mtddetails]: Model details and algorithms are fairly involved, included in the backup slides. 
 
 ## Validated it against a deep-learning baseline (**LSTM** [^transformer] )
 
@@ -135,7 +135,7 @@ Naming the limitation yourself matches the posting's "limitations of results."
 - Assessed forecast **accuracy, uncertainty, and limitations**
 
 
-[^transformer]: LSTM stands for Long Short-Term Memory; An experimental transformer was also tested but excluded from main comparison.
+[^transformer]: LSTM stands for Long Short-Term Memory; an experimental transformer was also tested but excluded from main comparison.
 
 
 ::: {.placeholder}
@@ -354,7 +354,7 @@ prepare a one-sentence answer for "why is some coverage low?"
 
 ## Broader Impact on the Community
 
-- Wind speed forecasting $\to$ support renewable **energy generation** and **grid planning**
+- Wind speed forecasting $\to$ supports renewable **energy generation** and **grid planning**
 - The same methods can $\to$ extend to model **scientific measurements** and **sensor data**
 - Uncertainty quantification $\to$ informs **operational decisions** under variability
 
