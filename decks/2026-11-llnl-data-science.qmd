@@ -529,7 +529,7 @@ Beyond my PhD research, I’ve worked with industry software teams and consulted
 
 - **Build with people**
 
-  - Open-source forecasting and ML software developed with tests, docs, and code review; consulting on experimental design and analysis tools. 
+  - Open-source forecasting + ML software developed with tests, docs, and code review; consulting on experimental design and analysis tools. 
 
 ::: {.takeaway}
 **At LMF**, I’d bring that same approach: learn the work, validate the tools, and make automated workflows maintainable. 
