@@ -265,7 +265,7 @@ prepare a one-sentence answer for "why is some coverage low?"
 
 
 [^coverage]: Coverage = the proportion of test observations within their 95$\%$ predictive intervals.
-[^anomaly]: Predictive intervals can flag potential anomalies while accounting for uncertainty.
+[^anomaly]: Predictive intervals ($-$) can flag potential anomalies ($\circ$) while accounting for uncertainty.
 ::::
 
 ```{=html}
