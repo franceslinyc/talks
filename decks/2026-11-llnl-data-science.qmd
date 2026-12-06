@@ -516,25 +516,29 @@ Beyond my PhD research, I’ve worked with industry software teams and consulted
 
 # Fit and next steps {.divider background-color="#3B82B8"}
 
-# Fit {.divider .divider-light background-color="#E9B949"}
+# What I’d bring [I build workflows people can trust and reuse.]{style="font-size: 0.6em; font-weight: normal; font-style: italic; white-space: nowrap;"} {.divider .divider-light background-color="#E9B949"}
 
-- **Reliable models**: 40-60% lower error than a deep-learning baseline, with calibrated uncertainty
-- **Automated at scale**: ~9 months of runs in ~8 hours, launching HPC experiments in parallel 
-- **Maintainable software**: reusable tools with modular code, tests, and docs for open-source release, supported by AI agents (for PhD) + production ML (for industry)
-- **Collaboration**: Collaborate with scientists and engineers, communicating results and limitations to support research and operational decisions
+
+- **Model with uncertainty**
+
+  - Forecasts validated against a deep-learning baseline, with model diagnostics and performance evaluated.
+
+- **Automate the work**
+
+  - Hundreds of HPC runs scripted and parallelized, cutting runtime from ~9 months to ~ 8 hours.
+
+- **Build with people**
+
+  - Open-source software developed with tests, docs, and code review; consulting on experimental design and analysis tools.
 
 ::: {.takeaway}
-**What I would bring to LMF**: turning manual computational procedures into automated, reliable, maintainable workflows.
-:::
+**At LMF**, I’d bring that same approach: learn the work, validate the tools, and make automated workflows maintainable. 
+::: 
 
 <div style="text-align: right; margin-top: 1em;">
 <span style="font-size: 1.6em; font-weight: bold;">Thank you · Questions?</span><br>
 [[franceslinyc@gmail.com](mailto:franceslinyc@gmail.com) · [github.com/franceslinyc](https://github.com/franceslinyc)]{style="font-size: 0.78em;"}
 </div>
-
-::: notes
-Message: close on the three takeaways and the JD. ~1:00. Then stop and invite questions.
-:::
 
 # Backup {.divider background-color="#5F6B7A"}
 
