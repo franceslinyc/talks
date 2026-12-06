@@ -521,7 +521,7 @@ Beyond my PhD research, I’ve worked with industry software teams and consulted
 
 - **Model with uncertainty**
 
-  - Forecasts validated against a deep-learning baseline, with model diagnostics and performance evaluated.
+  - Forecasts validated against deep-learning baselines, with model diagnostics and performance evaluated.
 
 - **Automate the work**
 
