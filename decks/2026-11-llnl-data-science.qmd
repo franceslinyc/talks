@@ -529,7 +529,7 @@ Beyond my PhD research, I’ve worked with industry software teams and consulted
 
 - **Build with people**
 
-  - Open-source software developed with tests, docs, and code review; consulting on experimental design and analysis tools.
+  - Open-source forecasting and ML software developed with tests, docs, and code review; consulting on experimental design and analysis tools. 
 
 ::: {.takeaway}
 **At LMF**, I’d bring that same approach: learn the work, validate the tools, and make automated workflows maintainable. 
@@ -687,7 +687,7 @@ load_plot("p3_real_rain.rds")
 ![](../images/filtro_manual.png){.fragment fragment-index=2}
 :::
 ::: {.caption}
-[Lead contributor](https://github.com/tidymodels/filtro) · [Package website](https://filtro.tidymodels.org) · [Reference manual](https://cloud.r-project.org/web/packages/filtro/refman/filtro.html)
+[Lead contributor](https://github.com/tidymodels/filtro/graphs/contributors?from=2024-11-30T08%3A00%3A00.000Z) · [Package website](https://filtro.tidymodels.org) · [Reference manual](https://cloud.r-project.org/web/packages/filtro/refman/filtro.html)
 :::
 :::
 
