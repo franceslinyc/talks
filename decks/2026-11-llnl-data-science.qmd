@@ -63,7 +63,7 @@ Goal: they know in 60 seconds that you are both a modeler and a builder.
 | Validate ML; assess uncertainty and limitations | Model development, validation & evaluation | PhD  | Research| 
 | Automate computational procedures | Automated HPC experiments | PhD  | Automation| 
 | Build and maintain reliable tools | Modeling package + production ML | PhD + industry  | Engineering|
-| Collaborate across disciplines | Research, industry experience, and science consulting | |  Collaboration |
+| Collaborate across disciplines | Research, industry, and science consulting | |  Collaboration |
 :::
 
 ::: notes
