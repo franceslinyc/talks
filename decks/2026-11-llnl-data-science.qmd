@@ -355,7 +355,7 @@ prepare a one-sentence answer for "why is some coverage low?"
 - **Spatial extensions:** Extend 1D time-series/sequence methods to 2D spatial data, drawing on my early research on spatial MTD [^spatialmtd] and exploring vision-based deep learning (e.g., Vision Transformer).
 :::
 
-[^spatialmtd]: I initially explored Nearest Neighbor <u> Mixture Process</u> (NNMP), a spatial extension of MTD analogous to a <u> Gaussian process</u>, before focusing my research on MTD.
+[^spatialmtd]: I initially explored Nearest Neighbor Mixture Process (NNMP), <u>spatial extension of MTD</u> that is analogous to a <u>Gaussian process</u>, before focusing my research on MTD.
 
 ## Broader Impact on the Community
 
