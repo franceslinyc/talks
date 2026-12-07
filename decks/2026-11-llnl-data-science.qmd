@@ -57,14 +57,19 @@ Goal: they know in 60 seconds that you are both a modeler and a builder.
 
 ## What the role needs, and what I bring
 
-::: {style="font-size: 1.4em;"}
-| The role asks for | I will show | Notes | Section|
-|:---|:---|:---|:---|
-| Validate ML; assess uncertainty and limitations | Model development, validation & evaluation | PhD  | Research| 
-| Automate computational procedures | Automated HPC experiments | PhD  | Automation| 
-| Build and maintain reliable tools | Modeling package + production ML | PhD + industry  | Engineering|
-| Collaborate across disciplines | Research, industry, and science consulting | |  Collaboration |
+:::: {.columns}
+::: {.column width="50%"}
+::: {.left-table style="font-size: 1.4em;"}
+| The role asks for | I will show | 
+|:---|:---|
+| Validate ML; assess uncertainty and limitations | Model development, validation & evaluation | 
+| Automate computational procedures | Automated HPC experiments | 
+| Build and maintain reliable tools | Modeling package + production ML | 
+| Collaborate across disciplines | Research, industry, and science consulting |
+
 :::
+:::
+:::: 
 
 ::: notes
 Message: here is the map; I will come back to it at the end. ~1:00.
@@ -131,7 +136,7 @@ Naming the limitation yourself matches the posting's "limitations of results."
 ## Validated it against a deep-learning baseline (**LSTM** [^transformer] )
 
 - Compared **model-specific pipelines** using same data, same train/test splits, same error metrics
-- - Evaluated on **real and synthetic data** with **known ground truth**
+- Evaluated on **real and synthetic data** with known ground truth
 - Assessed forecast **accuracy, uncertainty, and limitations**
 
 
