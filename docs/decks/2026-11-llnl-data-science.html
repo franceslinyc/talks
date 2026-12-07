@@ -1433,7 +1433,9 @@ display:block!important;
 <h2>Validated it against a deep-learning baseline (<strong>LSTM</strong> <sup>1</sup> )</h2>
 <ul>
 <li>Compared <strong>model-specific pipelines</strong> using same data, same train/test splits, same error metrics</li>
-<li>Evaluated on real and synthetic data with known truth</li>
+<li><ul>
+<li>Evaluated on <strong>real and synthetic data</strong> with <strong>known ground truth</strong></li>
+</ul></li>
 <li>Assessed forecast <strong>accuracy, uncertainty, and limitations</strong></li>
 </ul>
 <div class="placeholder">
@@ -1817,23 +1819,23 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 <aside><ol class="aside-footnotes"><li id="fn5"><p>Coverage = the proportion of test observations within their 95<span class="math inline">\(\%\)</span> predictive intervals.</p></li><li id="fn6"><p>Predictive intervals (<span class="math inline">\(-\)</span>) can flag potential anomalies (<span class="math inline">\(\circ\)</span>) while accounting for uncertainty.</p></li></ol></aside></section>
-<section id="extensions-of-the-work" class="slide level2">
-<h2>Extensions of the work</h2>
-<div class="placeholder" style="font-size: 1.0em;">
+<section id="extensions-and-future-directions" class="slide level2">
+<h2>Extensions and future directions</h2>
 <ul>
-<li><strong>MTD:</strong> Extend to incorporate external features, flexible dependence + distribution options, and faster algorithm (e.g., variational inference).</li>
+<li><p><strong>MTD:</strong> Extend to incorporate external features, flexible dependence + distribution options, and faster algorithm (e.g., variational inference).</p></li>
+<li><p><strong>Deep learning:</strong> Rigorously evaluate preliminary Transformer experiments alongside other architectures.</p></li>
+</ul>
+<div class="placeholder" style="font-size: 0.8em;">
+<ul>
+<li><strong>Hybrid models:</strong> Pair MTD’s interpretable probabilistic structure and uncertainty estimates with deep learning’s flexible, scalable predictions.</li>
 </ul>
 </div>
-<div class="placeholder" style="font-size: 1.0em;">
+<div class="placeholder" style="font-size: 0.8em;">
 <ul>
-<li><strong>Deep learning:</strong> Rigorously evaluate preliminary Transformer experiments alongside other architectures.</li>
+<li><strong>Spatial extensions:</strong> Extend 1D time-series/sequence methods to 2D spatial data, drawing on my early research on spatial MTD <sup>1</sup> and exploring vision-based deep learning (e.g., Vision Transformer).</li>
 </ul>
 </div>
-<ul>
-<li><strong>Hybrid models:</strong> Combine MTD’s probabilistic structure + uncertainty quantification with deep learning’s predictive flexibility + scalability.</li>
-<li><strong>Spatial extensions:</strong> Extend 1D time-series/sequence methods to 2D spatial data, exploring spatial MTD models and vision-based deep learning (e.g., Vision Transformer, Diffusion).</li>
-</ul>
-</section>
+<aside><ol class="aside-footnotes"><li id="fn7"><p>MTD again stands for Mixture Transition Distribution; I initially explored Nearest Neighbor Mixture Process (NNMP), a spatial extension of MTD analogous to a Gaussian process, before focusing my research on MTD.</p></li></ol></aside></section>
 <section id="broader-impact-on-the-community" class="slide level2">
 <h2>Broader Impact on the Community</h2>
 <ul>
@@ -1883,7 +1885,7 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
-<aside><ol class="aside-footnotes"><li id="fn7"><p>~9 months is the sequential runtime: ~8 hours per run × 800 runs. 800 runs/jobs came from the experiment design: 5 datasets × 40 replicates × 4 runs per replicate. Each run/job took ~8 hours because it required 85,000 MCMC (Markov chain Monte Carlo) iterations.</p></li></ol></aside></section>
+<aside><ol class="aside-footnotes"><li id="fn8"><p>~9 months is the sequential runtime: ~8 hours per run × 800 runs. 800 runs/jobs came from the experiment design: 5 datasets × 40 replicates × 4 runs per replicate. Each run/job took ~8 hours because it required 85,000 MCMC (Markov chain Monte Carlo) iterations.</p></li></ol></aside></section>
 <section id="automating-large-scale-reproducible-experiments" class="slide level2">
 <h2>Automating large-scale reproducible experiments</h2>
 <div class="flow">
@@ -1917,7 +1919,7 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
-<aside><ol class="aside-footnotes"><li id="fn8"><p>Configuration files specify model settings (MCMC, hyperparameters) for our software package <code>mtd</code>, introduced soon.</p></li></ol></aside></section></section>
+<aside><ol class="aside-footnotes"><li id="fn9"><p>Configuration files specify model settings (MCMC, hyperparameters) for our software package <code>mtd</code>, introduced soon.</p></li></ol></aside></section></section>
 <section>
 <section id="engineering" class="title-slide slide level1 divider center" data-background-color="#1E7F74">
 <h1>Engineering</h1>
@@ -1971,31 +1973,28 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
-<aside><ol class="aside-footnotes"><li id="fn9"><p>MTD stands for Mixture Transition Distribution, introduced earlier.</p></li></ol></aside></section></section>
+<aside><ol class="aside-footnotes"><li id="fn10"><p>MTD stands for Mixture Transition Distribution, introduced earlier.</p></li></ol></aside></section></section>
 <section>
 <section id="collaboration" class="title-slide slide level1 divider center" data-background-color="#D88A3D">
 <h1>Collaboration</h1>
 <p>Beyond my PhD research, I’ve worked with industry software teams and consulted with univeristy-level scientists across various fields.</p>
 </section>
-<section id="collaboration-across-research-industry-and-science" class="slide level2">
-<h2>Collaboration across research, industry, and science</h2>
+<section id="collaboration-across-research-industry-and-science-collaboration" class="slide level2">
+<h2>Collaboration across research, industry, and science <sup>1</sup></h2>
 <ul>
-<li><strong>Ongoing PhD collaboration at OSU</strong>: Continue working with my co-advisors to publish the research and release the <code>mtd</code> software</li>
+<li><strong>Ongoing post-PhD collaboration at OSU</strong>: Continue working with my co-advisors to publish papers and release <code>mtd</code> software</li>
 </ul>
-<div class="placeholder" style="font-size: 1.0em;">
+<div class="placeholder" style="font-size: 0.8em;">
 <ul>
-<li><strong>Internship at Posit</strong>: Collaborated with open-source developers and maintainers on code review, documentation, and tutorials for production ML software (➡️ backup slide)</li>
-</ul>
-</div>
-<div class="placeholder" style="font-size: 1.0em;">
-<ul>
-<li><strong>Consulting at OSU</strong>: Partnered with graduate student researchers across 8 research projects, turning research questions into analysis plans and results
-<ul>
-<li><strong>e.g.,</strong> Helped prevent an underpowered experiment; a postdoc researcher adopted the design and reused my analysis code (➡️ backup slide)</li>
-</ul></li>
+<li><strong>Internship at Posit</strong>: Collaborated with open-source developers and maintainers on code review, documentation, and tutorials for production ML software</li>
 </ul>
 </div>
-</section></section>
+<div class="placeholder" style="font-size: 0.8em;">
+<ul>
+<li><strong>Consulting at OSU</strong>: Partnered with graduate student researchers across 8 research projects, turning research questions into analysis plans and results</li>
+</ul>
+</div>
+<aside><ol class="aside-footnotes"><li id="fn11"><p>Details are in the backup slides; happy to discuss them during Q&amp;A.</p></li></ol></aside></section></section>
 <section id="fit-and-next-steps" class="title-slide slide level1 divider center" data-background-color="#3B82B8">
 <h1>Fit and next steps</h1>
 
@@ -2058,7 +2057,7 @@ f(x_t | \textbf{x}^{t-1}) = \sum_{l=1}^L w_l f_l (x_t | x_{t-l}). \tag{2}
 </ul></li>
 <li><p><span class="math inline">\(w_l\)</span>: weight parameter determines the <strong>relative contribution of that influence</strong>. <sup>2</sup></p></li>
 </ul>
-<aside><ol class="aside-footnotes"><li id="fn10"><p>Transition kernel generalizes transition probabilities to a more general state space.</p></li><li id="fn11"><p>Mixture weights: <a href="https://franceslinyc.github.io/phd-dissertation-slides/#/mixture-weights-w1-w2">https://franceslinyc.github.io/phd-dissertation-slides/#/mixture-weights-w1-w2</a>.</p></li></ol></aside></section>
+<aside><ol class="aside-footnotes"><li id="fn12"><p>Transition kernel generalizes transition probabilities to a more general state space.</p></li><li id="fn13"><p>Mixture weights: <a href="https://franceslinyc.github.io/phd-dissertation-slides/#/mixture-weights-w1-w2">https://franceslinyc.github.io/phd-dissertation-slides/#/mixture-weights-w1-w2</a>.</p></li></ol></aside></section>
 <section class="slide level2">
 
 <div class="quarto-figure quarto-figure-left">
@@ -2067,7 +2066,7 @@ f(x_t | \textbf{x}^{t-1}) = \sum_{l=1}^L w_l f_l (x_t | x_{t-l}). \tag{2}
 <figcaption>Asterisk (*) denotes steps that differ from Zheng’s (2022) algorithm. <sup>1</sup></figcaption>
 </figure>
 </div>
-<aside><ol class="aside-footnotes"><li id="fn12"><p>Implementation details: <a href="https://franceslinyc.github.io/phd-dissertation-slides/#/algorithm-1-implementaion-details">https://franceslinyc.github.io/phd-dissertation-slides/#/algorithm-1-implementaion-details</a>.</p></li></ol></aside></section>
+<aside><ol class="aside-footnotes"><li id="fn14"><p>Implementation details: <a href="https://franceslinyc.github.io/phd-dissertation-slides/#/algorithm-1-implementaion-details">https://franceslinyc.github.io/phd-dissertation-slides/#/algorithm-1-implementaion-details</a>.</p></li></ol></aside></section>
 <section class="slide level2">
 
 <div class="quarto-figure quarto-figure-left">
@@ -2076,7 +2075,7 @@ f(x_t | \textbf{x}^{t-1}) = \sum_{l=1}^L w_l f_l (x_t | x_{t-l}). \tag{2}
 <figcaption>Asterisk (**) denotes denotes steps that differ from Algorithm 1. <sup>1</sup></figcaption>
 </figure>
 </div>
-<aside><ol class="aside-footnotes"><li id="fn13"><p>Implementation details: <a href="https://franceslinyc.github.io/phd-dissertation-slides/#/algorithm-2-implementaion-details">https://franceslinyc.github.io/phd-dissertation-slides/#/algorithm-2-implementaion-details</a>.</p></li></ol></aside></section>
+<aside><ol class="aside-footnotes"><li id="fn15"><p>Implementation details: <a href="https://franceslinyc.github.io/phd-dissertation-slides/#/algorithm-2-implementaion-details">https://franceslinyc.github.io/phd-dissertation-slides/#/algorithm-2-implementaion-details</a>.</p></li></ol></aside></section>
 <section id="backup-data-acquisition-eda" class="slide level2">
 <h2>Backup: data acquisition &amp; EDA</h2>
 </section>
@@ -2181,8 +2180,8 @@ f(x_t | \textbf{x}^{t-1}) = \sum_{l=1}^L w_l f_l (x_t | x_{t-l}). \tag{2}
 </div>
 </div>
 </div>
-<aside><ol class="aside-footnotes"><li id="fn14"><p>Coverage = the proportion of test observations within their 95<span class="math inline">\(\%\)</span> predictive intervals.</p></li></ol></aside></section>
-<section id="backup-industry-at-posit-filtro-production-ready-software-for-ml" class="slide level2">
+<aside><ol class="aside-footnotes"><li id="fn16"><p>Coverage = the proportion of test observations within their 95<span class="math inline">\(\%\)</span> predictive intervals.</p></li></ol></aside></section>
+<section id="posit" class="slide level2">
 <h2>Backup: Industry at Posit: <code>filtro</code>, production-ready software for ML</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
@@ -2214,7 +2213,7 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
-<aside><ol class="aside-footnotes"><li id="fn15"><p>Scoring methods include Regression/ANOVA F-test, correlation, random forest feature importance, information gain, ROC AUC, and more.</p></li></ol></aside></section>
+<aside><ol class="aside-footnotes"><li id="fn17"><p>Scoring methods include Regression/ANOVA F-test, correlation, random forest feature importance, information gain, ROC AUC, and more.</p></li></ol></aside></section>
 <section id="backup-consulting-on-experimental-design" class="slide level2">
 <h2>Backup: consulting on experimental design</h2>
 <div class="placeholder">

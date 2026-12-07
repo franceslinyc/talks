@@ -131,7 +131,7 @@ Naming the limitation yourself matches the posting's "limitations of results."
 ## Validated it against a deep-learning baseline (**LSTM** [^transformer] )
 
 - Compared **model-specific pipelines** using same data, same train/test splits, same error metrics
-- Evaluated on real and synthetic data with known truth
+- - Evaluated on **real and synthetic data** with **known ground truth**
 - Assessed forecast **accuracy, uncertainty, and limitations**
 
 
@@ -341,16 +341,21 @@ Parameter coverage (82.5-100%, varies by scenario) is in Backup;
 prepare a one-sentence answer for "why is some coverage low?"
 :::
 
-## Extensions of the work
+## Extensions and future directions
 
-::: {.placeholder style="font-size: 1.0em;"}
 - **MTD:** Extend to incorporate external features, flexible dependence + distribution options, and faster algorithm (e.g., variational inference).
-:::
-::: {.placeholder style="font-size: 1.0em;"}
+
 - **Deep learning:** Rigorously evaluate preliminary Transformer experiments alongside other architectures.
+
+::: {.placeholder style="font-size: 0.8em;"}
+- **Hybrid models:** Pair MTD’s interpretable probabilistic structure and uncertainty estimates with deep learning’s flexible, scalable predictions.
 :::
-- **Hybrid models:** Combine MTD’s probabilistic structure + uncertainty quantification with deep learning’s predictive flexibility + scalability.
-- **Spatial extensions:** Extend 1D time-series/sequence methods to 2D spatial data, exploring spatial MTD models and vision-based deep learning (e.g., Vision Transformer, Diffusion).
+
+::: {.placeholder style="font-size: 0.8em;"}
+- **Spatial extensions:** Extend 1D time-series/sequence methods to 2D spatial data, drawing on my early research on spatial MTD [^spatialmtd] and exploring vision-based deep learning (e.g., Vision Transformer).
+:::
+
+[^spatialmtd]: MTD again stands for Mixture Transition Distribution; I initially explored Nearest Neighbor Mixture Process (NNMP), a spatial extension of MTD analogous to a Gaussian process, before focusing my research on MTD.
 
 ## Broader Impact on the Community
 
@@ -500,19 +505,19 @@ coverage-analysis/     synthetic coverage study (gamma, zero-inflated gamma)
 
 Beyond my PhD research, I’ve worked with industry software teams and consulted with univeristy-level scientists across various fields. 
 
-## Collaboration across research, industry, and science
+## Collaboration across research, industry, and science [^collaboration]
 
-- **Ongoing PhD collaboration at OSU**: Continue working with my co-advisors to publish the research and release the `mtd` software
+- **Ongoing post-PhD collaboration at OSU**: Continue working with my co-advisors to publish papers and release `mtd` software
 
-::: {.placeholder style="font-size: 1.0em;"}
-- **Internship at Posit**: Collaborated with open-source developers and maintainers on code review, documentation, and tutorials for production ML software (➡️ backup slide)
+::: {.placeholder style="font-size: 0.8em;"}
+- **Internship at Posit**: Collaborated with open-source developers and maintainers on code review, documentation, and tutorials for production ML software 
 :::
 
-::: {.placeholder style="font-size: 1.0em;"}
+::: {.placeholder style="font-size: 0.8em;"}
 - **Consulting at OSU**: Partnered with graduate student researchers across 8 research projects, turning research questions into analysis plans and results 
-  - **e.g.,** Helped prevent an underpowered experiment; a postdoc researcher adopted the design and reused my analysis code (➡️ backup slide)
 :::
 
+[^collaboration]: Details are in the backup slides; happy to discuss them during Q&A. 
 
 # Fit and next steps {.divider background-color="#3B82B8"}
 
@@ -666,7 +671,7 @@ load_plot("p3_real_rain.rds")
 
 :::
 
-## Backup: Industry at Posit: `filtro`, production-ready software for ML
+## Backup: Industry at Posit: `filtro`, production-ready software for ML {#posit}
 
 :::: {.columns}
 
