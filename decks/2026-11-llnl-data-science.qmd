@@ -355,13 +355,13 @@ prepare a one-sentence answer for "why is some coverage low?"
 - **Spatial extensions:** Extend 1D time-series/sequence methods to 2D spatial data, drawing on my early research on spatial MTD [^spatialmtd] and exploring vision-based deep learning (e.g., Vision Transformer).
 :::
 
-[^spatialmtd]: MTD again stands for Mixture Transition Distribution; I initially explored Nearest Neighbor Mixture Process (NNMP), a spatial extension of MTD analogous to a Gaussian process, before focusing my research on MTD.
+[^spatialmtd]: I initially explored Nearest Neighbor <u> Mixture Process</u> (NNMP), a spatial extension of MTD analogous to a <u> Gaussian process</u>, before focusing my research on MTD.
 
 ## Broader Impact on the Community
 
-- Wind speed forecasting $\to$ supports renewable **energy generation** and **grid planning**
-- The same methods can $\to$ extend to model **scientific measurements** and **sensor data**
-- Uncertainty quantification $\to$ informs **operational decisions** under variability
+- Wind speed forecasting $\to$ Supports renewable **energy generation** and **grid planning**
+- The same methods can $\to$ Extend to model **scientific measurements** and **sensor data**
+- Uncertainty quantification $\to$ Informs **operational decisions** under variability
 
 ::: {.takeaway}
 **Ultimately:** More reliable energy systems and better-informed scientific operations.
