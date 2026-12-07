@@ -357,7 +357,7 @@ prepare a one-sentence answer for "why is some coverage low?"
 :::
 
 ::: {.placeholder style="font-size: 0.8em;"}
-- **Spatial extensions:** Extend 1D time-series/sequence methods to 2D spatial data, drawing on my early research on spatial MTD [^spatialmtd] and exploring vision-based deep learning (e.g., Vision Transformer).
+- **Spatial extensions:** Extend 1D time-series/sequence methods to 2D spatial data, drawing on my early research on spatial MTD [^spatialmtd] and exploring vision-based deep learning (e.g., Vision Transformer, Diffusion).
 :::
 
 [^spatialmtd]: I initially explored Nearest Neighbor Mixture Process (NNMP), <u>spatial extension of MTD</u> that is analogous to a <u>Gaussian process</u>, before focusing my research on MTD.
@@ -712,16 +712,22 @@ This is your clearest "I write production-style code in a team" evidence.
 ## Backup: consulting on experimental design
 
 ::: {.placeholder}
-Fill in one consulting project, as Question → Design → Analysis → Outcome.
-Pick the one with the clearest effect on a client's decision.
+Question → Design → Analysis → Outcome
 :::
 
+- **Prevented an underpowered experiment**; client adopted the design and reused my code for analysis
+
+    - Consulted on a biocontrol experiment
+    - Did power analysis; recommended increasing sample size
+    - Matched methods to the design: blocked designs + mixed models for repeated measurements 
+
+
+::: notes
 - **Question**: what did the client need to know?
 - **Design**: how did you plan the experiment?
 - **Analysis**: what did you do, and what did you tell them?
 - **Outcome**: what changed because of it?
 
-::: notes
 Message: I translate scientists' questions into designs and analyses. ~1:30.
 Experimental design is listed in the posting's desired skills.
 :::
