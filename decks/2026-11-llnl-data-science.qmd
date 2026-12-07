@@ -58,12 +58,12 @@ Goal: they know in 60 seconds that you are both a modeler and a builder.
 ## What the role needs, and what I bring
 
 ::: {style="font-size: 1.4em;"}
-| The role asks for | I will show | Section | Notes|
+| The role asks for | I will show | Notes | Section|
 |:---|:---|:---|:---|
-| Validate ML; assess uncertainty and limitations | Model development, validation & evaluation | Research | PhD | 
-| Automate computational procedures | Automated HPC experiments | Automation | PhD | 
-| Build and maintain reliable tools | Modeling package + production ML | Engineering | PhD + industry |
-| Collaborate across disciplines | Research, industry experience, and science consulting | Collaboration |  |
+| Validate ML; assess uncertainty and limitations | Model development, validation & evaluation | PhD  | Research| 
+| Automate computational procedures | Automated HPC experiments | PhD  | Automation| 
+| Build and maintain reliable tools | Modeling package + production ML | PhD + industry  | Engineering|
+| Collaborate across disciplines | Research, industry experience, and science consulting | |  Collaboration |
 :::
 
 ::: notes
