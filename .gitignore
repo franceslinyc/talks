@@ -3,3 +3,6 @@
 
 # Private reference material (job descriptions etc.)
 /reference/
+
+# Conference/job submissions (do not publish)
+/submissions/
