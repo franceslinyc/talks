@@ -606,15 +606,58 @@ f(x_t | \textbf{x}^{t-1}) = \sum_{l=1}^L w_l f_l (x_t | x_{t-l}). \tag{2}
 
 ## Backup: MCMC diagnostics
 
-::: {.placeholder}
+::: notes
 Trace plots, R-hat, effective sample size, run times
 :::
 
+:::: {.columns}
+
+::: {.column width="50%"}
+![](../images/res_mcmc_w_trace_real50mms.png)
+:::
+
+::: {.column width="50%"}
+![](../images/res_mcmc_rho_trace_real50mms.png)
+:::
+
+::::
+
+## Backup: MCMC diagnostics
+
+::: notes
+Trace plots, R-hat, effective sample size, run times
+:::
+
+:::: {.columns}
+
+::: {.column width="50%"}
+![](../images/res_mcmc_marg_trace_real50mms.png)
+:::
+
+::: {.column width="50%"}
+
+:::
+
+::::
+
 ## Backup: parameter coverage 
 
-::: {.placeholder}
+::: notes
 Parameter coverage 82.5-100% (synthetic, 40 replicates); table of the 10 scenarios and which are hardest
 :::
+
+:::: {.columns}
+
+::: {.column width="50%"}
+![](../images/coverage_w_rho.png)
+:::
+
+::: {.column width="25%"}
+![](../images/coverage_alp_be.png)
+:::
+
+::::
+
 
 ## Backup: LSTM architecture and tuning
 
