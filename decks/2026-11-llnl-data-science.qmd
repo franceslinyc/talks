@@ -396,7 +396,7 @@ Fitting and evaluating MTD models with `mtd` software required large-scale compu
 - Automating and parallelizing the runs cut **total elapsed runtime** from ~9 months to ~8 hours
 - Made 800 **computationally intensive** model runs/HPC jobs feasible [^800] 
 
-[^800]: ~9 months is the sequential runtime: ~8 hours per run × 800 runs. 800 runs/jobs came from the experiment design: 5 datasets × 40 replicates × 4 runs per replicate. Each run/job took ~8 hours because it required 85,000 MCMC (Markov chain Monte Carlo) iterations.
+[^800]: Each run/job took ~8 hours because it required running 85,000+ MCMC (Markov chain Monte Carlo) iterations. 800 runs/jobs came from the experiment design: 5 datasets × 40 replicates × 4 runs per replicate. ~9 months is the sequential runtime: ~8 hours per run × 800 runs. 
 
 ::: notes
 Message: automation changed what was feasible. ~1:00.
@@ -505,7 +505,7 @@ Beyond my PhD research, I’ve worked with industry software teams and consulted
 
 - **Internship at Posit**: Collaborated with open-source developers on production ML tools[^collaboration]
 
-- **Consulting at OSU**: Worked with graduate researchers on ~8 research projects over the years; one example follows, if time allows
+- **Consulting at OSU**: Worked with graduate researchers on ~8 research projects over the years; one example follows
 
 [^collaboration]: Details are in the backup slide; happy to discuss them during Q&A. 
 
@@ -585,7 +585,7 @@ Future directions
 
 - Extend 1D sequence methods to their 2D **spatial extensions**, drawing on my early research on spatial MTD [^spatialmtd] and exploring vision-based architectures [^vision]. 
 
-[^spatialmtd]: Before focusing on MTD, I explored the Nearest Neighbor Mixture Process (NNMP), a spatial extension of MTD analogous to a Gaussian process.
+[^spatialmtd]: Before MTD, I explored a spatial extension of MTD named Nearest Neighbor Mixture Process (NNMP); analogous to a Gaussian process.
 
 [^vision]: For example, vision transformer for spatial prediction or anomaly detection, and diffusion transformer for data generation. 
 
@@ -596,9 +596,9 @@ Future directions
 # What I’d bring [I build workflows people can trust and reuse.]{style="font-size: 0.6em; font-weight: normal; font-style: italic; white-space: nowrap;"} {.divider .divider-light background-color="#E9B949"}
 
 
-- **Model with uncertainty**
+- **Develop ML pipelines**
 
-  - Forecasts validated against deep-learning baselines, with model diagnostics and performance evaluation.
+  - MTD forecasts validated against deep-learning baselines; diagnostics, performance, and uncertainty evaluated. 
 
 - **Automate the work**
 
