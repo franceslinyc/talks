@@ -1,5 +1,5 @@
 ---
-title: "Forecasting Rare and Extreme Time Series Events"
+title: "Forecasting Rare and Extreme Time-Series Events"
 subtitle: "From probabilistic models to reproducible computational workflows"
 author: "Frances Lin"
 institute: "Ph.D. in Statistics, OSU"
