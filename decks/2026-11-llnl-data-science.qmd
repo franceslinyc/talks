@@ -376,9 +376,9 @@ prepare a one-sentence answer for "why is some coverage low?"
 
 [^spatialmtd]: I initially explored Nearest Neighbor Mixture Process (NNMP), <u>spatial extension of MTD</u> that is analogous to a <u>Gaussian process</u>, before focusing my research on MTD.
 
-## Broader impact on the community
+## Broader impact on the community {.divider background-color="#2B5BA8"}
 
-::: {.pitch}
+::: {.pitch style="color: #2B5BA8; border-left-color: #0532A0;"}
 **Ultimately:** More reliable energy systems and better-informed scientific operations.
 :::
 
