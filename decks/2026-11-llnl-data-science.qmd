@@ -44,7 +44,7 @@ the title slide already carries the Opening color.
 ## Who I am
 
 ::: {.pitch}
-I build computational tools: from probabilistic and ML models to the workflows that run them at scale.
+I build computational tools: from probabilistic models and ML to the workflows that run them at scale.
 :::
 
 - **Ph.D. in Statistics, OSU**: Bayesian state-space vs. deep learning
@@ -180,7 +180,7 @@ Data quality & exploratory analysis
 ::: {.column width="50%"}
 ::: {.stat}
 **1,756**
-<br>held-out hourly observations per height
+<br>held-out hourly observations per dataset
 :::
 :::
 
@@ -365,7 +365,7 @@ prepare a one-sentence answer for "why is some coverage low?"
 
 # Automation {.divider background-color="#B85A2E"}
 
-Fitting and evaluating Bayesian MTD models with `mtd` required large-scale computation, so I automated and parallelized the experiments on high-performance computing (HPC) clusters.
+Fitting and evaluating MTD models with `mtd` software required large-scale computation, so I automated and parallelized the experiments on high-performance computing (HPC) clusters.
 
 ## HPC made computationally intensive experiments feasible
 
@@ -430,7 +430,7 @@ If asked, runtime could be further reduced with inference methods such as Metrop
 - **Automated experiment setup and parallel HPC runs** for reproducible results
 - **Ported the Slurm-based workflows** across two HPC clusters 
 
-[^config]: Configuration files specify model settings (MCMC, hyperparameters) for our software package `mtd`, introduced soon.
+[^config]: Configuration files specify model settings (MCMC, hyperparameters) for `mtd` software, introduced soon.
 
 ::: notes
 Message: this is a repeatable pipeline, not a one-off. ~1:30.
@@ -512,15 +512,32 @@ Beyond my PhD research, I’ve worked with industry software teams and consulted
 
 ## Consulting on experimental design
 
-::: {.placeholder}
-Question → Design → Analysis → Outcome
-:::
+::::: {.flow .flow-amber}
+:::: {.step}
+**Clarify**
+<br>research question + analysis needs
+::::
+:::: {.step}
+**Assess**
+<br>design + power check
+::::
+:::: {.step}
+**Recommend**
+<br>sample size + methods
+::::
+:::: {.step}
+**Adopt**
+<br>design revision + docs/code reuse
+::::
+:::::
 
-- **Prevented an underpowered experiment**; client adopted the design and reused my docs and code for analysis
+- **Prevented an underpowered experiment**; client **adopted the design and reused my docs and code for analysis** 
 
-    - Consulted on a biocontrol experiment
-    - Reviewed the design; ran a power analysis before recommending models
-    - Recommended increasing sample size; matched methods to the design: blocked designs + mixed models for repeated measurements 
+    - Consulted on a biocontrol experiment: clarified, reviewed design, and ran power analysis 
+    - Recommended ↑ sample size; matched methods/models to the design: blocked designs + mixed models for repeated measurements 
+
+
+
 
 
 ::: notes
@@ -558,15 +575,17 @@ Extensions
 
 - Extend **MTD** further to include external features, flexible dependence + distribution options, and faster algorithm (e.g., variational inference).
 
-- Rigorously evaluate preliminary **Transformer** experiments alongside other architectures.
+- Rigorously evaluate preliminary **transformer** experiments alongside other architectures.
 
 Future directions
 
-- Explore **hybrid models** that combine MTD’s probabilistic structure and uncertainty with deep learning’s flexibility and scale.
+- Explore **hybrid models** that combine MTD’s interpretability and uncertainty quantification with deep learning’s flexibility and scale.
 
-- Extend 1D sequence methods to their 2D **spatial extensions**, drawing on my early research on spatial MTD [^spatialmtd] and exploring vision-based deep learning (e.g., Vision Transformer, Diffusion).
+- Extend 1D sequence methods to their 2D **spatial extensions**, drawing on my early research on spatial MTD [^spatialmtd] and exploring vision-based architectures [^vision]. 
 
 [^spatialmtd]: Before focusing on MTD, I explored the Nearest Neighbor Mixture Process (NNMP), a spatial extension of MTD analogous to a Gaussian process.
+
+[^vision]: For example, vision transformer for spatial prediction or anomaly detection, and diffusion transformer for data generation. 
 
 
 
@@ -577,7 +596,7 @@ Future directions
 
 - **Model with uncertainty**
 
-  - Forecasts validated against deep-learning baselines, with model diagnostics and performance evaluated.
+  - Forecasts validated against deep-learning baselines, with model diagnostics and performance evaluation.
 
 - **Automate the work**
 
@@ -728,7 +747,7 @@ Layers, hidden size, learning rate, early stopping, training/validation split
 
 :::
 
-[^coverage]: 95% predictive intervals capture 95% of test samples, indicating well-calibrated uncertainty estimates.
+[^coverage]: Predictive intervals capture 95% of test samples, indicating well-calibrated uncertainty estimates.
 
 [^anomaly]: Predictive intervals ($-$) can flag potential anomalies ($\circ$) while accounting for uncertainty.
 
@@ -799,7 +818,6 @@ load_plot("p3_real_rain.rds")
 ~1:30. Say aloud: "tidymodels is R's scikit-learn." filtro is to tidymodels what sklearn.feature_selection is to scikit-learn.
 This is your clearest "I write production-style code in a team" evidence.
 :::
-
 
 
 ## Backup: how I would automate a manual procedure

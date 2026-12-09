@@ -130,6 +130,15 @@ $presentation-h2-font-size: 1.45em;
   border-top-color: #1E7F74;
 }
 
+/* Consulting (amber) variant */
+.reveal .flow.flow-amber .step:not(:last-child)::after {
+  color: #D88A3D;
+}
+
+.reveal .flow.flow-amber .step {
+  border-top-color: #D88A3D;
+}
+
 /* Tabset tab labels */
 .reveal .panel-tabset-tabby > li > a {
   font-size: 0.5em;
