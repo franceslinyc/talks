@@ -157,8 +157,7 @@ Details of the experimental design table are in Backup.
 
 Data and preparation
 
-- Scripted retrieval of hourly **NASA MERRA-2** [^merra] for 2024
-- Interpolated wind components to Limon; derived **wind speed (m/s)** at **50 m, 10 m, and 2 m**: **8,784 observations** (24 x 366)
+- Scripted retrieval of **NASA MERRA-2** [^merra] for 2024; interpolated wind components to Limon, CO, and derived **hourly wind speed (m/s)** at **three heights** (50 m, 10 m, and 2 m): **8,784 observations** per dataset 
 
 Data quality & exploratory analysis
 
