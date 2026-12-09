@@ -1448,27 +1448,18 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 <aside><ol class="aside-footnotes"><li id="fn2"><p>LSTM: Long Short-Term Memory; an experimental transformer was also tested but excluded from main comparison.</p></li></ol></aside></section>
-<section id="real-data-application-hourly-wind-speed" class="slide level2">
-<h2>Real-data application: hourly wind-speed</h2>
-<div class="columns">
-<div class="column" style="width:43%;">
-<p>Data acquisition</p>
+<section id="real-data-application-hourly-wind-speed-at-limon-co" class="slide level2">
+<h2>Real-data application: hourly wind speed at Limon, CO</h2>
+<p>Data and preparation</p>
 <ul>
-<li><p><strong>Hourly wind speed (m/s)</strong> at Limon Wind Energy Center, Colorado for 2024</p></li>
-<li><p>Three heights: <strong>50 m, 10 m, and 2 m</strong></p></li>
-<li><p>Fetched from <strong>NASA MERRA-2</strong> <sup>1</sup>; processed 151 GB NetCDF → 143 KB: <strong>8,784 samples</strong> (= 24 × 366)</p></li>
-<li><p>Interpolated to the site, then converted U/V components to wind speed</p></li>
+<li>Scripted retrieval of hourly <strong>NASA MERRA-2</strong> <sup>1</sup> for 2024</li>
+<li>Interpolated wind components to Limon; derived <strong>wind speed (m/s)</strong> at <strong>50 m, 10 m, and 2 m</strong>: <strong>8,784 observations</strong> (24 x 366)</li>
 </ul>
-</div><div class="column" style="width:10%;">
-
-</div><div class="column" style="width:43%;">
-<p>Data quality &amp; exploratory data analysis</p>
+<p>Data quality &amp; exploratory analysis</p>
 <ul>
-<li><p>Validated <strong>coverage</strong> and <strong>missingness</strong></p></li>
-<li><p>Examined <strong>distributions</strong> (shape, mean, spread, skewness) and <strong>temporal structure </strong> (trend, autocorrelation)</p></li>
+<li>Checked coverage and missingness; examined distributions (shape, mean, spread) and temporal structure (trend, autocorrelation)</li>
 </ul>
-</div></div>
-<aside><ol class="aside-footnotes"><li id="fn3"><p>MERRA-2 (Modern-Era Retrospective Analysis for Research and Applications, Version 2) is global, hourly, spatially gridded atmospheric data, distributed in daily files; U and V are the eastward and northward wind components, respectively.</p></li></ol></aside></section>
+<aside><ol class="aside-footnotes"><li id="fn3"><p>MERRA-2 (Modern-Era Retrospective Analysis for Research and Applications, Version 2) is global, hourly, spatially gridded atmospheric data, distributed in daily NetCDF files (151 GB → 143 KB); wind components U and V are the eastward and northward components, respectively.</p></li></ol></aside></section>
 <section id="result-40-60-better-forecasts-with-built-in-uncertainty" class="slide level2 scrollable">
 <h2>Result: <u>40-60% better forecasts</u>, with built-in uncertainty</h2>
 <div class="columns">

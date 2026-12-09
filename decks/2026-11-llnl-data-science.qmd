@@ -153,36 +153,20 @@ Message: fair comparison, and I tested the method itself, not just a win. ~1:30.
 Details of the experimental design table are in Backup.
 :::
 
-## Real-data application: hourly wind-speed 
+## Real-data application: hourly wind speed at Limon, CO
 
-:::: {.columns}
+Data and preparation
 
-::: {.column width="43%"}
-Data acquisition
+- Scripted retrieval of hourly **NASA MERRA-2** [^merra] for 2024
+- Interpolated wind components to Limon; derived **wind speed (m/s)** at **50 m, 10 m, and 2 m**: **8,784 observations** (24 x 366)
 
-- **Hourly wind speed (m/s)** at Limon Wind Energy Center, Colorado for 2024
+Data quality & exploratory analysis
 
-- Three heights: **50 m, 10 m, and 2 m**
-
-- Fetched from **NASA MERRA-2** [^merra]; processed 151 GB NetCDF → 143 KB: **8,784 samples** (= 24 × 366) 
-
-- Interpolated to the site, then converted U/V components to wind speed
-:::
-
-::: {.column width="10%"}
-:::
-
-::: {.column width="43%"}
-Data quality & exploratory data analysis
-
-- Validated **coverage** and **missingness**
-
-- Examined **distributions** (shape, mean, spread, skewness) and **temporal structure ** (trend, autocorrelation)
-:::
-::::
+- Checked coverage and missingness; examined distributions (shape, mean, spread) and temporal structure (trend, autocorrelation)
 
 
-[^merra]: MERRA-2 (Modern-Era Retrospective Analysis for Research and Applications, Version 2) is global, hourly, spatially gridded atmospheric data, distributed in daily files; U and V are the eastward and northward wind components, respectively. 
+
+[^merra]: MERRA-2 (Modern-Era Retrospective Analysis for Research and Applications, Version 2) is global, hourly, spatially gridded atmospheric data, distributed in daily NetCDF files (151 GB → 143 KB); wind components U and V are the eastward and northward components, respectively.
 
 ## Result: <u>40-60% better forecasts</u>, with built-in uncertainty {.scrollable}
 
