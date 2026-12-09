@@ -48,7 +48,7 @@ I build computational tools: from probabilistic and ML models to the workflows t
 :::
 
 - **Ph.D. in Statistics, OSU**: Bayesian state-space vs. deep learning
-- **SWE/ML intern, Posit**: open-source feature selection package
+- **SWE/ML intern, Posit**: open-source ML software
 
 ::: notes
 ~1:00. Say the pitch sentence out loud, then one line per bullet.
@@ -64,8 +64,8 @@ Goal: they know in 60 seconds that you are both a modeler and a builder.
 |:---|:---|
 | Validate ML; assess uncertainty and limitations | Model development, validation & evaluation | 
 | Automate computational procedures | Automated HPC experiments | 
-| Build and maintain reliable tools | Modeling package + production ML | 
-| Collaborate across disciplines | Research, industry, and science consulting |
+| Build and maintain reliable tools | Modeling software + production ML | 
+
 
 :::
 :::
@@ -78,7 +78,7 @@ ramp up, using the same observe-automate-validate loop. Do not claim them.
 :::
 
 
-# Research {.divider background-color="#2B5BA8"}
+# Modeling {.divider background-color="#2B5BA8"}
 
 My PhD research focused on forecasting rare and extreme time series events. Let me introduce the forecasting problems and the models I developed.
 
@@ -91,7 +91,7 @@ My PhD research focused on forecasting rare and extreme time series events. Let 
 - **Rare and extreme** events are costly
 - Relevant in **energy and other fields** 
 (e.g., scientific measurements and sensor data) 
-- Data behind them have **temporal dependence** and are **skewed** and often **zero-heavy**
+- Data behind them have **temporal dependence**, are **skewed** and often **zero-heavy**
 - Gaussian-error models can fail on these patterns
 - Decisions need the **full range of likely outcomes**, not a single point forecast
 :::
@@ -115,8 +115,8 @@ talk about the data, not the math. Mention rainfall data did not use insurance d
 
 ## The model: copula-based mixture transition distribution (MTD) [^mtddetails]
 
-- Predict the **distribution of the next value** from the previous $l$ values 
-- Each past value contributes; learned weights show which ones matter
+- Predict the **distribution of the next value** from past $l$ values 
+- Each past value contributes; learned weight shows which ones matter
 - Fit by Bayesian methods, so every forecast and parameter has **uncertainty**
   - **Limitation:** $O(LN)$ cost per iteration, where $L \ll N$ ($L$ lags, $N$ observations); Bayesian fitting requires **tens of thousands of iterations**, so automation matters for experiments
 
@@ -157,14 +157,14 @@ Details of the experimental design table are in Backup.
 
 Data and preparation
 
-- Scripted retrieval of **NASA MERRA-2** [^merra] for 2024; interpolated wind components to Limon, CO, and derived **hourly wind speed (m/s)** at **three heights** (50 m, 10 m, and 2 m): **8,784 observations** per dataset 
+- Retrieved **NASA MERRA-2** [^merra] for 2024; interpolated wind components to Limon, CO, and derived **hourly wind speed (m/s)** at **three heights** (50 m, 10 m, and 2 m): **8,784 observations** per dataset 
 
 Data quality & exploratory analysis
 
 - Checked coverage and missingness; examined distributions (shape, mean, spread) and temporal structure (trend, autocorrelation)
 
 
-[^merra]: MERRA-2 (Modern-Era Retrospective Analysis for Research and Applications, Version 2) is global, hourly, spatially gridded atmospheric data, distributed in daily NetCDF files (151 GB → 143 KB); wind components U and V are the eastward and northward components, respectively.
+[^merra]: MERRA-2 (Modern-Era Retrospective Analysis for Research and Applications, Version 2) is global, hourly, spatially gridded atmospheric data, distributed in daily NetCDF files.
 
 ## Result: <u>40-60% better forecasts</u>, with built-in uncertainty {.scrollable}
 
@@ -173,16 +173,22 @@ Data quality & exploratory analysis
 ::: {.column width="50%"}
 ::: {.stat}
 **40-60%**
-<br>improvement over LSTM across five error metrics [^testsample] [^metrics]
+<br>improvement over LSTM across five error metrics [^metrics] [^testsample] 
 :::
 :::
 
 ::: {.column width="50%"}
 ::: {.stat}
-**95%**
-<br>empirical coverage of prediction intervals 
+**1,756**
+<br>held-out hourly observations per height
 :::
 :::
+
+
+[^metrics]: RMSE = root mean square error; MAE = mean absolute error; MAPE = percentage error; SMAPE = symmetric MAPE; MASE = scaled error.
+
+[^testsample]: Prediction error plot shows 200 test observations for readability. 
+
 
 ::::
 
@@ -251,11 +257,6 @@ load_plot("p3_real_diff.rds")
 
 :::::
 
-[^testsample]: Metrics are computed over all 1,756 test samples (20% of 8,784); prediction error plot shows 200 for readability. 
-
-[^metrics]: RMSE = root mean square error; MAE = mean absolute error; MAPE = percentage error; SMAPE = symmetric MAPE; MASE = scaled error.
-
-
 
 :::
 
@@ -272,19 +273,19 @@ prepare a one-sentence answer for "why is some coverage low?"
 
 ::: {.column width="50%"}
 ::: {.stat}
-**40-60%**
-<br>improvement over LSTM across five error metrics
+**95%**
+<br>empirical coverage of prediction intervals [^coverage] [^anomaly] 
 :::
 :::
 
 ::: {.column width="50%"}
 ::: {.stat}
-**95%**
-<br>empirical coverage of prediction intervals [^coverage] [^anomaly]
+**3**
+<br>wind-speed heights with varying skewness 
 :::
 :::
 
-[^coverage]: 95% predictive intervals capture 95% of test samples, indicating well-calibrated uncertainty estimates.
+[^coverage]: Predictive intervals capture 95% of test samples, indicating well-calibrated uncertainty estimates.
 
 [^anomaly]: Predictive intervals ($-$) can flag potential anomalies ($\circ$) while accounting for uncertainty.
 ::::
@@ -361,36 +362,6 @@ Verify numbers against the dissertation. All chains converged.
 Parameter coverage (82.5-100%, varies by scenario) is in Backup;
 prepare a one-sentence answer for "why is some coverage low?"
 :::
-
-## Extensions and future directions
-
-Extensions
-
-- Extend **MTD** further to include external features, flexible dependence + distribution options, and faster algorithm (e.g., variational inference).
-
-- Rigorously evaluate preliminary **Transformer** experiments alongside other architectures.
-
-Future directions
-
-- Explore **hybrid models** that combine MTD’s interpretability and uncertainty with deep learning’s flexibility and scale.
-
-- Extend 1D time-series/sequence methods to their 2D **spatial extensions**, drawing on my early research on spatial MTD [^spatialmtd] and exploring vision-based deep learning (e.g., Vision Transformer, Diffusion).
-
-[^spatialmtd]: Before focusing on MTD, I initially explored Nearest Neighbor Mixture Process (NNMP), <u>spatial extension of MTD</u> that is analogous to a <u>Gaussian process</u>.
-
-
-## Broader impact on the community {.divider background-color="#2B5BA8"}
-
-::: {.pitch style="color: #2B5BA8; border-left-color: #0532A0;"}
-**Ultimately:** More reliable energy systems and better-informed scientific operations.
-:::
-
-- Wind forecasts → energy generation, grid planning
-- Methods extensions → scientific, sensor data
-- Uncertainty estimates → decisions under variability
-
-
-![](../images/impact_10x2.jpg){.absolute bottom=20 left=0 width="88%"}
 
 # Automation {.divider background-color="#B85A2E"}
 
@@ -474,7 +445,7 @@ Beyond developing and evaluating the models, I also built reusable software to m
 :::: {.columns}
 
 ::: {.column width="45%"}
-- `mtd` [^mtd]: software for **non-Gaussian time-series forecasting**; model code separated from experiment scripts
+- `mtd` [^mtd]: software for **time-series forecasting**; model code separated from experiment scripts
 - **Version control** with **Git**; package compiled and run on HPC clusters
 - **AI agents** now **support engineering workflows** (planning, code/tests/docs, pull requests); **CI/CD** planned 
 - **Future?** Agentic workflows for multi-step tool orchestration and result validation
@@ -532,13 +503,73 @@ Beyond my PhD research, I’ve worked with industry software teams and consulted
 
 - **Ongoing post-PhD collaboration at OSU**: Continue working with my co-advisors to publish MTD papers and release `mtd` software
 
-::: {.placeholder style="font-size: 0.8em; text-align: left;"}
 - **Internship at Posit**: Collaborated with open-source developers on production ML tools[^collaboration]
 
-- **Consulting at OSU**: Worked with graduate researchers on 8 research projects
+- **Consulting at OSU**: Worked with graduate researchers on ~8 research projects over the years; one example follows
+
+[^collaboration]: Details are in the backup slide; happy to discuss them during Q&A. 
+
+
+## Consulting on experimental design
+
+::: {.placeholder}
+Question → Design → Analysis → Outcome
 :::
 
-[^collaboration]: Details are in the backup slides; happy to discuss them during Q&A. 
+- **Prevented an underpowered experiment**; client adopted the design and reused my docs and code for analysis
+
+    - Consulted on a biocontrol experiment
+    - Reviewed the design; ran a power analysis before recommending models
+    - Recommended increasing sample size; matched methods to the design: blocked designs + mixed models for repeated measurements 
+
+
+::: notes
+- **Question**: what did the client need to know?
+- **Design**: how did you plan the experiment?
+- **Analysis**: what did you do, and what did you tell them?
+- **Outcome**: what changed because of it?
+
+Message: I translate scientists' questions into designs and analyses. ~1:30.
+Experimental design is listed in the posting's desired skills.
+:::
+
+
+# Impact and extensions {.divider background-color="#2B5BA8"}
+
+I’ve shown how I developed the models, automated the workflows, and built reusable software. Next, I’ll share who it could benefit and where this work could go.
+
+
+## Broader impact on the community {.divider background-color="#2B5BA8"}
+
+::: {.pitch style="color: #2B5BA8; border-left-color: #0532A0;"}
+**Ultimately:** More reliable energy systems and better-informed scientific operations.
+:::
+
+- Wind forecasts → Support energy generation, grid planning
+- Methods extensions → Model scientific, sensor data
+- Uncertainty estimates → Guide decisions when outcomes are rare, variable, and costly
+
+
+![](../images/impact_10x2.jpg){.absolute bottom=20 left=0 width="88%"}
+
+## Extensions and future directions
+
+Extensions
+
+- Extend **MTD** further to include external features, flexible dependence + distribution options, and faster algorithm (e.g., variational inference).
+
+- Rigorously evaluate preliminary **Transformer** experiments alongside other architectures.
+
+Future directions
+
+- Explore **hybrid models** that combine MTD’s probabilistic structure and uncertainty with deep learning’s flexibility and scale.
+
+- Extend 1D sequence methods to their 2D **spatial extensions**, drawing on my early research on spatial MTD [^spatialmtd] and exploring vision-based deep learning (e.g., Vision Transformer, Diffusion).
+
+[^spatialmtd]: Before focusing on MTD, I explored the Nearest Neighbor Mixture Process (NNMP), a spatial extension of MTD analogous to a Gaussian process.
+
+
+
 
 
 # What I’d bring [I build workflows people can trust and reuse.]{style="font-size: 0.6em; font-weight: normal; font-style: italic; white-space: nowrap;"} {.divider .divider-light background-color="#E9B949"}
@@ -769,29 +800,6 @@ load_plot("p3_real_rain.rds")
 This is your clearest "I write production-style code in a team" evidence.
 :::
 
-
-## Backup: consulting on experimental design
-
-::: {.placeholder}
-Question → Design → Analysis → Outcome
-:::
-
-- **Prevented an underpowered experiment**; client adopted the design and reused my code for analysis
-
-    - Consulted on a biocontrol experiment
-    - Did power analysis; recommended increasing sample size
-    - Matched methods to the design: blocked designs + mixed models for repeated measurements 
-
-
-::: notes
-- **Question**: what did the client need to know?
-- **Design**: how did you plan the experiment?
-- **Analysis**: what did you do, and what did you tell them?
-- **Outcome**: what changed because of it?
-
-Message: I translate scientists' questions into designs and analyses. ~1:30.
-Experimental design is listed in the posting's desired skills.
-:::
 
 
 ## Backup: how I would automate a manual procedure
