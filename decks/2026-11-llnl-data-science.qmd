@@ -537,7 +537,6 @@ Beyond my PhD research, I’ve worked with industry software teams and consulted
 
 [^collaboration]: Details are in the backup slides; happy to discuss them during Q&A. 
 
-# Fit and next steps {.divider background-color="#3B82B8"}
 
 # What I’d bring [I build workflows people can trust and reuse.]{style="font-size: 0.6em; font-weight: normal; font-style: italic; white-space: nowrap;"} {.divider .divider-light background-color="#E9B949"}
 
