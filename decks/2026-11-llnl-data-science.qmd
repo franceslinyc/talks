@@ -364,17 +364,20 @@ prepare a one-sentence answer for "why is some coverage low?"
 
 ## Extensions and future directions
 
-- **MTD:** Extend further to incorporate external features, flexible dependence + distribution options, and faster algorithm (e.g., variational inference).
+Extensions
 
-- **Deep learning:** Rigorously evaluate preliminary Transformer experiments alongside other architectures.
+- Extend **MTD** further to include external features, flexible dependence + distribution options, and faster algorithm (e.g., variational inference).
 
-::: {.placeholder style="font-size: 0.8em;"}
-- **Hybrid models:** Pair MTD’s interpretable probabilistic structure and uncertainty estimates with deep learning’s flexible, scalable predictions.
+- Rigorously evaluate preliminary **Transformer** experiments alongside other architectures.
 
-- **Spatial extensions:** Extend 1D time-series/sequence methods to 2D spatial data, drawing on my early research on spatial MTD [^spatialmtd] and exploring vision-based deep learning (e.g., Vision Transformer, Diffusion).
-:::
+Future directions
 
-[^spatialmtd]: I initially explored Nearest Neighbor Mixture Process (NNMP), <u>spatial extension of MTD</u> that is analogous to a <u>Gaussian process</u>, before focusing my research on MTD.
+- Explore **hybrid models** that combine MTD’s interpretability and uncertainty with deep learning’s flexibility and scale.
+
+- Extend 1D time-series/sequence methods to their 2D **spatial extensions**, drawing on my early research on spatial MTD [^spatialmtd] and exploring vision-based deep learning (e.g., Vision Transformer, Diffusion).
+
+[^spatialmtd]: Before focusing on MTD, I initially explored Nearest Neighbor Mixture Process (NNMP), <u>spatial extension of MTD</u> that is analogous to a <u>Gaussian process</u>.
+
 
 ## Broader impact on the community {.divider background-color="#2B5BA8"}
 
