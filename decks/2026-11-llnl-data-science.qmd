@@ -155,13 +155,13 @@ Details of the experimental design table are in Backup.
 
 ## Real-data application: hourly wind speed at Limon, CO
 
-Data and preparation
+Data and processing 
 
 - Retrieved **NASA MERRA-2** [^merra] for 2024; interpolated wind components to Limon, CO, and derived **hourly wind speed (m/s)** at **three heights** (50 m, 10 m, and 2 m): **8,784 observations** per dataset 
 
-Data quality & exploratory analysis
+Data quality & exploratory analysis 
 
-- Checked coverage and missingness; examined distributions (shape, mean, spread) and temporal structure (trend, autocorrelation)
+- Checked coverage, missingness; examined distributions (shape, mean, spread), temporal structure (trend, autocorrelation)
 
 
 [^merra]: MERRA-2 (Modern-Era Retrospective Analysis for Research and Applications, Version 2) is global, hourly, spatially gridded atmospheric data, distributed in daily NetCDF files.
@@ -505,7 +505,7 @@ Beyond my PhD research, I’ve worked with industry software teams and consulted
 
 - **Internship at Posit**: Collaborated with open-source developers on production ML tools[^collaboration]
 
-- **Consulting at OSU**: Worked with graduate researchers on ~8 research projects over the years; one example follows
+- **Consulting at OSU**: Worked with graduate researchers on ~8 research projects over the years; one example follows, if time allows
 
 [^collaboration]: Details are in the backup slide; happy to discuss them during Q&A. 
 
@@ -577,6 +577,8 @@ Extensions
 
 - Rigorously evaluate preliminary **transformer** experiments alongside other architectures.
 
+. . . 
+
 Future directions
 
 - Explore **hybrid models** that combine MTD’s interpretability and uncertainty quantification with deep learning’s flexibility and scale.
@@ -604,7 +606,7 @@ Future directions
 
 - **Build with people**
 
-  - Open-source forecasting + ML software developed with tests, docs, and code review; consulting on experimental design and analysis tools. 
+  - Open-source forecasting + ML software developed with tests, docs, and code review; consulting on experimental design, modeling, and analysis tools. 
 
 ::: {.takeaway}
 **At LMF**, I’d bring that same approach: learn the work, validate the tools, and make automated workflows maintainable. 
