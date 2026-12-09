@@ -91,7 +91,7 @@ My PhD research focused on forecasting rare and extreme time series events. Let 
 - **Rare and extreme** events are costly
 - Relevant in **energy and other fields** 
 (e.g., scientific measurements and sensor data) 
-- Data behind them have **temporal dependence** and are **skewed** (tailed) and often **zero-heavy**
+- Data behind them have **temporal dependence** and are **skewed** and often **zero-heavy**
 - Gaussian-error models can fail on these patterns
 - Decisions need the **full range of likely outcomes**, not a single point forecast
 :::
@@ -162,7 +162,6 @@ Data and preparation
 Data quality & exploratory analysis
 
 - Checked coverage and missingness; examined distributions (shape, mean, spread) and temporal structure (trend, autocorrelation)
-
 
 
 [^merra]: MERRA-2 (Modern-Era Retrospective Analysis for Research and Applications, Version 2) is global, hourly, spatially gridded atmospheric data, distributed in daily NetCDF files (151 GB → 143 KB); wind components U and V are the eastward and northward components, respectively.
@@ -377,15 +376,16 @@ prepare a one-sentence answer for "why is some coverage low?"
 
 [^spatialmtd]: I initially explored Nearest Neighbor Mixture Process (NNMP), <u>spatial extension of MTD</u> that is analogous to a <u>Gaussian process</u>, before focusing my research on MTD.
 
-## Broader Impact on the Community
+## Broader impact on the community
 
-- Wind speed forecasting $\to$ Supports renewable **energy generation** and **grid planning**
-- The same methods can $\to$ Extend to model **scientific measurements** and **sensor data**
-- Uncertainty quantification $\to$ Informs **operational decisions** under variability
-
-::: {.takeaway}
+::: {.pitch}
 **Ultimately:** More reliable energy systems and better-informed scientific operations.
 :::
+
+- Wind forecasts → energy generation, grid planning
+- Methods extensions → scientific, sensor data
+- Uncertainty estimates → decisions under variability
+
 
 ![](../images/impact_10x2.jpg){.absolute bottom=20 left=0 width="88%"}
 
@@ -473,7 +473,7 @@ Beyond developing and evaluating the models, I also built reusable software to m
 ::: {.column width="45%"}
 - `mtd` [^mtd]: software for **non-Gaussian time-series forecasting**; model code separated from experiment scripts
 - **Version control** with **Git**; package compiled and run on HPC clusters
-- **AI agents** (guided by `AGENTS.md`) now **support engineering workflows** (planning, editing code/tests/docs, and opening PRs); **CI/CD** planned for open-source release
+- **AI agents** now **support engineering workflows** (planning, code/tests/docs, pull requests); **CI/CD** planned 
 - **Future?** Agentic workflows for multi-step tool orchestration and result validation
 :::
 
