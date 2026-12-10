@@ -161,7 +161,7 @@ Details of the experimental design table are in Backup.
 
 Data and processing 
 
-- Scripts retrieve **NASA MERRA-2** [^merra] for 2024; interpolate wind components to Limon, CO, and derived **hourly wind speed (m/s)** at **three heights** (50 m, 10 m, and 2 m): **8,784 observations** per dataset 
+- Scripts retrieve **NASA MERRA-2** [^merra] for 2024; interpolate wind components to farm location, and derived **hourly wind speed (m/s)** at **three heights** (50 m, 10 m, and 2 m): **8,784 observations** per dataset 
 
 Data quality & exploratory analysis 
 
@@ -191,8 +191,7 @@ Data quality & exploratory analysis
 
 [^metrics]: RMSE = root mean square error; MAE = mean absolute error; MAPE = percentage error; SMAPE = symmetric MAPE; MASE = scaled error.
 
-[^testsample]: Prediction error plot shows 200 test observations for readability. 
-
+[^testsample]: Prediction error plot shows 200 test observations for readability; LSTM: ↓ bias, ↑ variance; MTD: ↓ variance, ↑ bias. 
 
 ::::
 
@@ -547,15 +546,16 @@ Extensions
 
 - Extend **MTD** further to include external features, flexible dependence + distribution options, and faster algorithm (e.g., variational inference).
 
-- Rigorously evaluate preliminary **transformer** experiments alongside other architectures.
+- Rigorously evaluate **preliminary transformer** experiments alongside other architectures.
 
-. . .
 
 Future directions
 
 - Explore **hybrid models** that combine MTD’s interpretability and uncertainty quantification with deep learning’s flexibility and scale.
 
 - Extend 1D sequence methods to their 2D **spatial extensions**, drawing on my early research on spatial MTD [^spatialmtd] and exploring vision-based architectures [^vision]. 
+
+![](../images/spatial_image.png){.absolute bottom=80 right=10 width="40%"}
 
 [^spatialmtd]: Before MTD, I explored a spatial extension of MTD named Nearest Neighbor Mixture Process (NNMP); analogous to a Gaussian process.
 
