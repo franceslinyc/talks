@@ -505,7 +505,7 @@ coverage-analysis/     synthetic coverage study (gamma, zero-inflated gamma)
 
 # Collaboration {.divider background-color="#D88A3D"}
 
-[⏱ 21:00 · target 4 min]{.time-marker}
+[⏱ 21:00 · target 3 min]{.time-marker}
 
 Beyond my PhD research, I’ve worked with industry software teams and consulted with univeristy-level scientists across various fields. 
 
@@ -515,55 +515,15 @@ Beyond my PhD research, I’ve worked with industry software teams and consulted
 
 - **Internship at Posit**: Collaborated with open-source developers on production ML tools[^collaboration]
 
-- **Consulting at OSU**: Worked with graduate researchers on ~8 research projects over the years; one example follows
+- **Consulting at OSU**: Worked with graduate researchers on ~8 research projects over the years
 
 [^collaboration]: Details are in the backup slide; happy to discuss them during Q&A. 
 
 
-## Consulting on experimental design
-
-::::: {.flow .flow-amber}
-:::: {.step}
-**Clarify**
-<br>research question + analysis needs
-::::
-:::: {.step}
-**Assess**
-<br>design + power check
-::::
-:::: {.step}
-**Recommend**
-<br>sample size + methods
-::::
-:::: {.step}
-**Adopt**
-<br>design revision + docs/code reuse
-::::
-:::::
-
-- **Prevented an underpowered experiment**; client **adopted the design and reused my docs and code for analysis** 
-
-    - Consulted on a biocontrol experiment: clarified, reviewed design, and ran power analysis 
-    - Recommended ↑ sample size; matched methods/models to the design: blocked designs + mixed models for repeated measurements 
-
-
-
-
-
-::: notes
-- **Question**: what did the client need to know?
-- **Design**: how did you plan the experiment?
-- **Analysis**: what did you do, and what did you tell them?
-- **Outcome**: what changed because of it?
-
-Message: I translate scientists' questions into designs and analyses. ~1:30.
-Experimental design is listed in the posting's desired skills.
-:::
-
 
 # Impact and extensions {.divider background-color="#2B5BA8"}
 
-[⏱ 25:00 · target 3 min]{.time-marker}
+[⏱ 24:00 · target 4 min]{.time-marker}
 
 I’ve shown how I developed the models, automated the workflows, and built reusable software. Next, I’ll share who it could benefit and where this work could go.
 
@@ -600,9 +560,6 @@ Future directions
 [^spatialmtd]: Before MTD, I explored a spatial extension of MTD named Nearest Neighbor Mixture Process (NNMP); analogous to a Gaussian process.
 
 [^vision]: For example, vision transformer for spatial prediction or anomaly detection, and diffusion transformer for data generation. 
-
-
-
 
 
 # What I’d bring [I build workflows people can trust and reuse.]{style="font-size: 0.6em; font-weight: normal; font-style: italic; white-space: nowrap;"} {.divider .divider-light background-color="#E9B949"}
@@ -834,6 +791,48 @@ load_plot("p3_real_rain.rds")
 ~1:30. Say aloud: "tidymodels is R's scikit-learn." filtro is to tidymodels what sklearn.feature_selection is to scikit-learn.
 This is your clearest "I write production-style code in a team" evidence.
 :::
+
+
+## Backup: consulting on experimental design
+
+::::: {.flow .flow-amber}
+:::: {.step}
+**Clarify**
+<br>research question + analysis needs
+::::
+:::: {.step}
+**Assess**
+<br>design + power check
+::::
+:::: {.step}
+**Recommend**
+<br>sample size + methods
+::::
+:::: {.step}
+**Adopt**
+<br>design revision + docs/code reuse
+::::
+:::::
+
+- **Prevented an underpowered experiment**; client **adopted the design and reused my docs and code for analysis** 
+
+    - Consulted on a biocontrol experiment: clarified, reviewed design, and ran power analysis 
+    - Recommended ↑ sample size; matched methods/models to the design: blocked designs + mixed models for repeated measurements 
+
+
+
+
+
+::: notes
+- **Question**: what did the client need to know?
+- **Design**: how did you plan the experiment?
+- **Analysis**: what did you do, and what did you tell them?
+- **Outcome**: what changed because of it?
+
+Message: I translate scientists' questions into designs and analyses. ~1:30.
+Experimental design is listed in the posting's desired skills.
+:::
+
 
 
 ## Backup: how I would automate a manual procedure
