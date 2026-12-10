@@ -697,13 +697,59 @@ Parameter coverage 82.5-100% (synthetic, 40 replicates); table of the 10 scenari
 
 ::::
 
-[^coveragerate]: Coverage rates range from 90% to 97.5% across parameters, indicating that the credible intervals generally capture the true values well.
+[^coveragerate]: Coverage rates (ranging from 90% to 97.5% across parameters) indicate that the credible intervals generally capture the true values well.
 
-## Backup: LSTM architecture and tuning
+## Backup: LSTM architecture and tuning [^anova]
 
-::: {.placeholder}
-Layers, hidden size, learning rate, early stopping, training/validation split
+::::: columns
+
+
+
+[^anova]: Final network configuration selected based on repeated-measures ANOVA; Adam: adaptive moment estimation. 
+
+::: {.column width="48%"}
+![](../images/lstm_table_2.png){width="79%"}
+::: 
+
+::: {.column width="51%"}
+
+- Hyperparameter setting: 
+  
+  - batch size = $32$
+  
+  - cell dimension = $64$
+  
+  - number of layers = $1$
+  
+  - learning rate = $0.001$
+
+- Training configuration: 
+
+  - Adam with base learning rate of $0.001$
+  
+  - L1 loss for MAE and L2 loss for all other metrics
+
+- Implemented with `PyTorch`; trained on standard workstation
+
+::: 
+
+::::: 
+
+## Backup: LSTM training/validation loss curves [^lstmloss]
+
+:::: {.columns}
+
+::: {.column width="48%"}
+![](../images/p_loss_real_bs81632_v2.png)
 :::
+
+::: {.column width="48%"}
+![](../images/p_loss_real_bs64128256_v2.png)
+:::
+
+::::
+
+[^lstmloss]: Training and validation curves indicate stable convergence and no overfitting.
 
 ## Backup: MTD extension to zero-inflated gamma {.scrollable}
 
