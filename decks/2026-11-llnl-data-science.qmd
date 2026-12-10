@@ -288,7 +288,7 @@ prepare a one-sentence answer for "why is some coverage low?"
 :::
 :::
 
-[^coverage]: Predictive intervals capture 95% of test samples, indicating well-calibrated uncertainty estimates.
+[^coverage]: Predictive intervals indicate well-calibrated uncertainty estimates, capturing 95% of test samples.
 
 [^anomaly]: Predictive intervals ($-$) can flag potential anomalies ($\circ$) while accounting for uncertainty.
 ::::
@@ -766,7 +766,7 @@ Parameter coverage 82.5-100% (synthetic, 40 replicates); table of the 10 scenari
 
 :::
 
-[^coverage]: Predictive intervals capture 95% of test samples, indicating well-calibrated uncertainty estimates.
+[^coverage]: Predictive intervals indicate well-calibrated uncertainty estimates, capturing 95% of test samples.
 
 [^anomaly]: Predictive intervals ($-$) can flag potential anomalies ($\circ$) while accounting for uncertainty.
 
