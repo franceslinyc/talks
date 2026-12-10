@@ -1,5 +1,5 @@
 ---
-title: "Forecasting Rare and Extreme Time-Series Events"
+title: "Forecasting Rare and Extreme Time-Series"
 subtitle: "From probabilistic models to reproducible computational workflows"
 author: "Frances Lin"
 institute: "Ph.D. in Statistics, OSU"
@@ -549,7 +549,7 @@ Extensions
 
 - Rigorously evaluate preliminary **transformer** experiments alongside other architectures.
 
-. . . 
+
 
 Future directions
 
@@ -560,6 +560,8 @@ Future directions
 [^spatialmtd]: Before MTD, I explored a spatial extension of MTD named Nearest Neighbor Mixture Process (NNMP); analogous to a Gaussian process.
 
 [^vision]: For example, vision transformer for spatial prediction or anomaly detection, and diffusion transformer for data generation. 
+
+![](../images/spatial_maps.png){.absolute bottom=75 right=40 width="20%"}
 
 
 # What I’d bring [I build workflows people can trust and reuse.]{style="font-size: 0.6em; font-weight: normal; font-style: italic; white-space: nowrap;"} {.divider .divider-light background-color="#E9B949"}
