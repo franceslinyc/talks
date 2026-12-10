@@ -36,6 +36,8 @@ Slide-level headings (#) are colored dividers; ## are content slides.
 
 # Opening {.divider background-color="#26374A"}
 
+[⏱ 0:00 · target 2 min]{.time-marker}
+
 ::: notes
 Optional 5-second divider. If you want to go straight in, delete this slide;
 the title slide already carries the Opening color.
@@ -79,6 +81,8 @@ ramp up, using the same observe-automate-validate loop. Do not claim them.
 
 
 # Modeling {.divider background-color="#2B5BA8"}
+
+[⏱ 2:00 · target 12 min]{.time-marker}
 
 My PhD research focused on forecasting rare and extreme time series events. Let me introduce the forecasting problems and the models I developed.
 
@@ -365,6 +369,8 @@ prepare a one-sentence answer for "why is some coverage low?"
 
 # Automation {.divider background-color="#B85A2E"}
 
+[⏱ 14:00 · target 4 min]{.time-marker}
+
 Fitting and evaluating MTD models with `mtd` software required large-scale computation, so I automated and parallelized the experiments on high-performance computing (HPC) clusters.
 
 ## HPC made computationally intensive experiments feasible
@@ -438,6 +444,8 @@ Message: this is a repeatable pipeline, not a one-off. ~1:30.
 
 # Engineering {.divider background-color="#1E7F74"}
 
+[⏱ 18:00 · target 3 min]{.time-marker}
+
 Beyond developing and evaluating the models, I also built reusable software to make the computational work easier to maintain and reproduce.
 
 ## PhD: `mtd`, modular software for reproducible analysis
@@ -497,6 +505,8 @@ coverage-analysis/     synthetic coverage study (gamma, zero-inflated gamma)
 
 # Collaboration {.divider background-color="#D88A3D"}
 
+[⏱ 21:00 · target 4 min]{.time-marker}
+
 Beyond my PhD research, I’ve worked with industry software teams and consulted with univeristy-level scientists across various fields. 
 
 ## Collaboration across research, industry, and science 
@@ -553,6 +563,8 @@ Experimental design is listed in the posting's desired skills.
 
 # Impact and extensions {.divider background-color="#2B5BA8"}
 
+[⏱ 25:00 · target 3 min]{.time-marker}
+
 I’ve shown how I developed the models, automated the workflows, and built reusable software. Next, I’ll share who it could benefit and where this work could go.
 
 
@@ -594,6 +606,8 @@ Future directions
 
 
 # What I’d bring [I build workflows people can trust and reuse.]{style="font-size: 0.6em; font-weight: normal; font-style: italic; white-space: nowrap;"} {.divider .divider-light background-color="#E9B949"}
+
+[⏱ 28:00 · target 2 min]{.time-marker}
 
 
 - **Develop ML pipelines**
