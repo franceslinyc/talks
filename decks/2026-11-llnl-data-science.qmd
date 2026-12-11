@@ -171,14 +171,14 @@ Data quality & exploratory analysis
 :::: {.columns}
 
 ::: {.column width="50%"}
-::: {.stat}
+::: {.stat .stat}
 **40-60%**
 <br>improvement over LSTM across five error metrics [^metrics] [^testsample] 
 :::
 :::
 
 ::: {.column width="50%"}
-::: {.stat}
+::: {.stat .stat}
 **1,756**
 <br>held-out hourly observations per dataset
 :::
@@ -268,7 +268,7 @@ load_plot("p3_real_diff.rds")
 :::: {.columns}
 
 ::: {.column width="50%"}
-::: {.stat}
+::: {.stat .stat}
 **95%**
 <br>empirical coverage of prediction intervals [^coverage] [^anomaly] 
 :::
@@ -368,27 +368,30 @@ Evaluating MTD models with `mtd` software required large-scale computation, so I
 
 :::: {.columns}
 
-::: {.column width="40%"}
+::: {.column width="39%"}
 ::: {.stat .stat-orange}
 **~9 months**
 <br>aggregated, run sequentially
 :::
 :::
 
-::: {.column width="5%"}
+::: {.column width="3%"}
 **→**
 :::
 
-::: {.column width="40%"}
+::: {.column width="39%"}
 ::: {.stat .stat-orange}
 **~8 hours**
 <br>automated, runs in parallel
 :::
 :::
 
+::: {.column width="3%"}
+:::
+
 ::: {.column width="15%"}
-::: {.stat .stat-orange-fill}
-<span style="font-size: 1.9em;">800× faster</span><br>
+::: {style="background: none; border: none; box-shadow: none;"}
+<span style="font-size: 1.9em; font-weight: bold; color: #B85A2E;">800× faster</span>
 :::
 :::
 
@@ -441,7 +444,7 @@ If asked, runtime could be further reduced with inference methods such as Metrop
 
 # Engineering {.divider background-color="#1E7F74"}
 
-[⏱ 18:00 · target 3 min]{.time-marker}
+[⏱ 18:00 · target 4 min]{.time-marker}
 
 Beyond developing and evaluating the models, I also built reusable software to make the computational work easier to maintain and reproduce.
 
@@ -479,14 +482,15 @@ mtd/                      R/C++ package for modeling
 ::::
 
 ::: notes
-~3:00. Message: I write maintainable, testable code. 
+~4:00. Message: I write maintainable, testable code. 
 Be honest that CI/CD is in progress. Do not oversell.
+End with individual contribution. 
 :::
 
 
 # Collaboration {.divider background-color="#D88A3D"}
 
-[⏱ 21:00 · target 3 min]{.time-marker}
+[⏱ 22:00 · target 2 min]{.time-marker}
 
 Beyond my PhD research, I’ve worked with industry software teams and consulted with univeristy-level scientists across various fields. 
 
@@ -502,9 +506,10 @@ Beyond my PhD research, I’ve worked with industry software teams and consulted
 
 [^collaboration2]: See above.
 
+
 # Impact and extensions {.divider background-color="#2B5BA8"}
 
-[⏱ 24:00 · target 4 min]{.time-marker}
+[⏱ 24:00 · target 5 min]{.time-marker}
 
 I’ve shown how I developed the models, automated the workflows, and built reusable software. Next, I’ll share who it could benefit and where this work could go.
 
@@ -587,18 +592,39 @@ f(x_t | \textbf{x}^{t-1}) = \sum_{l=1}^L w_l f_l (x_t | x_{t-l}). \tag{2}
 [$f_l (x_t | x_{t-l})$ is the conditional pdf of $X_t$ with respect to the $l$th transition kernel given that ${X}_{t-l} = {x}_{t-l}$. $w_l$ are weight parameters, where $w_l \geq 0$ such that $\sum_{l=1}^L w_l = 1$.]{style="font-size: 80%"}
 :::
 
-- $f_l$: transition kernel **captures the influence of past value on current value** . [^kernel] 
+- $f_l$: transition kernel captures the **influence of past value on current value** . [^kernel] 
 
-  - $c_l$: copula density captures and controls strength of the **<u>dependence</u>** through a dependence parameter. 
-  
-  - $f_X$: marginal density describes the **<u>marginal behavior</u>** via distribution parameters.
-  
 - $w_l$: weight parameter determines the **relative contribution of that influence**. [^weight]
 
 [^kernel]: Transition kernel generalizes transition probabilities to a more general state space.
 
 [^weight]: Mixture weights: [https://franceslinyc.github.io/phd-dissertation-slides/#/mixture-weights-w1-w2](https://franceslinyc.github.io/phd-dissertation-slides/#/mixture-weights-w1-w2). 
 
+
+## Backup: proposed method
+
+::: {.callout-tip}
+## Copula extension 
+
+Replace $f_{U_l}$ and $f_{V_l}$ with a pre-specified stationary marginal density, $f_X$, for every $x_t$ and for all $l$. For $t > L$, the proposed copula-based MTD model specifies the conditional distribution as
+```{=latex}
+\begin{equation}
+f(x_t | \textbf{x}^{t-1}) = \sum_{l=1}^L w_l c_l (x_t, x_{t-l}) f_X(x_t). \tag{3}
+\label{eq:cond_distribution_copula}
+\end{equation}
+```
+[$c_l (x_t, x_{t-l})$ is the copula density evaluated at $x_t$ and $x_{t-l}$, and $f_X(x_t)$ is the stationary marginal density evaluated at $x_t$.]{style="font-size: 80%"}
+::: 
+
+Replace $f_l$ in (2) with two components: 
+
+- $c_l$: copula density captures and controls **<u>strength of the dependence</u>** through a dependence parameter. 
+  
+- $f_X$: marginal density describes the **<u>marginal behavior</u>** via distribution parameters.
+
+  - e.g., Gaussian, Clayton,  Gumbel copula
+
+  - e.g., Gamma, Zero-inflated Gamma, Beta, Pareto marginal
 
 --- 
 

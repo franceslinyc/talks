@@ -93,6 +93,16 @@ $presentation-h2-font-size: 1.45em;
   color: #fff;
 }
 
+/* Fully filled blue variant */
+.reveal .stat.stat-fill {
+  background: #2B5BA8;
+  color: #fff;
+}
+
+.reveal .stat.stat-fill strong {
+  color: #fff;
+}
+
 /* Horizontal process flow */
 .reveal .flow {
   display: flex;
