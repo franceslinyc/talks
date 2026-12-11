@@ -555,7 +555,7 @@ Future directions
 
 - Extend 1D sequence methods to their 2D **spatial extensions**, drawing on my early research on spatial MTD [^spatialmtd] and exploring vision-based architectures [^vision]. 
 
-![](../images/spatial_image.png){.absolute bottom=80 right=10 width="40%"}
+![](../images/spatial_image.png){.absolute bottom=80 right=10 width="45%"}
 
 [^spatialmtd]: Before MTD, I explored a spatial extension of MTD named Nearest Neighbor Mixture Process (NNMP); analogous to a Gaussian process.
 
