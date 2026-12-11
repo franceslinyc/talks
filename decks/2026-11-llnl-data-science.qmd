@@ -729,7 +729,7 @@ Parameter coverage 82.5-100% (synthetic, 40 replicates); table of the 10 scenari
   
   - L1 loss for MAE and L2 loss for all other metrics
 
-- Implemented with `PyTorch`; trained on standard workstation
+- Implemented with `PyTorch` wrapper; trained on standard workstation
 
 ::: 
 
