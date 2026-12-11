@@ -25,12 +25,13 @@ cov_tbl <- readRDS(file.path(output_dir, "table_combind_real.rds"))
 
 <!--
 SECTION COLORS (edit hex values to taste)
-  Opening      #26374A  navy   (title slide, set in YAML above)
-  Research     #2B5BA8  blue
-  Engineering  #B85A2E  burnt orange
-  Fit          #1E7F74  teal
-  Thank you    #E9B949  gold   (uses .divider-light for dark text)
-  Backup       #5F6B7A  gray
+  Opening       #26374A  navy   (title slide, set in YAML above)
+  Modeling      #2B5BA8  blue
+  Automation    #B85A2E  burnt orange
+  Engineering   #1E7F74  teal
+  Collaboration #D88A3D  
+  Thank you     #E9B949  gold   (uses .divider-light for dark text)
+  Backup        #5F6B7A  gray
 Slide-level headings (#) are colored dividers; ## are content slides.
 -->
 
@@ -39,9 +40,9 @@ Slide-level headings (#) are colored dividers; ## are content slides.
 [⏱ 0:00 · target 2 min]{.time-marker}
 
 ::: notes
-Optional 5-second divider. If you want to go straight in, delete this slide;
-the title slide already carries the Opening color.
+Optional 5-second divider. 
 :::
+
 
 ## Who I am
 
@@ -53,9 +54,10 @@ I build computational tools: from probabilistic models and ML to the workflows t
 - **SWE/ML intern, Posit**: open-source ML software
 
 ::: notes
-~1:00. Say the pitch sentence out loud, then one line per bullet.
+~1:00. Start with the pitch sentence out, then one line per bullet.
 Goal: they know in 60 seconds that you are both a modeler and a builder.
 :::
+
 
 ## What the role needs, and what I bring
 
@@ -67,14 +69,12 @@ Goal: they know in 60 seconds that you are both a modeler and a builder.
 | Validate ML; assess uncertainty and limitations | Model development, validation & evaluation | 
 | Automate computational procedures | Automated HPC experiments | 
 | Build and maintain reliable tools | Modeling software + production ML | 
-
-
 :::
 :::
 :::: 
 
 ::: notes
-Message: here is the map; I will come back to it at the end. ~1:00.
+~1:00. Message: here is the map; I will come back to it at the end. 
 Honest gap, say if asked: databases and instrument interfaces are where I would
 ramp up, using the same observe-automate-validate loop. Do not claim them.
 :::
@@ -84,7 +84,7 @@ ramp up, using the same observe-automate-validate loop. Do not claim them.
 
 [⏱ 2:00 · target 12 min]{.time-marker}
 
-My PhD research focused on forecasting rare and extreme time series events. Let me introduce the forecasting problems and the models I developed.
+My PhD research focused on forecasting rare and extreme time series. Let me introduce the forecasting problems and the models I developed.
 
 
 ## Forecasting where the tails matter
@@ -112,8 +112,7 @@ My PhD research focused on forecasting rare and extreme time series events. Let 
 ::::
 
 ::: notes
-~1:30. Keep it physical. The audience are scientists and engineers:
-talk about the data, not the math. Mention rainfall data did not use insurance data.
+~1:30. Keep it physical. The audience are scientists and engineers: talk about the data, not the math. 
 :::
 
 
@@ -128,34 +127,31 @@ talk about the data, not the math. Mention rainfall data did not use insurance d
 ![](../images/lag_diagram.png){.nostretch width="45%"}
 ::: 
 
-::: notes
-Message: interpretable model with built-in uncertainty. ~1:30.
-Intuition (A mixture-based analogue of Gaussian processes )first. Copula, mixture transition distribution, slice sampler
-details live in Backup.
-Naming the limitation yourself matches the posting's "limitations of results."
-:::
-
 [^mtddetails]: Model details and algorithms are fairly involved, included in the backup slides. 
+
+::: notes
+~1:30. Message: interpretable model with built-in uncertainty. 
+Intuition (A mixture-based analogue of Gaussian processes)first. Copula, mixture transition distribution, slice sampler details live in Backup. Name the limitations. 
+:::
 
 
 ## Validated it against a deep-learning baseline (**LSTM** [^transformer] )
 
-- Compared **model-specific pipelines** using same data, same train/test splits, same error metrics
+- Compared **model-specific pipelines**, but: same data, same train/test splits, same error metrics
 - Evaluated on **real and synthetic data** with known ground truth
 - Assessed forecast **accuracy, uncertainty, and limitations**
 
-
 [^transformer]: LSTM: Long Short-Term Memory; an experimental transformer was also tested but excluded from main comparison.
-
 
 ::: {.placeholder}
 ![](../images/ml_pipelines.png){.nostretch width="90%" fig-align="left"}
 ::: 
 
 ::: notes
-Message: fair comparison, and I tested the method itself, not just a win. ~1:30.
-Details of the experimental design table are in Backup.
+~1:30. Message: fair comparison, and I tested the method itself, not just a win. 
+Details of the experimental design table are in Backup. 
 :::
+
 
 ## Real-data application: hourly wind speed at Limon, CO
 
@@ -167,8 +163,8 @@ Data quality & exploratory analysis
 
 - Scripts check coverage, missingness, etc; examine distributions (shape, mean, spread), temporal structure (trend, autocorrelation), etc
 
-
 [^merra]: MERRA-2 (Modern-Era Retrospective Analysis for Research and Applications, Version 2) is global, hourly, spatially gridded atmospheric data, distributed in daily NetCDF files; processed from global → 151 GB region → 143 KB model-ready. 
+
 
 ## Result: <u>40-60% better forecasts</u>, with built-in uncertainty {.scrollable}
 
@@ -260,15 +256,12 @@ load_plot("p3_real_diff.rds")
 
 :::::
 
-
 :::
 
 ::: notes
-Message: more accurate and the uncertainty can be trusted. ~1:30.
-Verify numbers against the dissertation. All chains converged.
-Parameter coverage (82.5-100%, varies by scenario) is in Backup;
-prepare a one-sentence answer for "why is some coverage low?"
+~3:00. Message: MTD are more accurate, but plots show bias-variance trade-off. 
 :::
+
 
 ## Result: 40-60% better forecasts, <u>with built-in uncertainty</u> {.scrollable}
 
@@ -360,39 +353,42 @@ load_plot("p3_real.rds")
 :::
 
 ::: notes
-Message: more accurate and the uncertainty can be trusted. ~1:30.
-Verify numbers against the dissertation. All chains converged.
-Parameter coverage (82.5-100%, varies by scenario) is in Backup;
-prepare a one-sentence answer for "why is some coverage low?"
+~2:00. Message: uncertainty can be trusted and predtive intervas can flag potential anomalies. 
 :::
+
 
 # Automation {.divider background-color="#B85A2E"}
 
 [⏱ 14:00 · target 4 min]{.time-marker}
 
-Fitting and evaluating MTD models with `mtd` software required large-scale computation, so I automated and parallelized the experiments on high-performance computing (HPC) clusters.
+Evaluating MTD models with `mtd` software required large-scale computation, so I automated the  parallelized experiments on high-performance computing (HPC) clusters. 
+
 
 ## HPC made computationally intensive experiments feasible
 
 :::: {.columns}
 
-::: {.column width="45%"}
+::: {.column width="40%"}
 ::: {.stat .stat-orange}
 **~9 months**
 <br>aggregated, run sequentially
 :::
 :::
 
-::: {.column width="10%"}
-<br>
-
+::: {.column width="5%"}
 **→**
 :::
 
-::: {.column width="45%"}
+::: {.column width="40%"}
 ::: {.stat .stat-orange}
 **~8 hours**
 <br>automated, runs in parallel
+:::
+:::
+
+::: {.column width="15%"}
+::: {.stat .stat-orange-fill}
+<span style="font-size: 1.9em;">800× faster</span><br>
 :::
 :::
 
@@ -404,12 +400,13 @@ Fitting and evaluating MTD models with `mtd` software required large-scale compu
 [^800]: Each run/job took ~8 hours because it required running 85,000+ MCMC (Markov chain Monte Carlo) iterations. 800 runs/jobs came from the experiment design: 5 datasets × 40 replicates × 4 runs per replicate. ~9 months is the sequential runtime: ~8 hours per run × 800 runs. 
 
 ::: notes
-Message: automation changed what was feasible. ~1:00.
+~2:00. Message: automation changed what was feasible. 
 The 9 months is an estimate: 800 runs × 8 hours, one after another.
 The 8 hours assumes the runs can start concurrently (they can).
 Gain is not only speed: setup, submission, and collection are one script.
 If asked, runtime could be further reduced with inference methods such as Metropolis–Hastings, or variational inference.
 :::
+
 
 ## Automating large-scale reproducible experiments
 
@@ -438,8 +435,9 @@ If asked, runtime could be further reduced with inference methods such as Metrop
 [^config]: Configuration files specify model settings (MCMC, hyperparameters) for `mtd` software, introduced soon.
 
 ::: notes
-Message: this is a repeatable pipeline, not a one-off. ~1:30.
+~2:00. Message: this is a repeatable pipeline, not a one-off. 
 :::
+
 
 # Engineering {.divider background-color="#1E7F74"}
 
@@ -481,24 +479,8 @@ mtd/                      R/C++ package for modeling
 ::::
 
 ::: notes
-Message: I write maintainable, testable code. ~1:00.
+~3:00. Message: I write maintainable, testable code. 
 Be honest that CI/CD is in progress. Do not oversell.
-
-```text
-mtd/
-├── DESCRIPTION    package metadata, dependencies, build config.
-├── NAMESPACE
-├── R/       model code: fitMTD.R, gibbs.R, pred.R, simu.R, ...
-├── src/     C++ code: updates-preds.cpp, utils.cpp, ...
-├── man/     function documentation: mtd.Rd, predMTD.Rd, ...
-├── tests/   automated tests
-└── README.md
-```
-
-```text
-data-example/          real-data runs (gamma, zero-inflated gamma)
-coverage-analysis/     synthetic coverage study (gamma, zero-inflated gamma)
-```
 :::
 
 
@@ -539,6 +521,7 @@ I’ve shown how I developed the models, automated the workflows, and built reus
 
 
 ![](../images/impact_10x2.jpg){.absolute bottom=20 left=0 width="88%"}
+
 
 ## Extensions and future directions
 
