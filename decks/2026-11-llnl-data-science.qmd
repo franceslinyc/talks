@@ -451,7 +451,7 @@ Beyond developing and evaluating the models, I also built reusable software to m
 
 :::: {.columns}
 
-::: {.column width="45%"}
+::: {.column width="43%"}
 - `mtd`: software for **MTD** [^mtd]; model code separated from experiment scripts
 - **Version control** with **Git**; package compiled and run on HPC clusters
 - **AI agents** now **support engineering workflows** (planning, code/tests/docs, pull requests); **CI/CD** planned 
@@ -460,7 +460,7 @@ Beyond developing and evaluating the models, I also built reusable software to m
 
 [^mtd]: MTD: Mixture Transition Distribution, introduced earlier; ⏩️ I extended MTD with two copula-based models: Gamma & zero-inflated Gamma.
 
-::: {.column width="55%"}
+::: {.column width="57%"}
 ```text
 mtd/                      R/C++ package for modeling 
 ├── model code
@@ -810,7 +810,7 @@ load_plot("p3_real_rain.rds")
 
 :::: {.columns}
 
-::: {.column width="45%"}
+::: {.column width="43%"}
 - `filtro`: open-source **feature selection for ML pipelines** in `tidymodels`, R's scikit-learn-style modeling framework
 - **Automated tests** cover every scoring method [^scoring] and the class hierarchy: **86% test coverage**, run by **GitHub Actions CI/CD**
 - **Object-oriented** design (S7), with a package website and CRAN reference manual
@@ -818,7 +818,7 @@ load_plot("p3_real_rain.rds")
 [^scoring]: Scoring methods include Regression/ANOVA F-test, correlation, random forest feature importance, information gain, ROC AUC, and more.
 :::
 
-::: {.column width="55%"}
+::: {.column width="57%"}
 ::: {.r-stack}
 ![](../images/filtro_commit.png){.fragment .fade-out fragment-index=1}
 
