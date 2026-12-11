@@ -452,10 +452,10 @@ Beyond developing and evaluating the models, I also built reusable software to m
 :::: {.columns}
 
 ::: {.column width="45%"}
-- `mtd`: software for MTD [^mtd] **time-series forecasting**; model code separated from experiment scripts
+- `mtd`: software for **MTD** [^mtd]; model code separated from experiment scripts
 - **Version control** with **Git**; package compiled and run on HPC clusters
 - **AI agents** now **support engineering workflows** (planning, code/tests/docs, pull requests); **CI/CD** planned 
-- **Future?** Agentic workflows for multi-step tool orchestration and result validation
+- **Future?** Agentic workflows for **multi-step tool orchestration**, from data ingestion to result validation
 :::
 
 [^mtd]: MTD: Mixture Transition Distribution, introduced earlier; ⏩️ I extended MTD with two copula-based models: Gamma & zero-inflated Gamma.
