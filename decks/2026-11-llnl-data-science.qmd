@@ -119,7 +119,7 @@ My PhD research focused on forecasting rare and extreme time series. Let me intr
 ## The model: copula-based mixture transition distribution (MTD) [^mtddetails]
 
 - Predict the **distribution of the next value** from past $l$ values 
-- Each past value contributes; learned weight shows which ones matter
+- Each past value contributes; learned weight shows which one matters
 - Fit by Bayesian methods, so every forecast and parameter has **uncertainty**
   - **Limitation:** $O(LN)$ cost per iteration, where $L \ll N$ ($L$ lags, $N$ observations); Bayesian fitting requires **tens of thousands of iterations**, so automation matters for experiments
 

@@ -1396,7 +1396,7 @@ display:block!important;
 <h2>The model: copula-based mixture transition distribution (MTD) <sup>1</sup></h2>
 <ul>
 <li>Predict the <strong>distribution of the next value</strong> from past <span class="math inline">\(l\)</span> values</li>
-<li>Each past value contributes; learned weight shows which ones matter</li>
+<li>Each past value contributes; learned weight shows which one matters</li>
 <li>Fit by Bayesian methods, so every forecast and parameter has <strong>uncertainty</strong>
 <ul>
 <li><strong>Limitation:</strong> <span class="math inline">\(O(LN)\)</span> cost per iteration, where <span class="math inline">\(L \ll N\)</span> (<span class="math inline">\(L\)</span> lags, <span class="math inline">\(N\)</span> observations); Bayesian fitting requires <strong>tens of thousands of iterations</strong>, so automation matters for experiments</li>
