@@ -376,6 +376,7 @@ Evaluating MTD models with `mtd` software required large-scale computation, so I
 :::
 
 ::: {.column width="3%"}
+<br>
 **→**
 :::
 
