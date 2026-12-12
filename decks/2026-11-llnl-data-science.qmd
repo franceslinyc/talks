@@ -776,8 +776,11 @@ Parameter coverage 82.5-100% (synthetic, 40 replicates); table of the 10 scenari
 :::
 :::
 
-::: {.column width="30%"}
-
+::: {.column width="35%"}
+::: {.stat}
+**2**
+<br>rainfall with varying zero probability
+:::
 :::
 
 [^coverage]: Predictive intervals indicate well-calibrated uncertainty estimates, capturing 95% of test samples.
