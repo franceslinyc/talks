@@ -88,6 +88,7 @@ s = re.sub(r"::: \{\.placeholder\}\n(!\[.*?\n)::: *\n", r"\1", s)
 REPLACEMENTS = [
     ('{.absolute bottom=20 left=0 width="88%"}', '{.absolute top=420 left=0 width="70%"}'),
     ('{.absolute bottom=80 right=10 width="40%"}', '{.absolute top=490 right=10 width="32%"}'),
+    ('{.absolute bottom=80 right=10 width="45%"}', '{.absolute top=500 right=10 width="32%"}'),
     ('::: {.column width="48%"}\n![](../images/coverage_w_rho.png)',
      '::: {.column width="42%"}\n![](../images/coverage_w_rho.png){.nostretch style="height:480px; width:auto;"}'),
     ('::: {.column width="24%"}\n![](../images/coverage_alp_be.png)',
