@@ -6,3 +6,6 @@
 
 # Conference/job submissions (do not publish)
 /submissions/
+
+# Local PDF render script
+/render-pdf.sh
