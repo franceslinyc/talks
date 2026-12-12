@@ -43,6 +43,12 @@ ggplot(df, aes(x, y)) +
   ) +
   geom_text(aes(label = note), size = 4.2, lineheight = 0.95) +
   geom_text(data = hdr, aes(label = step), fontface = "bold", size = 5) +
+  geom_segment(
+    data = data.frame(x = 1:5 + 0.33, xend = 1:5 + 0.67, y = 3.1),
+    aes(x = x, xend = xend, y = y, yend = y),
+    arrow = arrow(length = unit(0.12, "inches"), type = "closed"),
+    color = "grey40"
+  ) +
   annotate(
     "text",
     x = 0.35,
