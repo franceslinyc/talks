@@ -2055,7 +2055,7 @@ f(x_t | \textbf{x}^{t-1}) = \sum_{l=1}^L w_l f_l (x_t | x_{t-l}). \tag{2}
 <p><strong>Copula extension</strong></p>
 </div>
 <div class="callout-content">
-<p>Replace <span class="math inline">\(f_{U_l}\)</span> and <span class="math inline">\(f_{V_l}\)</span> with a pre-specified stationary marginal density, <span class="math inline">\(f_X\)</span>, for every <span class="math inline">\(x_t\)</span> and for all <span class="math inline">\(l\)</span>. For <span class="math inline">\(t &gt; L\)</span>, the proposed copula-based MTD model specifies the conditional distribution as</p>
+<p>For <span class="math inline">\(t &gt; L\)</span>, the proposed copula-based MTD model specifies the conditional distribution as</p>
 <span class="math display">\[\begin{equation}
 f(x_t | \textbf{x}^{t-1}) = \sum_{l=1}^L w_l c_l (x_t, x_{t-l}) f_X(x_t). \tag{3}
 \label{eq:cond_distribution_copula}
@@ -2064,7 +2064,7 @@ f(x_t | \textbf{x}^{t-1}) = \sum_{l=1}^L w_l c_l (x_t, x_{t-l}) f_X(x_t). \tag{3
 </div>
 </div>
 </div>
-<p>Replace <span class="math inline">\(f_l\)</span> in (2) with two components:</p>
+<p>Enable choices of copula and marginal selections:</p>
 <ul>
 <li><p><span class="math inline">\(c_l\)</span>: copula density captures and controls <strong><u>strength of the dependence</u></strong> through a dependence parameter.</p></li>
 <li><p><span class="math inline">\(f_X\)</span>: marginal density describes the <strong><u>marginal behavior</u></strong> via distribution parameters.</p>

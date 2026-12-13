@@ -613,7 +613,7 @@ Model high-order dependence as a mixture of first-order transition kernels, with
 ::: {.callout-tip}
 ## Copula extension 
 
-Replace $f_{U_l}$ and $f_{V_l}$ with a pre-specified stationary marginal density, $f_X$, for every $x_t$ and for all $l$. For $t > L$, the proposed copula-based MTD model specifies the conditional distribution as
+For $t > L$, the proposed copula-based MTD model specifies the conditional distribution as
 ```{=latex}
 \begin{equation}
 f(x_t | \textbf{x}^{t-1}) = \sum_{l=1}^L w_l c_l (x_t, x_{t-l}) f_X(x_t). \tag{3}
@@ -623,7 +623,7 @@ f(x_t | \textbf{x}^{t-1}) = \sum_{l=1}^L w_l c_l (x_t, x_{t-l}) f_X(x_t). \tag{3
 [$c_l (x_t, x_{t-l})$ is the copula density evaluated at $x_t$ and $x_{t-l}$, and $f_X(x_t)$ is the stationary marginal density evaluated at $x_t$.]{style="font-size: 80%"}
 ::: 
 
-Replace $f_l$ in (2) with two components: 
+Enable choices of copula and marginal selections: 
 
 - $c_l$: copula density captures and controls **<u>strength of the dependence</u>** through a dependence parameter. 
   
