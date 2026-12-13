@@ -557,9 +557,6 @@ Future directions
 
 # What I’d bring [I build workflows people can trust and reuse.]{style="font-size: 0.6em; font-weight: normal; font-style: italic; white-space: nowrap;"} {.divider .divider-light background-color="#E9B949"}
 
-[⏱ 28:00 · target 2 min]{.time-marker}
-
-
 - **Develop ML pipelines**
 
   - MTD forecasts validated against deep-learning baselines; diagnostics, performance, and uncertainty evaluated. 
