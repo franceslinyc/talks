@@ -363,7 +363,7 @@ load_plot("p3_real.rds")
 
 [⏱ 14:00 · target 4 min]{.time-marker}
 
-Evaluating MTD models with `mtd` software required large-scale computation, so I automated the  parallelized experiments on high-performance computing (HPC) clusters. 
+Validating MTD models with `mtd` software required large-scale computation, so I automated the  parallelized experiments on high-performance computing (HPC) clusters. 
 
 
 ## HPC made computationally intensive experiments feasible
@@ -449,7 +449,8 @@ If asked, runtime could be further reduced with inference methods such as Metrop
 
 [⏱ 18:00 · target 4 min]{.time-marker}
 
-Beyond developing and evaluating the models, I also built reusable software to make the computational work easier to maintain and reproduce.
+Beyond developing MTD models and validating them on cluster, I also built reusable software `mtd`{style="color: #A5DDD6;"} to make the computational work easier to maintain and reproduce.
+
 
 ## PhD: `mtd`, modular software for reproducible analysis
 
@@ -495,7 +496,8 @@ End with individual contribution.
 
 [⏱ 22:00 · target 2 min]{.time-marker}
 
-Beyond my PhD research, I’ve worked with industry software teams and consulted with univeristy-level scientists across various fields. 
+Beyond my PhD research, I’ve worked with industry software teams and consulted with university-level scientists across various fields. 
+
 
 ## Collaboration across research, industry, and science 
 
