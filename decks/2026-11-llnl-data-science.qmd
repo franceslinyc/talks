@@ -596,7 +596,7 @@ f(x_t | \textbf{x}^{t-1}) = \sum_{l=1}^L w_l f_l (x_t | x_{t-l}). \tag{2}
 
 Model high-order dependence as a mixture of first-order transition kernels, with stochastic weights: 
 
-- $f_l$: transition kernel captures the **influence of past value on current value** . [^kernel] 
+- $f_l$: transition kernel captures the **influence of past value on current value**. [^kernel] 
 
 - $w_l$: weight parameter determines the **relative contribution of that influence**. [^weight]
 
